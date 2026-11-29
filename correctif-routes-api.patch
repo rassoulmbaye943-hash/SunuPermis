@@ -1,0 +1,26 @@
+diff --git a/api/[...path].js b/api/index.js
+similarity index 100%
+rename from api/[...path].js
+rename to api/index.js
+diff --git a/vercel.json b/vercel.json
+index c4a2908..9991b13 100644
+--- a/vercel.json
++++ b/vercel.json
+@@ -4,7 +4,15 @@
+     "api/**/*.js": {
+       "includeFiles": "{server/data/raoul-knowledge.md,js/data-*.js}",
+       "excludeFiles": "{server/data/db*.json,server/data/db.json.*,server/data/secret.key,.env,.env.*}",
+-      "regions": ["lhr1"]
++      "regions": [
++        "lhr1"
++      ]
+     }
+-  }
++  },
++  "rewrites": [
++    {
++      "source": "/api/:path*",
++      "destination": "/api"
++    }
++  ]
+ }
