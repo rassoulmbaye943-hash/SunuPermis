@@ -2,7 +2,9 @@
 
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
+const express = require('express');
 const fs = require('node:fs');
+const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
@@ -88,4 +90,66 @@ test('parcours authentification : inscription, connexion et erreurs de configura
   const unavailableLogin = response();
   await unconfiguredLogin({ body: { email: unconfiguredEmail, password: 'TestPassword123' } }, unavailableLogin);
   assert.equal(unavailableLogin.statusCode, 503);
+});
+
+test('inscription HTTP de bout en bout et conflit de doublon concurrent', async (t) => {
+  const previousSecret = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = TEST_JWT_SECRET;
+
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'sunupermis-auth-http-'));
+  const repo = new Repository(directory);
+  const app = express();
+  app.use(express.json({ limit: '256kb', strict: true }));
+  app.use('/api', createRoutes(repo, (_req, _res, next) => next()));
+
+  const server = http.createServer(app);
+  t.after(async () => {
+    if (server.listening) await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+    fs.rmSync(directory, { recursive: true, force: true });
+    if (previousSecret === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previousSecret;
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const address = server.address();
+  const baseUrl = `http://127.0.0.1:${address.port}/api/users`;
+  const email = uniqueTestEmail();
+
+  const signupResponse = await fetch(`${baseUrl}/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Awa Ndiaye', email, password: 'TestPassword123', objective: 'Voiture (B)' })
+  });
+  const signup = await signupResponse.json();
+  assert.equal(signupResponse.status, 201);
+  assert.equal(signup.user.email, email);
+  assert.equal('passwordHash' in signup.user, false);
+
+  const loginResponse = await fetch(`${baseUrl}/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password: 'TestPassword123' })
+  });
+  const login = await loginResponse.json();
+  assert.equal(loginResponse.status, 200);
+  assert.equal(login.user.id, signup.user.id);
+
+  const duplicateEmail = uniqueTestEmail();
+  let duplicateWriteAttempted = false;
+  repo.addUser = async () => {
+    duplicateWriteAttempted = true;
+    const error = new Error('duplicate key');
+    error.code = '23505';
+    error.constraint = 'sp_users_email_key';
+    throw error;
+  };
+  const racedSignup = await fetch(`${baseUrl}/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Awa Ndiaye', email: duplicateEmail, password: 'TestPassword123' })
+  });
+  const conflict = await racedSignup.json();
+  assert.equal(duplicateWriteAttempted, true);
+  assert.equal(racedSignup.status, 409);
+  assert.equal(conflict.erreur, 'Un compte existe déjà avec cet e-mail.');
 });

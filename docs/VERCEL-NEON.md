@@ -1,84 +1,60 @@
-# SunuPermis : Vercel, Neon et Gemini
+# Déploiement Vercel, Neon et NVIDIA
 
-## Préparation locale réalisée
+Ce guide décrit le contrat du code local; il ne confirme pas l’état actuel des paramètres Vercel ou Neon. Aucune valeur d’environnement ne doit être copiée dans Git, le navigateur, les journaux ou le chat.
 
-Le projet exporte son API Express à travers un handler Vercel catch-all. En production, l’API exige `DATABASE_URL` et utilise PostgreSQL ; en développement local sans URL de base, elle conserve le repository JSON. Le handler refuse explicitement la requête si `DATABASE_URL` manque. Le schéma `server/data/schema.sql` ne s’exécute pas au démarrage; il a été appliqué directement dans l’éditeur SQL Neon pour éviter de lire ou d’utiliser le `.env` local.
+## Architecture attendue
 
-La configuration Vercel inclut dans la fonction les fichiers lus dynamiquement (`js/data-*.js` et `server/data/raoul-knowledge.md`), et écarte les données locales du bundle. Le fichier `.vercelignore` exclut aussi les bases JSON et leurs sauvegardes, les fichiers d’environnement, les clés et les artefacts de développement de l’ensemble du déploiement, afin qu’ils ne soient pas servis comme fichiers statiques [7]. Aucune donnée locale de test n’a été importée. Aucune clé Gemini n’est stockée dans le code ou le `.env` local; `GEMINI_API_KEY` est déjà configurée comme **Secret** en Production sur Vercel, sans que sa valeur ait été lue. Le modèle par défaut est `gemini-3.8-flash` [5].
+- Vercel transmet les requêtes `/api/*` au handler `api/[...path].js`, qui charge l’application Express.
+- En production, `DATABASE_URL` est obligatoire et l’application utilise PostgreSQL (`server/lib/postgres-repository.js`). Le repository JSON dans `server/data/db.json` est réservé au développement local.
+- L’API vérifie que les six tables attendues existent avant de servir les routes. Les migrations ne s’exécutent pas automatiquement au démarrage.
+- Raoul utilise le fournisseur NVIDIA côté serveur. `NVIDIA_API_KEY` n’est utile que pour cette fonctionnalité; aucune clé ne doit être placée dans le code client.
 
-## État actuel et étapes restantes
+## Variables à configurer
 
-1. **Terminé** : Neon `sunupermis` (Free, London `aws-eu-west-2`) est relié au projet Vercel `sunupermis`; la branche `production` est confirmée et le nettoyage des branches Preview obsolètes est activé.
-2. **Terminé** : seul `server/data/schema.sql` a été appliqué sur `production` / `neondb` dans l’éditeur SQL Neon. Les six tables et quatre index sont créés; aucune donnée `db.json`, Render ou autre n’a été importée. Le script local `npm run db:migrate` n’a pas été lancé, car il chargerait le `.env` local non vérifié.
-3. `GEMINI_API_KEY` est présente comme **Secret** en Production dans Vercel; sa valeur n’a pas été affichée. Pour la modifier, utiliser **Vercel → sunupermis → Settings → Environment Variables**, jamais Git, le code navigateur ou le chat. Le modèle se règle avec `GEMINI_MODEL`; la valeur par défaut préparée est `gemini-3.8-flash` [5].
-4. **À vérifier avant la mise en production** : les deux variables Production `DATABASE_URL` et `DATABASE_URL_UNPOOLED` sont encore de type **Config / Needs Attention**. Confirmer dans l’interface sécurisée qu’elles visent Neon, puis les enregistrer comme **Secret**. L’API n’a pas été testée par une requête réelle; ne déployer qu’après validation et autorisation explicite. Ensuite, vérifier `/api/health`, `/api/questions` et `/api/raoul` [6].
+Configure-les dans les variables protégées du bon projet et du bon environnement Vercel. Vérifie les noms et les statuts dans l’interface sans copier les valeurs dans un terminal partagé ou un ticket.
 
-Vercel exécute une application Express comme une fonction et ses fonctions ont un système de fichiers en lecture seule, hormis un espace temporaire non persistant ; c’est pourquoi le stockage JSON ne doit pas servir en production [1] [3]. Les fichiers utilisés par chemin calculé doivent être explicitement inclus dans `vercel.json` [2].
+| Variable | Usage |
+| --- | --- |
+| `DATABASE_URL` | Obligatoire pour l’API de production. Doit viser la base PostgreSQL qui contient le schéma SunuPermis. |
+| `JWT_SECRET` | Obligatoire pour l’inscription et la connexion; au moins 32 caractères aléatoires. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Nécessaires à la connexion administrateur; l’adresse est réservée à l’inscription publique. |
+| `CORS_ORIGINS` | Origines du site autorisées, séparées par des virgules. Ajoute tout domaine personnalisé utilisé. Le code autorise toujours `https://sunupermis.vercel.app`; si cette variable est absente, les origines localhost sont utilisées par défaut. |
+| `NVIDIA_API_KEY` | Facultative pour l’inscription; requise seulement si Raoul doit appeler NVIDIA. |
+| `NVIDIA_MODEL` | Facultative; modèle NVIDIA de Raoul. Le code fournit une valeur par défaut. |
+| `DATABASE_URL_UNPOOLED` | Utilisée par `npm run db:migrate` en priorité; l’API utilise `DATABASE_URL`. |
 
-## Région choisie et plan Neon
+`DATABASE_URL` ou `JWT_SECRET` absente/invalide peut faire échouer l’inscription. Le fichier `.env.example` doit rester un exemple sans secret; les valeurs réelles restent dans `.env` local (ignoré par Git) ou dans l’interface protégée de l’hébergeur.
 
-Neon propose notamment Frankfurt (`aws-eu-central-1`) et London (`aws-eu-west-2`) en Europe. La région est fixée à la création d’un projet et ne peut pas être modifiée ensuite [8]. Vercel exécute par défaut ses Functions dans `iad1` (Washington, D.C.). Le plan Hobby permet de sélectionner une seule région; `lhr1` correspond à London et `fra1` à Frankfurt [10] [11]. L’utilisateur a confirmé London pour Neon (`aws-eu-west-2`) et l’API Vercel (`lhr1`); cette région est inscrite dans `vercel.json`. Le projet Neon est au forfait Free à London; son schéma a été appliqué le 27 novembre 2026 (résultat ci-dessous).
+## Préparation de la base
 
-Le plan Neon Free coûte actuellement 0 $/mois. Il inclut notamment 100 CU-heures de calcul par projet et par mois, 1 Go de stockage Postgres par projet (20 Go cumulés par compte) et 5 Go de transfert réseau public par projet et par mois. En cas de dépassement, le calcul ou les écritures sont suspendus jusqu’au renouvellement du quota ou à une mise à niveau; le dépassement du plan gratuit ne déclenche pas à lui seul une facturation automatique [9]. Toute mise à niveau payante reste exclue sans nouvelle autorisation.
+1. Dans Neon, confirme le projet, la branche et la base ciblés avant toute migration.
+2. Applique `server/data/schema.sql` à la base de production autorisée. Il crée les tables et index requis avec `IF NOT EXISTS`; il n’importe aucune donnée locale.
+3. Ne lance pas `npm run db:migrate` à l’aveugle : ce script charge le `.env` local. Vérifie la cible de connexion par une voie protégée avant toute exécution.
+4. Vérifie que `sp_users`, `sp_admins`, `sp_progress`, `sp_questions`, `sp_inscriptions` et `sp_messages` existent. Le serveur ne crée pas ces tables automatiquement.
 
-Lors de la vérification du dépôt public, `main` affichait le commit `c6a3dd9` et le README indiquait encore que les données sont stockées dans `server/data/db.json` [12]. La préparation PostgreSQL/Vercel locale décrite ici n’a pas encore été poussée sur GitHub. La page GitHub observée n’était pas connectée à une session authentifiée; aucune écriture distante n’a été effectuée.
+## Avant et après déploiement
 
-Au contrôle initial du 26 novembre 2026, Neon affichait le projet `sunupermis` (ID `holy-star-87123426`), région **AWS Europe West 2 (London)**, **Free plan**, branche par défaut `production` (ID `br-lingering-truth-bjqq88qg`), avec une base PostgreSQL et un compute. À cette date, la base n’avait pas encore son schéma et le raccordement n’était pas confirmé; cet état historique a été dépassé par les contrôles du 27 novembre ci-dessous. Aucune donnée locale ni Render n’a été importée [13] [14].
+- Vérifie que les variables requises sont présentes pour l’environnement que tu vas publier, puis déploie la version souhaitée depuis Vercel. Ce dépôt ne réalise pas le déploiement.
+- Contrôle `GET /api/health` : une réponse `200` avec `status: "ok"` indique que le repository répond; `503` signifie que le service de données est indisponible.
+- Teste l’inscription et la connexion d’abord sur une préproduction avec une adresse de test contrôlée, puis supprime ce compte de test si nécessaire. N’effectue pas un test qui crée un compte dans les données réelles sans autorisation.
+- Teste `/api/raoul` séparément seulement si cette fonctionnalité est activée; son échec n’empêche pas l’inscription.
 
-## Historique des tentatives de liaison avant confirmation du 27 novembre à 11:25 UTC
+## Diagnostic de l’inscription
 
-Le modal d’autorisation Vercel sélectionne par défaut **All Projects**; l’option **Specific Projects** permet de limiter l’accès au seul projet Vercel `sunupermis`. Les permissions affichées sont la lecture des projets, puis la lecture-écriture des variables d’environnement détenues par l’intégration, des déploiements, des contrôles de déploiement et de l’installation, ainsi que des notifications par webhooks. Le périmètre doit rester limité au seul projet demandé [14].
+Pour `POST /api/users/register`, les résultats attendus sont :
 
-Première tentative : la recherche `sunupermis` seule n’a pas sélectionné le projet et Vercel a affiché **“You must select at least one project”**; aucune autorisation n’a été accordée lors de cette tentative. Après sélection manuelle, l’interface a montré **Specific Projects** coché, le seul projet `sunupermis` ajouté (avec bouton **Remove Project**) et plus d’erreur. **Connect Account** a alors été soumis; le 26 novembre 2026, Vercel a redirigé vers `https://vercel.com/integrations/neon/loading`. Après une attente de 3 secondes et une attente `networkidle`, la page affichait encore **Loading…**; aucun nouvel onglet n’a été ouvert par cette redirection. L’onglet Neon préexistant, qui affichait un formulaire de connexion vide, est maintenant revenu sur la console Neon après l’intervention de l’utilisateur. Dans la liste de projets Neon, la colonne **Integrations** affiche `Add` pour `sunupermis`; la liaison Vercel n’y apparaît pas encore comme établie. Lors d’une tentative ultérieure d’ouvrir les paramètres du projet, une référence a expiré (`STALE_REF`) et l’onglet Neon a ensuite affiché `https://console.neon.tech/sign_in`; les paramètres n’ont pas été ouverts ni modifiés. Un onglet supplémentaire ouvert par l’utilisateur pointait ensuite vers une route interne Neon d’intégration Vercel, mais son affichage était blanc, sans confirmation ni contenu exploitable. Une observation fraîche vers 23:51 UTC a encore montré Vercel sur **Loading…** avec son spinner, sans confirmation. Après la reconnexion de l’utilisateur, l’ouverture du lien `Add` a conduit à **Integrations** dans le projet `sunupermis`, branche `production` marquée **Default**; le catalogue propose Vercel avec un bouton **Add**. Le dialogue de la carte présente **Install from Vercel Marketplace**. Après le clic sur ce bouton, l’onglet Neon a navigué vers une route interne d’intégration Vercel rendue comme une page blanche; aucune confirmation d’installation ou de connexion n’est visible. Le retour contrôlé à la liste des projets montre encore `Add` pour `sunupermis`, ce qui confirme que l’intégration n’a pas été installée. Ne pas répéter ce clic; l’état doit être vérifié depuis le tableau de projets Neon et Vercel. Un contrôle frais à 23:56 UTC a encore montré Vercel sur **Loading…** avec son spinner; aucun nouvel onglet ni confirmation n’est apparu.
+- `201` : compte créé et jeton retourné;
+- `400` : champs invalides (nom, adresse e-mail ou mot de passe);
+- `409` : adresse déjà utilisée ou réservée à l’administrateur;
+- `429` : limite de requêtes atteinte;
+- `503` : configuration d’authentification ou repository indisponible. Vérifie `JWT_SECRET`, `DATABASE_URL`, la connectivité de la base et la présence du schéma.
 
-### Parcours et options examinés avant la confirmation
+Si le navigateur n’affiche qu’une erreur réseau, vérifie dans **Réseau** le statut HTTP et le champ `erreur` de la réponse, en masquant l’adresse e-mail et toute donnée personnelle. Une origine manquante dans `CORS_ORIGINS` peut aussi bloquer un domaine personnalisé. Ne partage jamais un jeton, un mot de passe, une clé API ou une URL de base contenant des identifiants.
 
-Comme le compte et le projet Neon existent déjà et que la facturation doit rester chez Neon, la procédure adaptée est **Neon-Managed / Connectable Account**, et non la création d’une nouvelle base Native Integration [16] [18]. La documentation Neon recommande une voie directe de secours dans Vercel Marketplace : ouvrir **Connectable Accounts**, trouver **Neon**, cliquer **Add**, puis choisir **Link Existing Neon Account** (pas **Create New Neon Account**) [15]. Le parcours depuis Neon Console reste équivalent, mais le bouton Marketplace actuel a produit une page blanche; ne pas répéter cette action. La fiche Vercel Marketplace s’ouvre correctement dans un onglet séparé. Le clic sur **Install** a ensuite fait avancer le dialogue vers **Configuration and Plan**, avec **Washington, D.C. (East)** et le forfait **Free** sélectionnés par défaut, ainsi que **Auth** activé et **Realtime** désactivé. Cela ne montre pas le compte Neon existant de London; aucun clic sur **Continue** ou **Create** n’a été effectué et aucune nouvelle base n’a été créée. Le dialogue a été fermé; aucune nouvelle base n’a été créée et aucune liaison n’est confirmée.
-
-La documentation Vercel confirme aussi le chemin depuis son tableau de bord : **Integrations** → **Browse Marketplace** → section **Connectable Accounts** → Neon → **Connect Account**; dans la boîte de dialogue, limiter l’accès au projet `sunupermis` puis choisir **Install** et suivre l’autorisation du compte Neon existant [19]. Le modal **Configuration and Plan** observé sur la fiche Marketplace ouverte plus tôt n’était pas ce parcours de liaison; s’il réapparaît avec un choix de région ou la création d’une base, s’arrêter sans continuer.
-
-Au contrôle du 27 novembre 2026, la page Integrations Vercel affiche une entrée **Neon** sous **Authentication**. **Manage**, d’abord désactivé au chargement, est ensuite devenu cliquable; sa page Installation affiche **Install** et **Open in Neon**, mais aucun projet Neon, branche ou confirmation de raccordement. La console Neon affiche toujours **Add** pour `sunupermis`; la connexion n’est donc pas confirmée [14] [20].
-
-Le lien **Browse Marketplace** mène à `https://vercel.com/rassoulmbaye943-7610/~/integrations/marketplace`. L’URL officielle `https://vercel.com/integrations` redirige vers `https://vercel.com/marketplace`; les deux pages observées montrent les types **Native integrations** et **External integrations**, sans section **Connectable Accounts** visible. Neon apparaît sous **Native integrations**. Ne pas utiliser cette fiche pour relier le compte existant : son bouton a ouvert le flux de création décrit ci-dessus. Si Connectable Accounts reste introuvable, s’arrêter plutôt que créer une nouvelle base [18] [19].
-
-Le filtre **External integrations** a d’abord montré Deep Infra, ElevenLabs, LMNT, Perplexity, Replicate, Together AI, PostHog et Statsig. Après le clic sur **Show more integrations**, la fiche externe **Neon** apparaît, avec catégorie **Storage**. Ses instructions distinguent **Create New Neon Account** (intégration Native, facturation via Vercel) et **Link Existing Neon Account** (intégration **Neon Postgres Previews**, reliée à la base existante et aux branches Preview) [20]. Le bouton **Install** de cette fiche ouvre néanmoins **Configuration and Plan** avec un choix de région et un plan Neon : après chargement, **Washington, D.C. (East)** et **Free** étaient sélectionnés, **Auth** coché, **Realtime** décoché, et **Continue** disponible. Le modal a été fermé sans cliquer sur **Continue** ou **Create**; aucune nouvelle base ni liaison n’a été créée. La fiche comporte un lien **Install the Neon Previews Integration**, qui pointe vers la documentation Neon dédiée; examiner ce parcours plutôt que le modal Native [20] [21].
-
-La procédure Neon Previews précise que le bon modal doit proposer **Link Existing Neon Account**, puis **Continue**; depuis Neon Console, le chemin documenté est **Integrations** → Vercel → **Add** → **Install from Vercel Marketplace** [21]. Le modal effectivement affiché ici ne montrait que la configuration Native (région et plans); ne pas le poursuivre. Neon indique aussi qu’un projet Neon se connecte à un seul projet Vercel : limiter le périmètre à `sunupermis`, puis choisir le projet Neon `sunupermis`, `production`, la base et le rôle. Laisser `vercel-dev` désactivé et activer le nettoyage automatique des branches Preview obsolètes [21].
-
-Après la prise de contrôle par l’utilisateur, la liste Neon montre le projet `sunupermis` à London; la ligne indique 2 branches, 32,01 MB de stockage et une activité récente, mais sa cellule **Integrations** est vide. Cette vue seule ne confirme donc pas le raccordement; vérifier la page d’intégration Neon et sa configuration Vercel avant de poursuivre.
-
-Mise à jour du 27 novembre 2026 à 11:25 UTC : Neon affiche **Vercel** sous **Added** pour `sunupermis` / `production`; dans **Settings** → **Vercel**, la branche de production est `production` et la suppression automatique des branches Preview obsolètes est activée. Le raccordement est confirmé côté Neon.
-
-Contrôle du 27 novembre 2026 à 11:33 UTC, dans **Settings** → **Environment Variables** du projet Vercel `sunupermis` : `DATABASE_URL` et `DATABASE_URL_UNPOOLED` sont présentes pour **Development** et **Production**; leurs valeurs sont restées masquées. Les deux entrées **Production** sont de type **Config** et marquées **Needs Attention** par Vercel, qui recommande de les enregistrer comme **Secret** car leurs noms ressemblent à des secrets. `GEMINI_API_KEY` est présente comme **Secret** en **Production**. La valeur d’aucune variable n’a été révélée; la présence des noms ne prouve pas à elle seule que les URL pointent vers le projet Neon attendu.
-
-Contrôle Neon du 27 novembre 2026 à 11:35 UTC : la page **Tables** de `sunupermis`, base `neondb`, branche `production` (**Default**), affiche **0 tables in public schema**. Le schéma applicatif n’était donc pas encore appliqué.
-
-Précaution d’exécution respectée : le projet local contient un fichier `.env` que je n’ai pas lu; `scripts/db-migrate.js` le charge automatiquement. Le Vercel CLI n’est pas installé et le dossier local n’est pas lié à un projet Vercel. Le script local n’a pas été lancé et Render n’a pas été utilisé. Le schéma additif (`CREATE TABLE/INDEX IF NOT EXISTS`) a été exécuté dans l’éditeur SQL Neon sur `production`, sans afficher ni copier les URL de connexion.
-
-La migration a été réalisée avec uniquement `server/data/schema.sql` sur la branche `production`; aucun contenu de `db.json` ni Render n’a été importé. Aucun changement de variable Vercel, push GitHub ou déploiement n’a été fait. Toute publication future nécessite une autorisation explicite.
-
-Résultat du 27 novembre 2026 à 11:41 UTC : le SQL Editor de Neon a confirmé l’exécution réussie des **10 requêtes** (six `CREATE TABLE`, quatre `CREATE INDEX`) dans `sunupermis` → `production` → `neondb`. La page **Tables** du schéma `public` affiche les six tables attendues : `sp_users`, `sp_admins`, `sp_progress`, `sp_questions`, `sp_inscriptions` et `sp_messages`. Le SQL ne contient aucun `INSERT` et aucune donnée n’a été importée. Vercel affiche toujours les deux variables de Production `DATABASE_URL` et `DATABASE_URL_UNPOOLED` en type **Config / Needs Attention**; leurs valeurs sont restées masquées. L’API en production et Gemini n’ont pas été testés par une requête réelle; aucun changement de variable, push GitHub ou déploiement n’a été effectué.
+Les vérifications locales disponibles sont `npm run check` et `npm test`; elles ne valident ni l’instance Vercel, ni Neon, ni les variables de production.
 
 ## Références
 
-[1]: https://vercel.com/docs/frameworks/backend/express "Express sur Vercel"
-[2]: https://vercel.com/docs/project-configuration/vercel-json "Configuration vercel.json et includeFiles"
-[3]: https://vercel.com/docs/functions/runtimes "Runtimes et système de fichiers des fonctions"
-[4]: https://neon.com/docs/guides/vercel-managed-integration "Intégration Neon gérée par Vercel"
-[13]: https://console.neon.tech "Console Neon"
-[14]: https://vercel.com/dashboard "Tableau de bord Vercel"
-[15]: https://neon.com/docs/guides/neon-managed-vercel-integration "Intégration Neon-Managed existante avec Vercel"
-[16]: https://neon.com/docs/guides/vercel-overview "Choisir une intégration Neon–Vercel"
-[17]: https://neon.com/docs/guides/vercel-manual "Connexion manuelle de Neon à Vercel"
-[18]: https://vercel.com/marketplace/neon/neon "Intégration Neon dans le Vercel Marketplace"
-[19]: https://vercel.com/docs/integrations/install-an-integration/add-a-connectable-account "Ajouter un compte connectable dans Vercel"
-[20]: https://vercel.com/rassoulmbaye943-7610/~/integrations/neon "Fiche Neon externe Vercel avec les options de liaison"
-[21]: https://neon.com/docs/guides/vercel-previews-integration "Intégration Neon Previews à Vercel"
-[8]: https://neon.com/docs/introduction/regions "Régions Neon"
-[9]: https://neon.com/docs/introduction/plans "Plans et quotas Neon"
-[10]: https://vercel.com/docs/regions "Régions Vercel"
-[11]: https://vercel.com/docs/functions/configuring-functions/region "Configuration de la région des Vercel Functions"
-[12]: https://github.com/rassoulmbaye943-hash/SunuPermis "Dépôt GitHub SunuPermis"
-[5]: https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash "Modèle Gemini 3.8 Flash"
-[6]: https://vercel.com/docs/environment-variables/managing-environment-variables "Gestion des variables d’environnement Vercel"
-[7]: https://vercel.com/docs/deployments/vercel-ignore "Exclusion de fichiers des déploiements Vercel"
+- [Express sur Vercel](https://vercel.com/docs/frameworks/backend/express)
+- [Configuration du projet Vercel](https://vercel.com/docs/project-configuration/vercel-json)
+- [Documentation Neon](https://neon.com/docs)
