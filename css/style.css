@@ -3462,3 +3462,79 @@ main > .section-tight.section-alt .btn-outline {
   color: var(--baobab-900);
   opacity: 1;
 }
+
+/* ---------- Correctifs responsive (en-tête mobile) ---------- */
+/* Le menu mobile fermé ne doit plus dépasser à droite de l'écran
+   (l'ancien décalage horizontal créait un défilement latéral). */
+@media (max-width: 920px) {
+  .main-nav {
+    transform: translateY(-8px);
+  }
+  .main-nav.open {
+    transform: none;
+  }
+}
+
+/* Téléphones : tout l'en-tête (marque, boutons, menu) doit tenir dans l'écran. */
+@media (max-width: 600px) {
+  .site-header .container {
+    gap: 8px;
+  }
+  .brand {
+    font-size: 1.15rem;
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand small {
+    display: none;
+  }
+  .header-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  #headerLoginBtn,
+  #headerProfileBtn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .nav-toggle {
+    padding: 4px;
+  }
+}
+
+/* Petits écrans : l'icône du bouton « Mon compte » est masquée pour gagner de la place. */
+@media (max-width: 480px) {
+  #headerProfileBtn svg {
+    display: none;
+  }
+}
+
+/* Écrans étroits : on masque le bouton de langue (démonstration) pour laisser
+   la place au bouton de connexion / compte et au menu. */
+@media (max-width: 440px) {
+  #langToggle {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    font-size: 1.05rem;
+  }
+  .brand svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Très petits téléphones (≈ 320 px) : on masque aussi le bouton de thème. */
+@media (max-width: 340px) {
+  #themeToggle {
+    display: none;
+  }
+}
