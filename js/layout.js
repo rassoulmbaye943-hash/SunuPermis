@@ -147,19 +147,23 @@ function spFooter() {
 }
 
 function injectHeader(active) {
-  var placeholder = document.getElementById('sp-header-placeholder');
+  var placeholder = document.getElementById("sp-header-placeholder");
   if (placeholder) {
     placeholder.outerHTML = spHeader(active);
+    // L'en-tête vient d'être créé : on affiche « Mon compte » si une session existe.
+    if (window.__SP_API && typeof window.__SP_API.applyHeader === "function") {
+      window.__SP_API.applyHeader();
+    }
   }
 }
 
 function injectFooter() {
-  var placeholder = document.getElementById('sp-footer-placeholder');
+  var placeholder = document.getElementById("sp-footer-placeholder");
   if (placeholder) {
     placeholder.outerHTML = spFooter();
   }
   // Add main.js after footer injection
-  var script = document.createElement('script');
-  script.src = 'js/main.js';
+  var script = document.createElement("script");
+  script.src = "js/main.js";
   document.body.appendChild(script);
 }

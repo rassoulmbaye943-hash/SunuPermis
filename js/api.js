@@ -362,30 +362,36 @@
       .replace(/'/g, "&#039;");
   }
 
+  /* Met à jour le bouton de l'en-tête : « Se connecter » ou « Mon compte ».
+   * Défini au niveau global du module pour pouvoir être rappelé après
+   * l'injection de l'en-tête et à chaque changement d'état de connexion. */
+  function applyHeader() {
+    var logged = !!sessionToken;
+    var btn = document.getElementById("headerLoginBtn");
+    var profileBtn = document.getElementById("headerProfileBtn");
+    if (!btn || !profileBtn) return;
+    if (logged && sessionUser) {
+      btn.style.display = "none";
+      profileBtn.style.display = "inline-flex";
+      profileBtn.innerHTML =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> ' +
+        "Mon compte";
+      profileBtn.setAttribute(
+        "aria-label",
+        "Mon compte — " + (sessionUser.name || sessionUser.email),
+      );
+      profileBtn.setAttribute("title", sessionUser.name || sessionUser.email);
+    } else {
+      btn.style.display = "inline-flex";
+      profileBtn.style.display = "none";
+    }
+  }
+
   /* ------------------------- Boot ------------------------- */
   function boot() {
     loadSession();
+    on("authchange", applyHeader);
 
-    function applyHeader() {
-      var logged = !!sessionToken;
-      var btn = document.getElementById("headerLoginBtn");
-      var profileBtn = document.getElementById("headerProfileBtn");
-      if (!btn || !profileBtn) return;
-      if (logged && sessionUser) {
-        btn.style.display = "none";
-        profileBtn.style.display = "inline-flex";
-        profileBtn.innerHTML =
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> ' +
-          escapeHtml(sessionUser.name || sessionUser.email);
-        profileBtn.setAttribute(
-          "aria-label",
-          "Profil de " + (sessionUser.name || sessionUser.email),
-        );
-      } else {
-        btn.style.display = "inline-flex";
-        profileBtn.style.display = "none";
-      }
-    }
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", applyHeader);
     } else {
@@ -419,6 +425,7 @@
     },
     login: login,
     adminLogin: adminLogin,
+    applyHeader: applyHeader,
     register: register,
     logout: logout,
     me: me,
