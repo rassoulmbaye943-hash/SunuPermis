@@ -1283,7 +1283,7 @@ tbody tr:hover {
 
 /* ---------- Scroll reveal (respecte prefers-reduced-motion) ---------- */
 .reveal {
-  opacity: 0;
+  opacity: 1;
   transform: translateY(14px);
 }
 .reveal.in-view {
