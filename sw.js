@@ -1,7 +1,7 @@
 /* SunuPermis — service worker : cache des pages et ressources statiques. */
 "use strict";
 
-const CACHE_NAME = "sunupermis-v21";
+const CACHE_NAME = "sunupermis-v22";
 const CORE_ASSETS = [
   "/",
   "index.html",
@@ -18,11 +18,13 @@ const CORE_ASSETS = [
   "conseils-examen.html",
   "carte-senegal.html",
   "profil.html",
+  "compte.html",
   "admin.html",
   "offres.html",
   "css/style.css",
   "js/main.js",
   "js/layout.js",
+  "js/compte.js",
   "js/i18n.js",
   "js/data-panneaux.js",
   "js/data-quiz.js",
