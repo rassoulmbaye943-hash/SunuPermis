@@ -1,407 +1,310 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Connexion — SunuPermis</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23E0A639'/%3E%3C/svg%3E"
-    />
-    <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#10332B" />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <script src="js/layout.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/i18n.js"></script>
-    <script src="js/progress.js"></script>
-    <script src="js/progress-sync.js"></script>
-    <div id="sp-header-placeholder"></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — SunuPermis</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23E0A639'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#10332B">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<script src="js/layout.js"></script>
+<script src="js/api.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/progress-sync.js"></script>
+<div id="sp-header-placeholder"></div>
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
+      document.addEventListener("DOMContentLoaded", function() {
         injectHeader("profil.html");
       });
     </script>
 
-    <main id="main-content">
-      <section class="section-tight section-alt">
-        <div class="container section-head left">
-          <div class="kicker">Espace personnel</div>
-          <h1>Connexion</h1>
-          <p class="source-note">
-            Connecte-toi ou crée un compte pour retrouver tes quiz, examens
-            blancs et badges — et les synchroniser entre tes appareils.
+<main id="main-content" class="auth-page">
+  <div class="auth-shell">
+
+    <!-- Colonne de présentation -->
+    <aside class="auth-aside" aria-labelledby="authTitle">
+      <div class="auth-aside-inner">
+        <span class="kicker">Espace personnel</span>
+        <h1 id="authTitle">Ton permis, à ton rythme.</h1>
+        <p class="auth-lead">Connecte-toi pour retrouver tes quiz, tes examens blancs et tes badges, sur tous tes appareils.</p>
+        <ul class="auth-benefits">
+          <li>
+            <span class="auth-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+            <div><strong>Progression sauvegardée</strong><span>Quiz, examens blancs et historique de tes scores.</span></div>
+          </li>
+          <li>
+            <span class="auth-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+            <div><strong>Synchronisée partout</strong><span>Téléphone, tablette ou ordinateur : reprends où tu t’es arrêté.</span></div>
+          </li>
+          <li>
+            <span class="auth-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></span>
+            <div><strong>Badges et séries</strong><span>Reste motivé·e jour après jour jusqu’à l’examen.</span></div>
+          </li>
+        </ul>
+        <div id="serverStatus" class="server-status" role="status" aria-live="polite"><span class="dot"></span>Serveur accessible</div>
+      </div>
+    </aside>
+
+    <!-- Formulaires -->
+    <section class="auth-main" aria-label="Accès au compte">
+      <div class="auth-panel">
+
+        <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Accès au compte">
+          <button type="button" id="login-tab" class="tab-btn active" role="tab" aria-controls="pane-login" aria-selected="true" tabindex="0" data-t="login">Connexion</button>
+          <button type="button" id="signup-tab" class="tab-btn" role="tab" aria-controls="pane-signup" aria-selected="false" tabindex="-1" data-t="signup">Inscription</button>
+        </div>
+
+        <!-- Connexion -->
+        <div id="pane-login" class="auth-pane" role="tabpanel" aria-labelledby="login-tab" tabindex="0">
+          <h2>Content de te revoir</h2>
+          <p class="auth-sub">Entre tes identifiants pour accéder à ton compte.</p>
+          <p class="form-msg" id="loginMsg" role="alert"></p>
+          <form id="loginForm">
+            <div class="field">
+              <label for="loginEmail">Adresse e-mail</label>
+              <div class="input-wrap">
+                <svg class="input-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                <input id="loginEmail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="toi@exemple.com">
+              </div>
+            </div>
+            <div class="field">
+              <label for="loginPassword">Mot de passe</label>
+              <div class="input-wrap">
+                <svg class="input-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Ton mot de passe">
+                <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Afficher le mot de passe" aria-pressed="false">
+                  <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19c-6.4 0-10-7-10-7a18 18 0 0 1 4.1-4.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.2"/><path d="M3 3l18 18"/></svg>
+                </button>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block auth-submit" id="loginBtn" type="submit">Se connecter</button>
+          </form>
+          <p class="auth-switch">Pas encore de compte ? <button type="button" class="link-btn" data-switch="signup">Créer un compte</button></p>
+          <p class="auth-alt">
+            <a class="auth-admin-link" href="admin.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Espace administrateur
+            </a>
           </p>
         </div>
-      </section>
 
-      <!-- // Programme serveur -------- -->
-      <div
-        id="serverStatus"
-        class="server-status"
-        role="status"
-        aria-live="polite"
-      >
-        <span class="dot"></span>Serveur accessible
-      </div>
-
-      <section class="section">
-        <div class="container">
-          <div
-            class="tabs center"
-            style="justify-content: center"
-            id="authTabs"
-            role="tablist"
-            aria-label="Accès au compte"
-          >
-            <button
-              type="button"
-              id="login-tab"
-              class="tab-btn active"
-              role="tab"
-              aria-controls="pane-login"
-              aria-selected="true"
-              tabindex="0"
-              data-t="login"
-            >
-              Connexion
-            </button>
-            <button
-              type="button"
-              id="signup-tab"
-              class="tab-btn"
-              role="tab"
-              aria-controls="pane-signup"
-              aria-selected="false"
-              tabindex="-1"
-              data-t="signup"
-            >
-              Inscription
-            </button>
-          </div>
-
-          <div
-            id="pane-login"
-            class="auth-card"
-            role="tabpanel"
-            aria-labelledby="login-tab"
-            tabindex="0"
-          >
-            <h3>Se connecter</h3>
-            <p class="form-msg" id="loginMsg" role="alert"></p>
-            <form id="loginForm">
-              <div class="field">
-                <label for="loginEmail">Adresse e-mail</label
-                ><input
-                  id="loginEmail"
-                  type="email"
-                  autocomplete="username"
-                  required
-                  placeholder="toi@exemple.com"
-                />
+        <!-- Inscription -->
+        <div id="pane-signup" class="auth-pane" role="tabpanel" aria-labelledby="signup-tab" tabindex="0" style="display:none;">
+          <h2>Crée ton compte</h2>
+          <p class="auth-sub">C’est gratuit et ça prend moins d’une minute.</p>
+          <p class="form-msg" id="signupMsg" role="alert"></p>
+          <form id="signupForm">
+            <div class="field">
+              <label for="signupName">Nom complet</label>
+              <div class="input-wrap">
+                <svg class="input-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                <input id="signupName" autocomplete="name" required placeholder="Ex. Awa Ndiaye">
               </div>
-              <div class="field">
-                <label for="loginPassword">Mot de passe</label
-                ><input
-                  id="loginPassword"
-                  type="password"
-                  autocomplete="current-password"
-                  required
-                  placeholder="••••••••"
-                />
+            </div>
+            <div class="field">
+              <label for="signupEmail">Adresse e-mail</label>
+              <div class="input-wrap">
+                <svg class="input-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                <input id="signupEmail" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="toi@exemple.com">
               </div>
-              <button
-                class="btn btn-primary btn-block"
-                id="loginBtn"
-                type="submit"
-              >
-                Se connecter
-              </button>
-            </form>
-            <p class="auth-alt">
-              <a class="auth-admin-link" href="admin.html">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="4" y="11" width="16" height="10" rx="2" />
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                </svg>
-                Espace administrateur
-              </a>
-            </p>
-          </div>
-
-          <div
-            id="pane-signup"
-            class="auth-card"
-            role="tabpanel"
-            aria-labelledby="signup-tab"
-            tabindex="0"
-            style="display: none"
-          >
-            <h3>Créer un compte</h3>
-            <p class="form-msg" id="signupMsg" role="alert"></p>
-            <form id="signupForm">
-              <div class="field">
-                <label for="signupName">Nom complet</label
-                ><input id="signupName" required placeholder="Ex. Awa Ndiaye" />
+            </div>
+            <div class="field">
+              <label for="signupObjective">Objectif de permis</label>
+              <div class="input-wrap input-wrap--plain">
+                <select id="signupObjective"><option>Voiture (B)</option><option>Moto (A)</option><option>Poids lourd (C)</option><option>Transport en commun (D)</option></select>
               </div>
-              <div class="field">
-                <label for="signupEmail">Adresse e-mail</label
-                ><input
-                  id="signupEmail"
-                  type="email"
-                  required
-                  autocomplete="email"
-                />
+            </div>
+            <div class="field">
+              <label for="signupPassword">Mot de passe</label>
+              <div class="input-wrap">
+                <svg class="input-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <input id="signupPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="8 caractères minimum" aria-describedby="pwMeterText">
+                <button type="button" class="pw-toggle" data-target="signupPassword" aria-label="Afficher le mot de passe" aria-pressed="false">
+                  <svg class="eye-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19c-6.4 0-10-7-10-7a18 18 0 0 1 4.1-4.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.2"/><path d="M3 3l18 18"/></svg>
+                </button>
               </div>
-              <div class="field">
-                <label for="signupObjective">Objectif de permis</label>
-                <select id="signupObjective">
-                  <option>Voiture (B)</option>
-                  <option>Moto (A)</option>
-                  <option>Poids lourd (C)</option>
-                  <option>Transport en commun (D)</option>
-                </select>
+              <div class="pw-meter" id="pwMeter" data-level="0">
+                <div class="pw-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <small id="pwMeterText" aria-live="polite">8 caractères minimum</small>
               </div>
-              <div class="field">
-                <label for="signupPassword"
-                  >Mot de passe (min. 8 caractères)</label
-                ><input
-                  id="signupPassword"
-                  type="password"
-                  required
-                  minlength="8"
-                  autocomplete="new-password"
-                />
-              </div>
-              <button class="btn btn-primary btn-block" type="submit">
-                Créer mon compte
-              </button>
-            </form>
-          </div>
+            </div>
+            <button class="btn btn-primary btn-block auth-submit" id="signupBtn" type="submit">Créer mon compte</button>
+          </form>
+          <p class="auth-switch">Déjà inscrit·e ? <button type="button" class="link-btn" data-switch="login">Se connecter</button></p>
         </div>
-      </section>
-    </main>
-    <script>
-      (function () {
-        "use strict";
-        // Déjà connecté : la page « Mon compte » est ailleurs.
-        try {
-          if (localStorage.getItem("sp_session")) {
-            location.replace("compte.html");
-            return;
+
+      </div>
+    </section>
+  </div>
+</main>
+      <script>
+        (function () {
+          'use strict';
+          // Déjà connecté : la page « Mon compte » est ailleurs.
+          try { if (localStorage.getItem('sp_session')) { location.replace('compte.html'); return; } } catch (e) { /* stockage indisponible */ }
+
+          var api = window.__SP_API;
+          var el = function (id) { return document.getElementById(id); };
+          function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+          var loginForm = el('loginForm');
+          var signupForm = el('signupForm');
+          var loginMsg = el('loginMsg');
+          var signupMsg = el('signupMsg');
+          var statusEl = el('serverStatus');
+
+          function updateStatus(online) {
+            if (!statusEl) return;
+            statusEl.className = 'server-status ' + (online ? 'online' : 'offline');
+            statusEl.innerHTML = '<span class="dot"></span>' + (online ? 'Base de données connectée' : 'Serveur inaccessible (démo hors ligne)');
           }
-        } catch (e) {
-          /* stockage indisponible */
-        }
 
-        var api = window.__SP_API;
-        var el = function (id) {
-          return document.getElementById(id);
-        };
-        function $$(s) {
-          return Array.prototype.slice.call(document.querySelectorAll(s));
-        }
+          function showMsg(msgEl, text, kind) {
+            if (!msgEl) return;
+            msgEl.textContent = text;
+            msgEl.className = 'form-msg ' + (kind || 'info') + ' show';
+          }
 
-        var loginForm = el("loginForm");
-        var signupForm = el("signupForm");
-        var loginMsg = el("loginMsg");
-        var signupMsg = el("signupMsg");
-        var statusEl = el("serverStatus");
+          function hideMsg(msgEl) {
+            if (!msgEl) return;
+            msgEl.className = 'form-msg';
+          }
 
-        function updateStatus(online) {
-          if (!statusEl) return;
-          statusEl.className =
-            "server-status " + (online ? "online" : "offline");
-          statusEl.innerHTML =
-            '<span class="dot"></span>' +
-            (online
-              ? "Base de données connectée"
-              : "Serveur inaccessible (démo hors ligne)");
-        }
+          function setLoading(btn, on) {
+            if (!btn) return;
+            btn.disabled = on;
+            btn.classList.toggle('loading', on);
+          }
 
-        function showMsg(msgEl, text, kind) {
-          if (!msgEl) return;
-          msgEl.textContent = text;
-          msgEl.className = "form-msg " + (kind || "info") + " show";
-        }
-
-        function hideMsg(msgEl) {
-          if (!msgEl) return;
-          msgEl.className = "form-msg";
-        }
-
-        function setLoading(btn, on) {
-          if (!btn) return;
-          btn.disabled = on;
-          btn.classList.toggle("loading", on);
-        }
-
-        // --- Connexion ---
-        if (loginForm) {
-          loginForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-            hideMsg(loginMsg);
-            var email = el("loginEmail").value.trim();
-            var password = el("loginPassword").value;
-            if (!email || !password) {
-              showMsg(
-                loginMsg,
-                "Merci de saisir e-mail et mot de passe.",
-                "info",
-              );
-              return;
-            }
-            setLoading(el("loginBtn"), true);
-            api
-              .login(email, password)
-              .then(function (user) {
-                showMsg(
-                  loginMsg,
-                  "Bienvenue " + user.name + " · vous êtes connecté.",
-                  "ok",
-                );
-                setTimeout(function () {
-                  location.href = "progression.html";
-                }, 400);
-              })
-              .catch(function (err) {
-                showMsg(
-                  loginMsg,
-                  (err && err.message) ||
-                    err ||
-                    "E-mail ou mot de passe incorrect.",
-                  "err",
-                );
-              })
-              .finally(function () {
-                setLoading(el("loginBtn"), false);
-              });
-          });
-        }
-
-        // --- Inscription ---
-        if (signupForm) {
-          signupForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-            hideMsg(signupMsg);
-            var name = el("signupName").value.trim();
-            var email = el("signupEmail").value.trim();
-            var objective = el("signupObjective").value;
-            var password = el("signupPassword").value;
-            if (!name) {
-              showMsg(signupMsg, "Le nom complet est requis.", "info");
-              return;
-            }
-            if (!email) {
-              showMsg(signupMsg, "L'adresse e-mail est requise.", "info");
-              return;
-            }
-            if (password.length < 8) {
-              showMsg(
-                signupMsg,
-                "Le mot de passe doit contenir au moins 8 caractères.",
-                "info",
-              );
-              return;
-            }
-            setLoading(
-              el("signupBtn") ||
-                signupForm.querySelector('button[type="submit"]'),
-              true,
-            );
-            api
-              .register(name, email, password, objective)
-              .then(function (user) {
-                showMsg(
-                  signupMsg,
-                  "Compte créé · bienvenue " + user.name + ".",
-                  "ok",
-                );
-                setTimeout(function () {
-                  location.href = "progression.html";
-                }, 400);
-              })
-              .catch(function (err) {
-                showMsg(
-                  signupMsg,
-                  (err && err.message) ||
-                    err ||
-                    "Erreur lors de la création du compte.",
-                  "err",
-                );
-              })
-              .finally(function () {
-                signupForm
-                  .querySelectorAll('button[type="submit"]')
-                  .forEach(function (b) {
-                    b.disabled = false;
-                    b.classList.remove("loading");
-                  });
-              });
-          });
-        }
-
-        // --- Onglets Connexion / Inscription ---
-        $$("#authTabs .tab-btn").forEach(function (b) {
-          b.addEventListener("click", function () {
-            $$("#authTabs .tab-btn").forEach(function (x) {
-              var active = x === b;
-              x.classList.toggle("active", active);
-              x.setAttribute("aria-selected", active ? "true" : "false");
-              x.tabIndex = active ? 0 : -1;
+          // --- Connexion ---
+          if (loginForm) {
+            loginForm.addEventListener('submit', function (e) {
+              e.preventDefault();
+              hideMsg(loginMsg);
+              var email = el('loginEmail').value.trim();
+              var password = el('loginPassword').value;
+              if (!email || !password) { showMsg(loginMsg, 'Merci de saisir e-mail et mot de passe.', 'info'); return; }
+              setLoading(el('loginBtn'), true);
+              api.login(email, password).then(function (user) {
+                showMsg(loginMsg, 'Bienvenue ' + user.name + ' · vous êtes connecté.', 'ok');
+                setTimeout(function () { location.href = 'progression.html'; }, 400);
+              }).catch(function (err) {
+                showMsg(loginMsg, (err && err.message) || err || 'E-mail ou mot de passe incorrect.', 'err');
+              }).finally(function () { setLoading(el('loginBtn'), false); });
             });
-            ["pane-login", "pane-signup"].forEach(function (id) {
-              var panel = el(id);
-              var active = id === "pane-" + b.dataset.t;
-              panel.style.display = active ? "block" : "none";
-              panel.setAttribute("aria-hidden", active ? "false" : "true");
+          }
+
+          // --- Inscription ---
+          if (signupForm) {
+            signupForm.addEventListener('submit', function (e) {
+              e.preventDefault();
+              hideMsg(signupMsg);
+              var name = el('signupName').value.trim();
+              var email = el('signupEmail').value.trim();
+              var objective = el('signupObjective').value;
+              var password = el('signupPassword').value;
+              if (!name) { showMsg(signupMsg, 'Le nom complet est requis.', 'info'); return; }
+              if (!email) { showMsg(signupMsg, 'L\'adresse e-mail est requise.', 'info'); return; }
+              if (password.length < 8) { showMsg(signupMsg, 'Le mot de passe doit contenir au moins 8 caractères.', 'info'); return; }
+              setLoading(el('signupBtn') || signupForm.querySelector('button[type="submit"]'), true);
+              api.register(name, email, password, objective).then(function (user) {
+                showMsg(signupMsg, 'Compte créé · bienvenue ' + user.name + '.', 'ok');
+                setTimeout(function () { location.href = 'progression.html'; }, 400);
+              }).catch(function (err) {
+                showMsg(signupMsg, (err && err.message) || err || 'Erreur lors de la création du compte.', 'err');
+              }).finally(function () {
+                signupForm.querySelectorAll('button[type="submit"]').forEach(function (b) { b.disabled = false; b.classList.remove('loading'); });
+              });
+            });
+          }
+
+          // --- Onglets Connexion / Inscription ---
+          $$('#authTabs .tab-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+              $$('#authTabs .tab-btn').forEach(function (x) {
+                var active = x === b;
+                x.classList.toggle('active', active);
+                x.setAttribute('aria-selected', active ? 'true' : 'false');
+                x.tabIndex = active ? 0 : -1;
+              });
+              ['pane-login', 'pane-signup'].forEach(function (id) {
+                var panel = el(id);
+                var active = id === 'pane-' + b.dataset.t;
+                panel.style.display = active ? 'block' : 'none';
+                panel.setAttribute('aria-hidden', active ? 'false' : 'true');
+              });
             });
           });
-        });
-        el("authTabs").addEventListener("keydown", function (e) {
-          var current = e.target.closest("[role=tab]");
-          if (!current) return;
-          var buttons = Array.from(
-            el("authTabs").querySelectorAll("[role=tab]"),
-          );
-          var next = buttons[buttons.indexOf(current) === 0 ? 1 : 0];
-          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-            e.preventDefault();
-            next.focus();
-            next.click();
-          }
-        });
+          el('authTabs').addEventListener('keydown', function (e) {
+            var current = e.target.closest('[role=tab]'); if (!current) return;
+            var buttons = Array.from(el('authTabs').querySelectorAll('[role=tab]'));
+            var next = buttons[buttons.indexOf(current) === 0 ? 1 : 0];
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); next.focus(); next.click(); }
+          });
 
-        // --- Serveur en ligne / hors ligne en temps réel ---
-        api.on("onlinechange", updateStatus);
-        updateStatus(api.online());
-      })();
-    </script>
+          // Liens « Créer un compte » / « Se connecter » sous les formulaires
+          $$('[data-switch]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var tab = el(b.dataset.switch + '-tab');
+              if (tab) { tab.click(); tab.scrollIntoView({ block: 'nearest' }); }
+            });
+          });
+
+          // --- Afficher / masquer le mot de passe ---
+          $$('.pw-toggle').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var input = el(btn.dataset.target);
+              if (!input) return;
+              var show = input.type === 'password';
+              input.type = show ? 'text' : 'password';
+              btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+              btn.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+              input.focus();
+            });
+          });
+
+          // --- Robustesse du mot de passe (indicatif, la règle reste 8 caractères minimum) ---
+          var pwInput = el('signupPassword'), meter = el('pwMeter'), meterText = el('pwMeterText');
+          if (pwInput && meter && meterText) {
+            var LABELS = ['', 'Faible', 'Moyen', 'Bon', 'Excellent'];
+            pwInput.addEventListener('input', function () {
+              var v = pwInput.value, level = 0, text;
+              if (!v.length) {
+                text = '8 caractères minimum';
+              } else if (v.length < 8) {
+                var missing = 8 - v.length;
+                text = 'Encore ' + missing + ' caractère' + (missing > 1 ? 's' : '');
+              } else {
+                level = 1;
+                if (v.length >= 12) level++;
+                if (/[A-Za-z]/.test(v) && /\d/.test(v)) level++;
+                if (/[A-Z]/.test(v) && /[^A-Za-z0-9]/.test(v)) level++;
+                level = Math.min(level, 4);
+                text = 'Robustesse : ' + LABELS[level];
+              }
+              meter.dataset.level = String(level);
+              meterText.textContent = text;
+            });
+          }
+
+          // --- Serveur en ligne / hors ligne en temps réel ---
+          api.on('onlinechange', updateStatus);
+          updateStatus(api.online());
+        })();
+      </script>
     <div id="sp-footer-placeholder"></div>
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
+      document.addEventListener("DOMContentLoaded", function() {
         injectFooter();
       });
     </script>
-    <script>
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", function () {
-          navigator.serviceWorker.register("sw.js").catch(function () {});
-        });
-      }
-    </script>
-    <script src="js/raoul-chat.js"></script>
-  </body>
+    <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () { }); }); }</script>
+  <script src="js/raoul-chat.js"></script>
+</body>
 </html>
