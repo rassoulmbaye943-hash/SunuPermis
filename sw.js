@@ -1,7 +1,7 @@
 /* SunuPermis — service worker : cache des pages et ressources statiques. */
 "use strict";
 
-const CACHE_NAME = "sunupermis-v23";
+const CACHE_NAME = "sunupermis-v24";
 const CORE_ASSETS = [
   "/",
   "index.html",

@@ -387,6 +387,11 @@
     }
   }
 
+  // La session doit être lue dès le chargement du script : certains scripts de page
+  // (ex. compte.js, progress-sync.js) appellent l'API avant l'événement DOMContentLoaded.
+  // Sans cela, la requête part sans jeton Authorization et le serveur répond 401.
+  loadSession();
+
   /* ------------------------- Boot ------------------------- */
   function boot() {
     loadSession();
