@@ -334,6 +334,9 @@
   function adminDeleteQuestion(id) {
     return apiDelete("api/admin/questions/" + encodeURIComponent(id));
   }
+  function adminMessages() {
+    return apiGet("api/contact");
+  }
 
   /* ------------------------- Événements ------------------------- */
   var handlers = {};
@@ -374,8 +377,8 @@
       btn.style.display = "none";
       profileBtn.style.display = "inline-flex";
       profileBtn.innerHTML =
-        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg> ' +
-        "Mon compte";
+        '<svg class="hdr-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>' +
+        '<span class="hdr-label">Mon compte</span>';
       profileBtn.setAttribute(
         "aria-label",
         "Mon compte — " + (sessionUser.name || sessionUser.email),
@@ -445,6 +448,7 @@
     adminQuestions: adminQuestions,
     adminAddQuestion: adminAddQuestion,
     adminDeleteQuestion: adminDeleteQuestion,
+    adminMessages: adminMessages,
     escapeHtml: escapeHtml,
     on: on,
     dispatch: dispatch,

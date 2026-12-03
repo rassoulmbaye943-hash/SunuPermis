@@ -1,272 +1,1210 @@
-/* SunuPermis — tableau de bord administrateur relié au backend.
- *
- * En ligne : tout est servi par l'API (questions, utilisateurs, statistiques).
- * Hors ligne : l'ancienne démo locale continue de fonctionner (lecture seule
- * pour les questions de la banque, ajouts en mémoire jusqu'au retour en ligne).
- */
+/* SunuPermis — espace d'administration (admin.html).
+   Tableau de bord, questions, utilisateurs, messages et contenus.
+   Toutes les données viennent de l'API (comptes administrateur uniquement). */
 (function () {
-  'use strict';
+  "use strict";
 
   var api = window.__SP_API;
-  var el = function (id) { return document.getElementById(id); };
-  var $ = function (s) { return document.querySelector(s); };
-  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-
-  var STATE = {
-    online: api ? api.online() : false,
-    admin: false,
-    questions: [],
-    users: [],
-    stats: null
+  var el = function (id) {
+    return document.getElementById(id);
+  };
+  var $$ = function (sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   };
 
-  /* ------------------------- Helpers ------------------------- */
-  function escapeHtml(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  var THEMES = {
+    panneaux: "Panneaux",
+    priorites: "Priorités",
+    vitesse: "Vitesse",
+    securite: "Sécurité",
+    depassement: "Dépassement",
+    stationnement: "Stationnement",
+    feux: "Feux et marquage",
+    comportement: "Comportement / permis",
+    manoeuvres: "Manœuvres",
+    autoroute: "Autoroute",
+    divers: "Divers",
+  };
+  var VIEWS = {
+    dashboard: {
+      title: "Tableau de bord",
+      sub: "Vue d’ensemble de la plateforme.",
+    },
+    questions: {
+      title: "Questions",
+      sub: "Banque de questions du quiz et de l’examen blanc.",
+    },
+    users: { title: "Utilisateurs", sub: "Comptes inscrits sur SunuPermis." },
+    messages: {
+      title: "Messages",
+      sub: "Messages reçus par le formulaire de contact.",
+    },
+    content: {
+      title: "Contenus",
+      sub: "Panneaux de signalisation et vidéos pédagogiques.",
+    },
+  };
+  var PAGE = 50;
+
+  var S = {
+    online: true,
+    admin: null,
+    stats: null,
+    questions: [],
+    users: [],
+    messages: null,
+    panneaux: null,
+    videos: null,
+    qf: { q: "", theme: "", status: "" },
+    qShown: PAGE,
+    uf: { q: "", role: "" },
+    cTab: "panneaux",
+    cq: "",
+    pShown: PAGE,
+    ans: ["", "", "", ""],
+    correct: 0,
+    toDelete: null,
+  };
+
+  /* ---------- Utilitaires ---------- */
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      }[c];
+    });
+  }
+  function norm(v) {
+    return String(v == null ? "" : v)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+  function themeLabel(t) {
+    return THEMES[t] || (t ? t.charAt(0).toUpperCase() + t.slice(1) : "—");
+  }
+  function initials(name) {
+    var p = String(name || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (!p.length) return "?";
+    return (
+      p[0].charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")
+    ).toUpperCase();
+  }
+  function fmtDate(v) {
+    var d = new Date(v);
+    return isNaN(d.getTime())
+      ? "—"
+      : d.toLocaleDateString("fr-FR", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+  }
+  function fmtDateTime(v) {
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return "—";
+    return (
+      d.toLocaleDateString("fr-FR", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }) +
+      " à " +
+      d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+    );
+  }
+  function plural(n, one, many) {
+    return n + " " + (n > 1 ? many : one);
+  }
+  function errText(r, fallback) {
+    return (r && r.data && r.data.erreur) || fallback;
   }
 
-  function showToast(kind, msg, sub) {
-    var stack = el('toastStack');
-    if (!stack) return;
-    var t = document.createElement('div');
-    t.className = 'toast ' + kind;
-    t.innerHTML = '<span class="toast-icon">' + (kind === 'ok' ? '&#10003;' : '&#10007;') + '</span>' +
-      '<div><div class="toast-msg">' + escapeHtml(msg) + '</div>' +
-      (sub ? '<div class="toast-sub">' + escapeHtml(sub) + '</div>' : '') + '</div>';
-    stack.appendChild(t);
-    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 7000);
-  }
-
-  function setStatus(elId, online) {
-    var s = el(elId);
-    if (!s) return;
-    s.className = 'server-status' + (online ? ' online' : ' offline');
-    s.innerHTML = '<span class="dot"></span>' + (online ? 'Base de données connectée' : 'Serveur inaccessible');
-  }
-
-  function setSubmitting(form, on) {
-    if (!form) return;
-    form.querySelectorAll('button[type="submit"]').forEach(function (b) { b.disabled = on; });
-    if (on) form.querySelector('.btn--sync') && form.querySelector('.btn--sync').classList.add('loading');
-    else form.querySelector('.btn--sync') && form.querySelector('.btn--sync').classList.remove('loading');
-  }
-
-  function renderBadge(text, kind) {
-    return '<span class="badge badge-' + (kind || 'verified') + '">' + escapeHtml(text) + '</span>';
-  }
-
-  /* ------------------------- Authentification ------------------------- */
-  function checkAuth() {
-    if (!api || !STATE.online) return Promise.resolve(false);
-    return api.me().then(function (user) {
-      STATE.admin = user && user.role === 'admin';
-      return STATE.admin;
-    }).catch(function () { return false; });
-  }
-
-  /* ------------------------- Rendus ------------------------- */
-  function renderDashboard() {
-    if (!STATE.stats) return;
-    var grid = el('statsGrid');
-    if (!grid) return;
-    grid.innerHTML =
-      '<div class="stat-card"><div class="card-icon" style="width:34px;height:34px;margin-bottom:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 0 1 4.7 1.1c0 1.7-2.2 1.9-2.2 3.5"/></svg></div><div class="stat-num">' + STATE.stats.users +
-      '</div><div class="stat-label">Comptes</div></div>' +
-      '<div class="stat-card"><div class="card-icon" style="width:34px;height:34px;margin-bottom:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 0 1 4.7 1.1c0 1.7-2.2 1.9-2.2 3.5"/></svg></div><div class="stat-num">' + STATE.stats.questions +
-      '</div><div class="stat-label">Questions</div></div>' +
-      '<div class="stat-card"><div class="card-icon" style="width:34px;height:34px;margin-bottom:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5L21.5 12L12 21.5L2.5 12Z"/></svg></div><div class="stat-num">' + STATE.stats.panneaux +
-      '</div><div class="stat-label">Panneaux</div></div>' +
-      '<div class="stat-card"><div class="card-icon" style="width:34px;height:34px;margin-bottom:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="14" height="14" rx="2"/><path d="M16.5 10l5-3v10l-5-3Z"/></svg></div><div class="stat-num">' + STATE.stats.videos +
-      '</div><div class="stat-label">Vidéos</div></div>';
-
-    var exams = STATE.stats.examsTaken || 0;
-    var quizzes = STATE.stats.quizzesTaken || 0;
-    el('quizExamLine').innerHTML =
-      'Quiz terminés : ' + quizzes + ' · Examens blancs terminés : ' + exams;
-  }
-
-  function renderQuestions(list) {
-    var tbody = el('qTableBody');
-    if (!tbody) return;
-    if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="6" class="center">Aucune question.</td></tr>';
-      return;
+  function toast(msg, kind) {
+    var stack = el("toastStack");
+    if (!stack) {
+      stack = document.createElement("div");
+      stack.id = "toastStack";
+      stack.className = "toast-stack";
+      stack.setAttribute("role", "status");
+      stack.setAttribute("aria-live", "polite");
+      document.body.appendChild(stack);
     }
-    tbody.innerHTML = list.map(function (q) {
-      var verified = q.verified ? renderBadge('Vérifiée') : renderBadge('À confirmer', 'accent');
-      var adminNote = q.custom ? '<span class="badge" style="font-size:.72rem;">ajoutée</span>' : '';
-      return '<tr>' +
-        '<td>' + escapeHtml(q.theme || '–') + '</td>' +
-        '<td>' + escapeHtml(q.q) + '</td>' +
-        '<td>' + verified + adminNote + '</td>' +
-        '<td>' + (q.source ? escapeHtml(q.source) : '–') + '</td>' +
-        '<td class="center">' + (q.custom ? '<button class="btn btn-sm btn-outline" data-del="' + escapeHtml(q.id) + '">Supprimer</button>' : '–') + '</td>' +
-        '</tr>';
-    }).join('');
-    $$('#qTableBody [data-del]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (!confirm('Supprimer cette question ?')) return;
-        api.adminDeleteQuestion(btn.dataset.del).then(function () {
-          showToast('ok', 'Question supprimée.');
-          refreshQuestions();
-        }).catch(function (err) { showToast('err', 'Impossible de supprimer : ' + err); });
+    var t = document.createElement("div");
+    t.className = "toast " + (kind || "ok");
+    t.textContent = msg;
+    stack.appendChild(t);
+    setTimeout(function () {
+      t.remove();
+    }, 4200);
+  }
+  function showMsg(node, text, kind) {
+    if (!node) return;
+    node.textContent = text;
+    node.className = "form-msg " + (kind || "info") + " show";
+  }
+  function hideMsg(node) {
+    if (node) node.className = "form-msg";
+  }
+  function setLoading(btn, on) {
+    if (!btn) return;
+    btn.disabled = on;
+    btn.classList.toggle("loading", on);
+  }
+  function setStatus(online) {
+    S.online = online;
+    var n = el("admStatus");
+    if (!n) return;
+    n.className = "server-status " + (online ? "online" : "offline");
+    n.innerHTML =
+      '<span class="dot"></span>' +
+      (online ? "Serveur connecté" : "Serveur inaccessible");
+  }
+
+  /* ---------- Boîtes de dialogue ---------- */
+  function openDialog(d) {
+    if (typeof d.showModal === "function") {
+      if (!d.open) d.showModal();
+    } else {
+      d.setAttribute("open", "");
+    }
+  }
+  function closeDialog(d) {
+    if (typeof d.close === "function") {
+      if (d.open) d.close();
+    } else {
+      d.removeAttribute("open");
+    }
+  }
+  $$("dialog.adm-dialog").forEach(function (d) {
+    d.addEventListener("click", function (e) {
+      if (e.target === d) closeDialog(d);
+    });
+    $$("[data-close]", d).forEach(function (b) {
+      b.addEventListener("click", function () {
+        closeDialog(d);
       });
     });
-  }
-
-  function renderUsers(list) {
-    var tbody = el('userTableBody');
-    if (!tbody) return;
-    if (!list.length) { tbody.innerHTML = '<tr><td colspan="5" class="center">Aucun compte.</td></tr>'; return; }
-    tbody.innerHTML = list.map(function (u) {
-      return '<tr>' +
-        '<td>' + escapeHtml(u.email) + '</td>' +
-        '<td>' + renderBadge(u.role === 'admin' ? 'Administrateur' : 'Utilisateur', u.role === 'admin' ? 'verified' : 'accent') + '</td>' +
-        '<td>' + escapeHtml(new Date(u.createdAt).toLocaleDateString('fr-FR')) + '</td>' +
-        '<td>' + u.quizzes + '</td><td>' + u.exams + '</td></tr>';
-    }).join('');
-  }
-
-  function renderPanneux() {
-    el('pCount').textContent = STATE.stats ? STATE.stats.panneaux : '–';
-    el('vCount').textContent = STATE.stats ? STATE.stats.videos : '–';
-  }
-
-  /* ------------------------- Tour d'acte API ------------------------- */
-  function refreshQuestions() {
-    if (!api || !STATE.online) return;
-    api.adminQuestions({ limit: 100 }).then(function (r) {
-      if (r.ok) { STATE.questions = r.data.results || []; renderQuestions(STATE.questions); }
-    }).catch(function () { /* inattendu */ });
-  }
-
-  function addQuestion(form) {
-    var theme = el('qCat').value;
-    var q = el('qText').value;
-    var reps = el('qReps').value.split(';').map(function (s) { return s.trim(); }).filter(Boolean);
-    var correct = parseInt(el('qCorrect').value, 10);
-    var exp = el('qExp').value;
-    var source = el('qSource').value;
-    var verified = el('qVerified').checked;
-    if (!q || reps.length < 2) { showToast('err', 'Question et au moins deux réponses requises.'); return; }
-    if (!(correct >= 0 && correct < reps.length)) { showToast('err', 'Index de bonne réponse invalide.'); return; }
-    setSubmitting(form, true);
-    var payload = { theme: theme, q: q, rep: reps, correct: correct, exp: exp, source: source, verified: verified };
-    api.adminAddQuestion(payload).then(function (r) {
-      if (r.ok) {
-        showToast('ok', 'Question enregistrée sur le serveur.');
-        el('qText').value = ''; el('qReps').value = ''; el('qCorrect').value = '0';
-        el('qSource').value = ''; el('qVerified').checked = false;
-        refreshQuestions();
-      } else { showToast('err', r.data && (r.data.erreur || r.data.error) ? (r.data.erreur || r.data.error) : 'Erreur'); }
-    }).catch(function (err) { showToast('err', 'Serveur inaccessible : ' + err); }).finally(function () { setSubmitting(form, false); });
-  }
-
-  function loadLocalQuestions() {
-    STATE.questions = QUIZ_BANK.map(function (q) { return Object.assign({}, q, { verified: q.verified, source: q.source }); });
-    $$('#qTableBody [data-del]').forEach(function (b) { b.remove(); });
-  }
-
-  function refreshUsers() {
-    if (!api || !STATE.online) return;
-    api.adminUsers().then(function (r) {
-      if (r.ok) { STATE.users = r.data.results || []; renderUsers(STATE.users); }
-    }).catch(function () {});
-  }
-
-  // ---------- Formulaire d'ajout (admin) ----------
-  function bindAddForm() {
-    var form = el('addQForm');
-    if (!form) return;
-    el('saveQBtn').addEventListener('click', function (e) {
-      e.preventDefault();
-      addQuestion(form);
-    });
-    el('saveQLocalBtn').addEventListener('click', function (e) {
-      e.preventDefault();
-      if (STATE.online) { showToast('err', 'Le serveur est joignable : utilisez "Enregistrer" (serveur).'); return; }
-      var theme = el('qCat').value, q = el('qText').value;
-      var reps = el('qReps').value.split(';').map(function (s) { return s.trim(); }).filter(Boolean);
-      var correct = parseInt(el('qCorrect').value, 10);
-      var exp = el('qExp').value, source = el('qSource').value;
-      if (!q || reps.length < 2) { showToast('err', 'Question et au moins deux réponses requises.'); return; }
-      if (!(correct >= 0 && correct < reps.length)) { showToast('err', 'Index de bonne réponse invalide.'); return; }
-      STATE.questions.unshift({ theme: theme, q: q, rep: reps, correct: correct, exp: exp, source: source, verified: false, custom: true });
-      renderQuestions(STATE.questions);
-      showToast('ok', 'Question enregistrée (démonstration, non persistée).');
-      el('qText').value = ''; el('qReps').value = ''; el('qCorrect').value = '0'; el('qSource').value = '';
+  });
+  function confirmAction(opts) {
+    return new Promise(function (resolve) {
+      var d = el("confirmDialog"),
+        ok = el("confirmOk");
+      el("confirmTitle").textContent = opts.title;
+      el("confirmText").textContent = opts.text;
+      ok.textContent = opts.label || "Confirmer";
+      var done = false;
+      function finish(v) {
+        if (done) return;
+        done = true;
+        ok.removeEventListener("click", onOk);
+        d.removeEventListener("close", onClose);
+        closeDialog(d);
+        resolve(v);
+      }
+      function onOk() {
+        finish(true);
+      }
+      function onClose() {
+        finish(false);
+      }
+      ok.addEventListener("click", onOk);
+      d.addEventListener("close", onClose);
+      openDialog(d);
     });
   }
-  /* ------------------------- Init global ------------------------- */
-  function init() {
-    if (!api) { setTimeout(init, 250); return; }
-    STATE.online = api.online();
-    setStatus('qStatus', STATE.online);
-    setStatus('userStatus', STATE.online);
 
-    checkAuth().then(function (isAdmin) {
-      STATE.admin = isAdmin;
-      var gate = el('adminGate');
-      var dash = el('admin-dashboard');
-      var any = el('admin-questions');
-      var users = el('admin-utilisateurs');
-      var pan = el('admin-panneaux');
-      if (!isAdmin) {
-        gate.classList.add('open');
-        dash.style.display = 'none'; any.style.display = 'none'; users.style.display = 'none'; pan.style.display = 'none';
-        showToast('info', 'Accès réservé', 'Connectez-vous avec un compte administrateur.');
+  /* ---------- Porte d'entrée ---------- */
+  function openGate(note) {
+    el("adminApp").hidden = true;
+    el("adminGate").classList.add("open");
+    if (note) showMsg(el("adminLoginMsg"), note, "info");
+  }
+  function openApp() {
+    el("adminGate").classList.remove("open");
+    el("adminApp").hidden = false;
+  }
+
+  var gateForm = el("adminLoginForm");
+  if (gateForm) {
+    gateForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = el("adminLoginMsg"),
+        btn = el("adminLoginBtn");
+      hideMsg(msg);
+      var email = el("adminEmail").value.trim(),
+        pwd = el("adminPassword").value;
+      if (!email || !pwd) {
+        showMsg(
+          msg,
+          "Saisis l’e-mail et le mot de passe administrateur.",
+          "info",
+        );
         return;
       }
-      gate.classList.remove('open');
-      dash.style.display = 'block'; any.style.display = 'block'; users.style.display = 'block'; pan.style.display = 'block';
-      if (STATE.online) {
-        api.adminStats().then(function (r) {
-          if (r.ok) { STATE.stats = r.data; renderDashboard(); }
-        }).catch(function () {});
-        refreshQuestions();
-        refreshUsers();
-      } else {
-        loadLocalQuestions();
-        renderQuestions(STATE.questions);
-        showToast('warn', 'Serveur inaccessible', 'Les ajouts restent en mémoire locale jusqu\'au retour en ligne.');
-      }
-    }).catch(function () { showToast('err', 'Impossible de vérifier le compte.'); });
+      setLoading(btn, true);
+      api
+        .adminLogin(email, pwd)
+        .then(function () {
+          showMsg(msg, "Connexion réussie…", "ok");
+          setTimeout(function () {
+            location.reload();
+          }, 300);
+        })
+        .catch(function (err) {
+          showMsg(
+            msg,
+            (err && err.message) ||
+              err ||
+              "Identifiants administrateur incorrects.",
+            "err",
+          );
+          setLoading(btn, false);
+        });
+    });
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-
-  bindAddForm();
-
-  // Connecteur de l'espace admin (administration gestion)
-  var alForm = el('adminLoginForm');
-  if (alForm) {
-    alForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var msg = el('adminLoginMsg');
-      var email = el('adminEmail').value.trim().toLowerCase();
-      var password = el('adminPassword').value;
-      if (!email || !password) { showToast('err', 'E-mail et mot de passe requis.'); return; }
-      setSubmitting(alForm, true);
-      api.adminLogin(email, password).then(function (user) {
-        showToast('ok', 'Bonjour ' + user.name + ' · espace administrateur.');
-        setTimeout(function () { location.href = 'admin.html'; }, 500);
-      }).catch(function (err) {
-        showToast('err', err || 'E-mail ou mot de passe incorrect.');
-      }).finally(function () { setSubmitting(alForm, false); });
+  var pwToggle = el("adminPwToggle");
+  if (pwToggle) {
+    pwToggle.addEventListener("click", function () {
+      var input = el("adminPassword"),
+        show = input.type === "password";
+      input.type = show ? "text" : "password";
+      pwToggle.setAttribute("aria-pressed", show ? "true" : "false");
+      pwToggle.setAttribute(
+        "aria-label",
+        show ? "Masquer le mot de passe" : "Afficher le mot de passe",
+      );
+      input.focus();
     });
   }
 
-  // Terrain de données
-  (function () {
-    var s = document.createElement('div');
-    s.id = 'toastStack';
-    s.className = 'toast-stack';
-    document.body.appendChild(s);
-  })();
+  /* ---------- Navigation ---------- */
+  function currentView() {
+    var h = (location.hash || "").replace("#", "");
+    return VIEWS[h] ? h : "dashboard";
+  }
+  function showView(name) {
+    Object.keys(VIEWS).forEach(function (v) {
+      el("view-" + v).hidden = v !== name;
+    });
+    $$("#admNav a").forEach(function (a) {
+      if (a.dataset.view === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    revealActiveNav();
+    el("admTitle").textContent = VIEWS[name].title;
+    el("admSub").textContent = VIEWS[name].sub;
+    el("addQBtn").hidden = !(name === "dashboard" || name === "questions");
+    document.title = VIEWS[name].title + " — Administration — SunuPermis";
+    if (name === "content") ensureContent();
+  }
+  window.addEventListener("hashchange", function () {
+    if (S.admin) showView(currentView());
+  });
+
+  // Sur téléphone, le menu défile horizontalement : on garde la section active visible
+  // et on affiche un fondu sur le bord droit tant que d'autres entrées sont cachées.
+  function updateNavFade() {
+    var n = el("admNav");
+    n.classList.toggle(
+      "adm-nav--more",
+      n.scrollWidth - n.clientWidth - n.scrollLeft > 6,
+    );
+  }
+  function revealActiveNav() {
+    var n = el("admNav"),
+      cur = n.querySelector('a[aria-current="page"]');
+    if (cur && n.scrollWidth > n.clientWidth) {
+      var r = cur.getBoundingClientRect(),
+        nr = n.getBoundingClientRect();
+      if (r.left < nr.left || r.right > nr.right) {
+        n.scrollLeft = Math.max(0, r.left - nr.left + n.scrollLeft - 16);
+      }
+    }
+    updateNavFade();
+  }
+  el("admNav").addEventListener("scroll", updateNavFade, { passive: true });
+  window.addEventListener("resize", updateNavFade);
+
+  /* ---------- Tableau de bord ---------- */
+  var KPI_ICONS = {
+    users:
+      '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+    questions:
+      '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17h.01"/>',
+    messages:
+      '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    panneaux:
+      '<path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 8v5M12 16h.01"/>',
+    videos:
+      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/>',
+  };
+  function kpi(tone, icon, value, label, sub) {
+    return (
+      '<div class="adm-kpi" data-tone="' +
+      tone +
+      '"><span class="adm-kpi-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      KPI_ICONS[icon] +
+      "</svg></span>" +
+      "<div><strong>" +
+      esc(value) +
+      "</strong><span>" +
+      esc(label) +
+      "</span>" +
+      (sub ? "<small>" + esc(sub) + "</small>" : "") +
+      "</div></div>"
+    );
+  }
+  function renderStats() {
+    var s = S.stats,
+      grid = el("statsGrid");
+    if (!s) {
+      grid.innerHTML =
+        '<div class="adm-empty">Impossible de charger les statistiques. <button type="button" class="link-btn" data-retry>Réessayer</button></div>';
+      el("activity").innerHTML = "";
+      return;
+    }
+    var admins = s.admins || 0,
+      custom = s.customQuestions || 0;
+    grid.innerHTML =
+      kpi(
+        "green",
+        "users",
+        s.users,
+        "Comptes",
+        admins ? plural(admins, "administrateur", "administrateurs") : "",
+      ) +
+      kpi(
+        "ochre",
+        "questions",
+        s.questions,
+        "Questions",
+        custom ? plural(custom, "ajoutée", "ajoutées") : "banque d’origine",
+      ) +
+      kpi("clay", "messages", s.messages, "Messages", "formulaire de contact") +
+      kpi("blue", "panneaux", s.panneaux, "Panneaux", "signalisation") +
+      kpi("green", "videos", s.videos, "Vidéos", "pédagogiques");
+    var q = s.quizzesTaken || 0,
+      x = s.examsTaken || 0,
+      total = Math.max(q + x, 1);
+    el("activity").innerHTML =
+      '<div class="adm-act"><div class="adm-act-top"><span>Quiz terminés</span><strong>' +
+      esc(q) +
+      '</strong></div><div class="adm-bar"><span style="width:' +
+      Math.round((q / total) * 100) +
+      '%"></span></div></div>' +
+      '<div class="adm-act"><div class="adm-act-top"><span>Examens blancs terminés</span><strong>' +
+      esc(x) +
+      '</strong></div><div class="adm-bar adm-bar--alt"><span style="width:' +
+      Math.round((x / total) * 100) +
+      '%"></span></div></div>' +
+      '<p class="adm-help">Comptabilisés à partir des résultats synchronisés par les utilisateurs.</p>';
+    setCount("cntQuestions", s.questions);
+    setCount("cntUsers", s.users);
+    setCount("cntMessages", s.messages);
+    revealActiveNav();
+  }
+  function setCount(id, n) {
+    var node = el(id);
+    if (!node) return;
+    if (typeof n === "number") {
+      node.textContent = String(n);
+      node.hidden = false;
+    } else {
+      node.hidden = true;
+    }
+  }
+  function renderRecent() {
+    var ul = el("recentUsers");
+    var users = S.users
+      .slice()
+      .sort(function (a, b) {
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      })
+      .slice(0, 5);
+    ul.innerHTML = users.length
+      ? users
+          .map(function (u) {
+            return (
+              '<li><span class="adm-avatar sm" aria-hidden="true">' +
+              esc(initials(u.name || u.email)) +
+              "</span>" +
+              '<div class="adm-li-text"><strong>' +
+              esc(u.name || u.email) +
+              "</strong><span>" +
+              esc(u.email) +
+              "</span></div>" +
+              "<time>" +
+              esc(fmtDate(u.createdAt)) +
+              "</time></li>"
+            );
+          })
+          .join("")
+      : '<li class="adm-empty">Aucun compte pour le moment.</li>';
+
+    var ml = el("recentMessages");
+    var msgs = (S.messages || []).slice(0, 4);
+    ml.innerHTML = msgs.length
+      ? msgs
+          .map(function (m) {
+            return (
+              '<li><span class="adm-avatar sm alt" aria-hidden="true">' +
+              esc(initials(m.nom)) +
+              "</span>" +
+              '<div class="adm-li-text"><strong>' +
+              esc(m.nom) +
+              "</strong><span>" +
+              esc(m.sujet || m.message) +
+              "</span></div>" +
+              "<time>" +
+              esc(fmtDate(m.dateEnvoi)) +
+              "</time></li>"
+            );
+          })
+          .join("")
+      : '<li class="adm-empty">' +
+        (S.messages === null
+          ? "Messages indisponibles."
+          : "Aucun message pour le moment.") +
+        "</li>";
+  }
+
+  /* ---------- Questions ---------- */
+  function fillThemeSelects() {
+    var opts = Object.keys(THEMES)
+      .map(function (k) {
+        return '<option value="' + k + '">' + esc(THEMES[k]) + "</option>";
+      })
+      .join("");
+    el("qCat").innerHTML = opts;
+    el("qThemeFilter").insertAdjacentHTML("beforeend", opts);
+  }
+  function filteredQuestions() {
+    var f = S.qf,
+      q = norm(f.q);
+    return S.questions.filter(function (x) {
+      if (f.theme && x.theme !== f.theme) return false;
+      if (f.status === "verified" && !x.verified) return false;
+      if (f.status === "unverified" && x.verified) return false;
+      if (f.status === "custom" && !x.custom) return false;
+      if (
+        q &&
+        norm(x.q + " " + themeLabel(x.theme) + " " + (x.source || "")).indexOf(
+          q,
+        ) === -1
+      )
+        return false;
+      return true;
+    });
+  }
+  function renderQuestions() {
+    var list = filteredQuestions(),
+      body = el("qTableBody");
+    var shown = list.slice(0, S.qShown);
+    body.innerHTML = shown.length
+      ? shown
+          .map(function (x) {
+            var badges =
+              (x.verified
+                ? '<span class="adm-chip ok">Vérifiée</span>'
+                : '<span class="adm-chip warn">À confirmer</span>') +
+              (x.custom ? ' <span class="adm-chip info">Ajoutée</span>' : "");
+            return (
+              '<tr><td data-label="Thème"><span class="adm-chip">' +
+              esc(themeLabel(x.theme)) +
+              "</span></td>" +
+              '<td data-label="Question" class="adm-q"><button type="button" class="adm-linkbtn" data-open-q="' +
+              esc(x.id) +
+              '">' +
+              esc(x.q) +
+              "</button></td>" +
+              '<td data-label="Statut">' +
+              badges +
+              "</td>" +
+              '<td data-label="Source" class="adm-src">' +
+              (x.source ? esc(x.source) : '<span class="adm-muted">—</span>') +
+              "</td>" +
+              '<td data-label="Actions" class="adm-actions"><button type="button" class="btn btn-outline btn-sm" data-open-q="' +
+              esc(x.id) +
+              '">Voir</button>' +
+              (x.custom
+                ? ' <button type="button" class="btn btn-danger btn-sm" data-del-q="' +
+                  esc(x.id) +
+                  '">Supprimer</button>'
+                : "") +
+              "</td></tr>"
+            );
+          })
+          .join("")
+      : '<tr><td colspan="5" class="adm-empty">Aucune question ne correspond à ta recherche.</td></tr>';
+    el("qCount").textContent = S.questions.length
+      ? plural(list.length, "question", "questions") +
+        (list.length !== S.questions.length ? " sur " + S.questions.length : "")
+      : "";
+    var more = el("qMore");
+    more.hidden = list.length <= S.qShown;
+    if (!more.hidden)
+      more.textContent =
+        "Afficher plus (" + (list.length - S.qShown) + " restantes)";
+  }
+  function findQuestion(id) {
+    for (var i = 0; i < S.questions.length; i++)
+      if (String(S.questions[i].id) === String(id)) return S.questions[i];
+    return null;
+  }
+  function openDetail(id) {
+    var x = findQuestion(id);
+    if (!x) return;
+    var reps = (x.rep || [])
+      .map(function (r, i) {
+        var ok = i === x.correct;
+        return (
+          '<li class="' +
+          (ok ? "ok" : "") +
+          '"><span class="adm-letter">' +
+          String.fromCharCode(65 + i) +
+          "</span><span>" +
+          esc(r) +
+          "</span>" +
+          (ok ? "<em>Bonne réponse</em>" : "") +
+          "</li>"
+        );
+      })
+      .join("");
+    el("detailBody").innerHTML =
+      '<p class="adm-detail-meta"><span class="adm-chip">' +
+      esc(themeLabel(x.theme)) +
+      "</span> " +
+      (x.verified
+        ? '<span class="adm-chip ok">Vérifiée</span>'
+        : '<span class="adm-chip warn">À confirmer</span>') +
+      (x.custom ? ' <span class="adm-chip info">Ajoutée</span>' : "") +
+      "</p>" +
+      '<p class="adm-detail-q">' +
+      esc(x.q) +
+      '</p><ol class="adm-answers">' +
+      reps +
+      "</ol>" +
+      (x.exp ? "<h3>Explication</h3><p>" + esc(x.exp) + "</p>" : "") +
+      '<p class="adm-help">Source : ' +
+      (x.source ? esc(x.source) : "non renseignée") +
+      " · Identifiant : " +
+      esc(x.id) +
+      "</p>";
+    var del = el("detailDelete");
+    del.hidden = !x.custom;
+    del.dataset.id = x.custom ? String(x.id) : "";
+    openDialog(el("detailDialog"));
+  }
+  function deleteQuestion(id) {
+    var x = findQuestion(id);
+    if (!x || !x.custom) return;
+    confirmAction({
+      title: "Supprimer cette question ?",
+      text:
+        "Cette action est définitive : « " +
+        (x.q.length > 90 ? x.q.slice(0, 90) + "…" : x.q) +
+        " »",
+      label: "Supprimer",
+    }).then(function (yes) {
+      if (!yes) return;
+      closeDialog(el("detailDialog"));
+      api
+        .adminDeleteQuestion(id)
+        .then(function (r) {
+          if (r && r.ok === false) {
+            toast(errText(r, "Suppression impossible."), "err");
+            return;
+          }
+          toast("Question supprimée.", "ok");
+          return Promise.all([loadQuestions(), loadStats()]);
+        })
+        .catch(function (e) {
+          toast((e && e.message) || "Suppression impossible.", "err");
+        });
+    });
+  }
+
+  /* ---------- Formulaire « Nouvelle question » ---------- */
+  function renderAnswers(focusIdx) {
+    var box = el("qAnswers");
+    box.innerHTML = S.ans
+      .map(function (v, i) {
+        var L = String.fromCharCode(65 + i);
+        return (
+          '<div class="adm-ans"><input type="radio" name="qCorrect" value="' +
+          i +
+          '"' +
+          (S.correct === i ? " checked" : "") +
+          ' aria-label="Bonne réponse : réponse ' +
+          L +
+          '">' +
+          '<input type="text" class="q-answer" data-i="' +
+          i +
+          '" maxlength="200" placeholder="Réponse ' +
+          L +
+          '" aria-label="Réponse ' +
+          L +
+          '" value="' +
+          esc(v) +
+          '">' +
+          (S.ans.length > 2
+            ? '<button type="button" class="adm-iconbtn" data-rm="' +
+              i +
+              '" aria-label="Retirer la réponse ' +
+              L +
+              '">×</button>'
+            : "") +
+          "</div>"
+        );
+      })
+      .join("");
+    el("qAddAnswer").hidden = S.ans.length >= 6;
+    if (typeof focusIdx === "number") {
+      var inp = box.querySelector('.q-answer[data-i="' + focusIdx + '"]');
+      if (inp) inp.focus();
+    }
+  }
+  function resetQuestionForm() {
+    S.ans = ["", "", "", ""];
+    S.correct = 0;
+    el("addQForm").reset();
+    hideMsg(el("qFormMsg"));
+    renderAnswers();
+  }
+  el("qAnswers").addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.classList.contains("q-answer")) S.ans[Number(t.dataset.i)] = t.value;
+  });
+  el("qAnswers").addEventListener("change", function (e) {
+    if (e.target.name === "qCorrect") S.correct = Number(e.target.value);
+  });
+  el("qAnswers").addEventListener("click", function (e) {
+    var rm = e.target.closest("[data-rm]");
+    if (!rm) return;
+    var i = Number(rm.dataset.rm);
+    S.ans.splice(i, 1);
+    if (S.correct === i) S.correct = 0;
+    else if (S.correct > i) S.correct -= 1;
+    renderAnswers(Math.min(i, S.ans.length - 1));
+  });
+  el("qAddAnswer").addEventListener("click", function () {
+    if (S.ans.length >= 6) return;
+    S.ans.push("");
+    renderAnswers(S.ans.length - 1);
+  });
+  function openQuestionDialog() {
+    resetQuestionForm();
+    openDialog(el("qDialog"));
+    setTimeout(function () {
+      el("qText").focus();
+    }, 30);
+  }
+  el("addQBtn").addEventListener("click", openQuestionDialog);
+
+  el("addQForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = el("qFormMsg"),
+      btn = el("saveQBtn");
+    hideMsg(msg);
+    var theme = el("qCat").value,
+      q = el("qText").value.trim();
+    var exp = el("qExp").value.trim(),
+      source = el("qSource").value.trim(),
+      verified = el("qVerified").checked;
+    if (q.length < 5) {
+      showMsg(msg, "La question doit contenir au moins 5 caractères.", "info");
+      el("qText").focus();
+      return;
+    }
+    var rep = [],
+      correct = -1;
+    S.ans.forEach(function (v, i) {
+      var t = v.trim();
+      if (!t) return;
+      if (i === S.correct) correct = rep.length;
+      rep.push(t);
+    });
+    if (rep.length < 2) {
+      showMsg(msg, "Renseigne au moins deux réponses.", "info");
+      return;
+    }
+    if (correct < 0) {
+      showMsg(
+        msg,
+        "La bonne réponse cochée est vide : coche une réponse renseignée.",
+        "info",
+      );
+      return;
+    }
+    if (verified && !source) {
+      showMsg(msg, "Une question vérifiée doit indiquer sa source.", "info");
+      el("qSource").focus();
+      return;
+    }
+    setLoading(btn, true);
+    api
+      .adminAddQuestion({
+        theme: theme,
+        q: q,
+        rep: rep,
+        correct: correct,
+        exp: exp,
+        source: source,
+        verified: verified,
+      })
+      .then(function (r) {
+        if (r && r.ok === false) {
+          showMsg(
+            msg,
+            errText(r, "Impossible d’enregistrer la question."),
+            "err",
+          );
+          return;
+        }
+        closeDialog(el("qDialog"));
+        toast("Question ajoutée à la banque.", "ok");
+        return Promise.all([loadQuestions(), loadStats()]);
+      })
+      .catch(function (err) {
+        showMsg(
+          msg,
+          (err && err.message) || "Impossible d’enregistrer la question.",
+          "err",
+        );
+      })
+      .finally(function () {
+        setLoading(btn, false);
+      });
+  });
+
+  /* ---------- Utilisateurs ---------- */
+  function renderUsers() {
+    var f = S.uf,
+      q = norm(f.q);
+    var list = S.users
+      .filter(function (u) {
+        if (f.role && (u.role || "user") !== f.role) return false;
+        return (
+          !q || norm((u.name || "") + " " + (u.email || "")).indexOf(q) !== -1
+        );
+      })
+      .sort(function (a, b) {
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+    el("userTableBody").innerHTML = list.length
+      ? list
+          .map(function (u) {
+            var admin = u.role === "admin";
+            return (
+              '<tr><td data-label="Utilisateur"><div class="adm-user"><span class="adm-avatar sm' +
+              (admin ? " alt" : "") +
+              '" aria-hidden="true">' +
+              esc(initials(u.name || u.email)) +
+              "</span>" +
+              '<div class="adm-li-text"><strong>' +
+              esc(u.name || "—") +
+              "</strong><span>" +
+              esc(u.email) +
+              "</span></div></div></td>" +
+              '<td data-label="Rôle"><span class="adm-chip ' +
+              (admin ? "info" : "") +
+              '">' +
+              (admin ? "Administrateur" : "Apprenant") +
+              "</span></td>" +
+              '<td data-label="Objectif">' +
+              (u.objective
+                ? esc(u.objective)
+                : '<span class="adm-muted">—</span>') +
+              "</td>" +
+              '<td data-label="Inscrit le">' +
+              esc(fmtDate(u.createdAt)) +
+              "</td>" +
+              '<td data-label="Quiz">' +
+              esc(u.quizzes != null ? u.quizzes : 0) +
+              "</td>" +
+              '<td data-label="Examens">' +
+              esc(u.exams != null ? u.exams : 0) +
+              "</td></tr>"
+            );
+          })
+          .join("")
+      : '<tr><td colspan="6" class="adm-empty">Aucun utilisateur ne correspond.</td></tr>';
+    el("uCount").textContent = S.users.length
+      ? plural(list.length, "compte", "comptes") +
+        (list.length !== S.users.length ? " sur " + S.users.length : "")
+      : "";
+  }
+
+  /* ---------- Messages ---------- */
+  function renderMessages() {
+    var box = el("messagesList"),
+      list = S.messages;
+    if (list === null) {
+      box.innerHTML =
+        '<div class="adm-empty">Impossible de charger les messages.</div>';
+      el("mCount").textContent = "";
+      return;
+    }
+    el("mCount").textContent = list.length
+      ? plural(list.length, "message", "messages")
+      : "";
+    box.innerHTML = list.length
+      ? list
+          .map(function (m) {
+            var tel = String(m.telephone || "").replace(/[^\d+]/g, "");
+            return (
+              '<article class="adm-msg"><header><span class="adm-avatar sm alt" aria-hidden="true">' +
+              esc(initials(m.nom)) +
+              "</span>" +
+              '<div class="adm-li-text"><strong>' +
+              esc(m.nom) +
+              "</strong>" +
+              (tel
+                ? '<a href="tel:' + esc(tel) + '">' + esc(m.telephone) + "</a>"
+                : "<span>—</span>") +
+              "</div>" +
+              "<time>" +
+              esc(fmtDateTime(m.dateEnvoi)) +
+              "</time></header>" +
+              (m.sujet ? "<h3>" + esc(m.sujet) + "</h3>" : "") +
+              "<p>" +
+              esc(m.message) +
+              "</p></article>"
+            );
+          })
+          .join("")
+      : '<div class="adm-empty">Aucun message pour le moment.</div>';
+  }
+
+  /* ---------- Contenus (panneaux, vidéos) ---------- */
+  function fetchJson(path) {
+    return fetch(((api.cfg && api.cfg.base) || "/") + path, {
+      headers: { Accept: "application/json" },
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        return d.results || d.items || (Array.isArray(d) ? d : []);
+      });
+  }
+  function ensureContent() {
+    if (S.panneaux === null) {
+      fetchJson("api/panneaux")
+        .then(function (l) {
+          S.panneaux = l;
+          renderContent();
+        })
+        .catch(function () {
+          S.panneaux = [];
+          renderContent(true);
+        });
+    }
+    if (S.videos === null) {
+      fetchJson("api/videos")
+        .then(function (l) {
+          S.videos = l;
+          renderContent();
+        })
+        .catch(function () {
+          S.videos = [];
+          renderContent(true);
+        });
+    }
+    renderContent();
+  }
+  function renderContent(failed) {
+    var q = norm(S.cq);
+    var P = (S.panneaux || []).filter(function (p) {
+      return (
+        !q ||
+        norm(
+          (p.nom || "") +
+            " " +
+            (p.cat || "") +
+            " " +
+            (p.signif || "") +
+            " " +
+            (p.code || ""),
+        ).indexOf(q) !== -1
+      );
+    });
+    var V = (S.videos || []).filter(function (v) {
+      return (
+        !q ||
+        norm(
+          (v.titre || "") + " " + (v.cat || "") + " " + (v.niveau || ""),
+        ).indexOf(q) !== -1
+      );
+    });
+    setText("pCount", S.panneaux ? String(S.panneaux.length) : "");
+    setText("vCount", S.videos ? String(S.videos.length) : "");
+    var pb = el("pTableBody");
+    pb.innerHTML =
+      P.slice(0, S.pShown)
+        .map(function (p) {
+          return (
+            '<tr><td data-label="Panneau"><img class="adm-thumb" src="' +
+            esc(p.image || "") +
+            '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"></td>' +
+            '<td data-label="Nom"><strong>' +
+            esc(p.nom || p.code) +
+            "</strong></td>" +
+            '<td data-label="Catégorie"><span class="adm-chip">' +
+            esc(p.cat || "—") +
+            "</span></td>" +
+            '<td data-label="Signification" class="adm-src">' +
+            esc(p.signif || "") +
+            "</td></tr>"
+          );
+        })
+        .join("") ||
+      '<tr><td colspan="4" class="adm-empty">' +
+        (S.panneaux === null
+          ? "Chargement…"
+          : failed
+            ? "Impossible de charger les panneaux."
+            : "Aucun panneau.") +
+        "</td></tr>";
+    el("pMore").hidden = P.length <= S.pShown;
+    if (!el("pMore").hidden)
+      el("pMore").textContent =
+        "Afficher plus (" + (P.length - S.pShown) + " restants)";
+    el("vTableBody").innerHTML =
+      V.map(function (v) {
+        return (
+          '<tr><td data-label="Titre"><strong>' +
+          esc(v.titre) +
+          "</strong></td>" +
+          '<td data-label="Catégorie"><span class="adm-chip">' +
+          esc(v.cat || "—") +
+          "</span></td>" +
+          '<td data-label="Niveau">' +
+          esc(v.niveau || "—") +
+          "</td>" +
+          '<td data-label="Durée">' +
+          esc(v.duree || "—") +
+          "</td></tr>"
+        );
+      }).join("") ||
+      '<tr><td colspan="4" class="adm-empty">' +
+        (S.videos === null ? "Chargement…" : "Aucune vidéo.") +
+        "</td></tr>";
+  }
+  function setText(id, v) {
+    var n = el(id);
+    if (n) n.textContent = v;
+  }
+  $$("#contentTabs [data-ctab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      S.cTab = b.dataset.ctab;
+      $$("#contentTabs [data-ctab]").forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      el("ctab-panneaux").hidden = S.cTab !== "panneaux";
+      el("ctab-videos").hidden = S.cTab !== "videos";
+    });
+  });
+
+  /* ---------- Chargement des données ---------- */
+  function loadStats() {
+    return api
+      .adminStats()
+      .then(function (r) {
+        S.stats = r && r.ok ? r.data : null;
+        renderStats();
+      })
+      .catch(function () {
+        S.stats = null;
+        renderStats();
+      });
+  }
+  function loadQuestions() {
+    return api
+      .adminQuestions({ limit: 200 })
+      .then(function (r) {
+        S.questions = r && r.ok ? r.data.results || r.data.questions || [] : [];
+        renderQuestions();
+      })
+      .catch(function () {
+        S.questions = [];
+        renderQuestions();
+      });
+  }
+  function loadUsers() {
+    return api
+      .adminUsers()
+      .then(function (r) {
+        S.users = r && r.ok ? r.data.results || r.data.users || [] : [];
+        renderUsers();
+        renderRecent();
+      })
+      .catch(function () {
+        S.users = [];
+        renderUsers();
+        renderRecent();
+      });
+  }
+  function loadMessages() {
+    return api
+      .adminMessages()
+      .then(function (r) {
+        S.messages =
+          r && r.ok
+            ? (r.data.messages || []).slice().sort(function (a, b) {
+                return new Date(b.dateEnvoi) - new Date(a.dateEnvoi);
+              })
+            : null;
+        renderMessages();
+        renderRecent();
+      })
+      .catch(function () {
+        S.messages = null;
+        renderMessages();
+        renderRecent();
+      });
+  }
+  function loadAll() {
+    return Promise.all([
+      loadStats(),
+      loadQuestions(),
+      loadUsers(),
+      loadMessages(),
+    ]);
+  }
+
+  /* ---------- Évènements d'interface ---------- */
+  function debounce(fn, ms) {
+    var t;
+    return function () {
+      var a = arguments;
+      clearTimeout(t);
+      t = setTimeout(function () {
+        fn.apply(null, a);
+      }, ms);
+    };
+  }
+  el("qSearch").addEventListener(
+    "input",
+    debounce(function () {
+      S.qf.q = el("qSearch").value;
+      S.qShown = PAGE;
+      renderQuestions();
+    }, 120),
+  );
+  el("qThemeFilter").addEventListener("change", function () {
+    S.qf.theme = this.value;
+    S.qShown = PAGE;
+    renderQuestions();
+  });
+  el("qStatusFilter").addEventListener("change", function () {
+    S.qf.status = this.value;
+    S.qShown = PAGE;
+    renderQuestions();
+  });
+  el("qMore").addEventListener("click", function () {
+    S.qShown += PAGE;
+    renderQuestions();
+  });
+  el("uSearch").addEventListener(
+    "input",
+    debounce(function () {
+      S.uf.q = el("uSearch").value;
+      renderUsers();
+    }, 120),
+  );
+  el("uRoleFilter").addEventListener("change", function () {
+    S.uf.role = this.value;
+    renderUsers();
+  });
+  el("cSearch").addEventListener(
+    "input",
+    debounce(function () {
+      S.cq = el("cSearch").value;
+      S.pShown = PAGE;
+      renderContent();
+    }, 120),
+  );
+  el("pMore").addEventListener("click", function () {
+    S.pShown += PAGE;
+    renderContent();
+  });
+
+  el("qTableBody").addEventListener("click", function (e) {
+    var open = e.target.closest("[data-open-q]"),
+      del = e.target.closest("[data-del-q]");
+    if (open) openDetail(open.dataset.openQ);
+    else if (del) deleteQuestion(del.dataset.delQ);
+  });
+  el("detailDelete").addEventListener("click", function () {
+    if (this.dataset.id) deleteQuestion(this.dataset.id);
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest('[data-shortcut="new-question"]'))
+      openQuestionDialog();
+    if (e.target.closest("[data-retry]")) loadAll();
+  });
+  el("admLogout").addEventListener("click", function () {
+    setLoading(this, true);
+    api.logout().then(function () {
+      location.href = "admin.html";
+    });
+  });
+
+  /* ---------- Démarrage ---------- */
+  function checkAdmin() {
+    if (!api || !api.online()) return Promise.resolve(null);
+    return api
+      .me()
+      .then(function (u) {
+        return u && u.role === "admin" ? u : null;
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+  function init() {
+    if (!api) {
+      setTimeout(function () {
+        api = window.__SP_API;
+        if (api) init();
+      }, 250);
+      return;
+    }
+    fillThemeSelects();
+    renderAnswers();
+    setStatus(api.online());
+    api.on("onlinechange", setStatus);
+    checkAdmin().then(function (u) {
+      if (!u) {
+        openGate(
+          api.online()
+            ? ""
+            : "Serveur inaccessible : impossible de vérifier ton accès pour le moment.",
+        );
+        return;
+      }
+      S.admin = u;
+      el("admName").textContent = u.name || "Administrateur";
+      el("admEmail").textContent = u.email || "";
+      el("admAvatar").textContent = initials(u.name || u.email);
+      openApp();
+      showView(currentView());
+      loadAll();
+    });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
