@@ -64,6 +64,7 @@ test('Raoul envoie les messages à Groq avec une clé serveur et convertit le fo
   const body = JSON.parse(capturedRequest.options.body);
   assert.equal(body.model, 'openai/gpt-oss-20b');
   assert.equal(body.stream, false);
+  assert.equal(body.temperature, 0.5);
   assert.equal(body.max_completion_tokens, 1200);
   assert.match(body.messages[0].content, /assistant généraliste polyvalent/i);
   assert.match(body.messages[0].content, /pas seulement pour le permis/i);
@@ -97,6 +98,34 @@ test('Raoul normalise titres et listes Markdown en texte brut sans perdre les re
 
   assert.equal(res.statusCode, 200);
   assert.equal(res.payload.reponse, 'En bref\n\nÉtapes\n• Premier point\n1. Deuxième point');
+});
+
+test('Raoul réserve la base SunuPermis aux questions pertinentes', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousFetch = global.fetch;
+  let capturedBody;
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  global.fetch = async (url, options) => {
+    capturedBody = JSON.parse(options.body);
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Réponse de test.' } }] }) };
+  };
+  t.after(() => {
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    global.fetch = previousFetch;
+  });
+
+  const route = postHandler(createRoutes());
+  const general = response();
+  await route({ body: { message: 'Explique pourquoi les saisons changent.' } }, general);
+  assert.equal(general.statusCode, 200);
+  assert.deepEqual(general.payload.references, []);
+  assert.match(capturedBody.messages[0].content, /Aucun passage pertinent trouvé/);
+
+  const sunuPermis = response();
+  await route({ body: { message: 'Comment obtenir le permis ?' } }, sunuPermis);
+  assert.equal(sunuPermis.statusCode, 200);
+  assert.ok(sunuPermis.payload.references.length > 0);
 });
 
 test('Raoul répond 503 sans GROQ_API_KEY sans appeler le fournisseur', async (t) => {
