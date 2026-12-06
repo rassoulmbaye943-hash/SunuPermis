@@ -5713,3 +5713,44 @@ td.adm-empty {
     font-size: 11px;
   }
 }
+
+
+/* Alignement cohérent des panneaux dans la bibliothèque */
+#signGrid .sign-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#signGrid .sign-image-wrap {
+  width: 100%;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#signGrid .sign-image {
+  display: block;
+  width: 92px;
+  height: 92px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0 auto 10px;
+  background: #fff;
+  border-radius: 10px;
+}
+#signModalContent > .center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#signModalContent .sign-image {
+  display: block;
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+  background: #fff;
+  border-radius: 10px;
+}
