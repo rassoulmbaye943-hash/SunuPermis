@@ -3466,21 +3466,53 @@ main > .section-tight.section-alt .btn-outline {
   opacity: 0.6;
   cursor: not-allowed;
 }
-.raoul-send {
+/* Bouton Envoyer : dimensions fixes pour préserver sa forme dans le composer. */
+#raoulWidget .raoul-composer > .raoul-send {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  min-height: 42px;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--ochre-500, #e0a639);
+  border-radius: 999px;
   background: var(--ochre-500, #e0a639);
   color: #10332b;
-  border: none;
-  border-radius: 24px;
-  padding: 0 18px;
-  font: 700 14px var(--font-body, Inter, sans-serif);
+  font: 700 14px/1 var(--font-body, Inter, sans-serif);
+  white-space: nowrap;
   cursor: pointer;
+  box-sizing: border-box;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
 }
-.raoul-send:hover {
-  opacity: 0.9;
+#raoulWidget .raoul-composer > .raoul-send:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 51, 43, .16);
 }
-.raoul-send:disabled {
-  opacity: 0.5;
+#raoulWidget .raoul-composer > .raoul-send:focus-visible {
+  outline: 3px solid var(--primary, #1c5245);
+  outline-offset: 2px;
+}
+#raoulWidget .raoul-composer > .raoul-send:disabled {
+  opacity: .5;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+#raoulWidget .raoul-composer > #raoulInput {
+  min-width: 0;
+}
+@media (max-width: 420px) {
+  #raoulWidget .raoul-composer {
+    gap: 6px;
+    padding: 10px 10px;
+  }
+  #raoulWidget .raoul-composer > .raoul-send {
+    min-width: 72px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
 }
 
 .raoul-suggestions {
