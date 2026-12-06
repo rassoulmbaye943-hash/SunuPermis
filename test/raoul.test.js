@@ -24,16 +24,16 @@ function restoreEnvironment(name, previous, existed) {
   else delete process.env[name];
 }
 
-test('Raoul envoie les messages à NVIDIA avec une clé serveur et convertit le format de discussion', async (t) => {
-  const previousKey = process.env.NVIDIA_API_KEY;
-  const hadKey = Object.hasOwn(process.env, 'NVIDIA_API_KEY');
-  const previousModel = process.env.NVIDIA_MODEL;
-  const hadModel = Object.hasOwn(process.env, 'NVIDIA_MODEL');
+test('Raoul envoie les messages à Groq avec une clé serveur et convertit le format de discussion', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousModel = process.env.GROQ_MODEL;
+  const hadModel = Object.hasOwn(process.env, 'GROQ_MODEL');
   const previousFetch = global.fetch;
   let capturedRequest;
 
-  process.env.NVIDIA_API_KEY = 'test-placeholder';
-  process.env.NVIDIA_MODEL = 'nvidia/test-model';
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  delete process.env.GROQ_MODEL;
   global.fetch = async (url, options) => {
     capturedRequest = { url, options };
     return {
@@ -42,8 +42,8 @@ test('Raoul envoie les messages à NVIDIA avec une clé serveur et convertit le 
     };
   };
   t.after(() => {
-    restoreEnvironment('NVIDIA_API_KEY', previousKey, hadKey);
-    restoreEnvironment('NVIDIA_MODEL', previousModel, hadModel);
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    restoreEnvironment('GROQ_MODEL', previousModel, hadModel);
     global.fetch = previousFetch;
   });
 
@@ -60,11 +60,18 @@ test('Raoul envoie les messages à NVIDIA avec une clé serveur et convertit le 
 
   assert.equal(res.statusCode, 200);
   assert.equal(res.payload.reponse, 'Réponse de test.');
-  assert.equal(capturedRequest.url, 'https://integrate.api.nvidia.com/v1/chat/completions');
+  assert.equal(capturedRequest.url, 'https://api.groq.com/openai/v1/chat/completions');
   assert.equal(capturedRequest.options.headers.Authorization, 'Bearer test-placeholder');
   const body = JSON.parse(capturedRequest.options.body);
-  assert.equal(body.model, 'nvidia/test-model');
+  assert.equal(body.model, 'openai/gpt-oss-20b');
   assert.equal(body.stream, false);
+  assert.equal(body.temperature, 0.5);
+  assert.equal(body.max_completion_tokens, 1200);
+  assert.match(body.messages[0].content, /assistant généraliste polyvalent/i);
+  assert.match(body.messages[0].content, /pas seulement pour le permis/i);
+  assert.match(body.messages[0].content, /langue principale de la dernière question/i);
+  assert.match(body.messages[0].content, /titres en texte brut/i);
+  assert.match(body.messages[0].content, /uniquement s'ils sont directement pertinents/i);
   assert.deepEqual(body.messages.map((item) => item.role), ['system', 'user', 'assistant', 'user']);
   assert.equal(body.messages.at(-1).content, 'Quelle est la règle ?');
   assert.match(body.messages[0].content, /toute question raisonnable/i);
@@ -75,14 +82,66 @@ test('Raoul envoie les messages à NVIDIA avec une clé serveur et convertit le 
   assert.ok(!capturedRequest.options.body.includes('test-placeholder'), 'la clé ne doit jamais être dans le corps JSON');
 });
 
-test('Raoul répond 503 sans NVIDIA_API_KEY sans appeler le fournisseur', async (t) => {
-  const previousKey = process.env.NVIDIA_API_KEY;
-  const hadKey = Object.hasOwn(process.env, 'NVIDIA_API_KEY');
+test('Raoul normalise titres et listes Markdown en texte brut sans perdre les retours à la ligne', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
   const previousFetch = global.fetch;
-  delete process.env.NVIDIA_API_KEY;
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  global.fetch = async () => ({
+    ok: true,
+    json: async () => ({
+      choices: [{ message: { content: '**En bref**\r\n\r\n### Étapes\r\n- Premier point\r\n1. Deuxième point\r\n' } }]
+    })
+  });
+  t.after(() => {
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    global.fetch = previousFetch;
+  });
+
+  const route = postHandler(createRoutes());
+  const res = response();
+  await route({ body: { message: 'Explique en deux points.' } }, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.payload.reponse, 'En bref\n\nÉtapes\n• Premier point\n1. Deuxième point');
+});
+
+test('Raoul réserve la base SunuPermis aux questions pertinentes', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousFetch = global.fetch;
+  let capturedBody;
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  global.fetch = async (url, options) => {
+    capturedBody = JSON.parse(options.body);
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Réponse de test.' } }] }) };
+  };
+  t.after(() => {
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    global.fetch = previousFetch;
+  });
+
+  const route = postHandler(createRoutes());
+  const general = response();
+  await route({ body: { message: 'Explique pourquoi les saisons changent.' } }, general);
+  assert.equal(general.statusCode, 200);
+  assert.deepEqual(general.payload.references, []);
+  assert.match(capturedBody.messages[0].content, /Aucun passage pertinent trouvé/);
+
+  const sunuPermis = response();
+  await route({ body: { message: 'Comment obtenir le permis ?' } }, sunuPermis);
+  assert.equal(sunuPermis.statusCode, 200);
+  assert.ok(sunuPermis.payload.references.length > 0);
+});
+
+test('Raoul répond 503 sans GROQ_API_KEY sans appeler le fournisseur', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousFetch = global.fetch;
+  delete process.env.GROQ_API_KEY;
   global.fetch = async () => { throw new Error('fetch ne devrait pas être appelé'); };
   t.after(() => {
-    restoreEnvironment('NVIDIA_API_KEY', previousKey, hadKey);
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
     global.fetch = previousFetch;
   });
 
@@ -91,19 +150,19 @@ test('Raoul répond 503 sans NVIDIA_API_KEY sans appeler le fournisseur', async 
   await route({ body: { message: 'Bonjour' } }, res);
 
   assert.equal(res.statusCode, 503);
-  assert.match(res.payload.erreur, /NVIDIA_API_KEY/);
+  assert.match(res.payload.erreur, /GROQ_API_KEY/);
 });
 
 test('Raoul masque les erreurs de réponse du fournisseur', async (t) => {
-  const previousKey = process.env.NVIDIA_API_KEY;
-  const hadKey = Object.hasOwn(process.env, 'NVIDIA_API_KEY');
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
   const previousFetch = global.fetch;
   const previousConsoleError = console.error;
-  process.env.NVIDIA_API_KEY = 'test-placeholder';
+  process.env.GROQ_API_KEY = 'test-placeholder';
   global.fetch = async () => ({ ok: false, status: 401 });
   console.error = () => {};
   t.after(() => {
-    restoreEnvironment('NVIDIA_API_KEY', previousKey, hadKey);
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
     global.fetch = previousFetch;
     console.error = previousConsoleError;
   });

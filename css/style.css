@@ -3330,11 +3330,11 @@ main > .section-tight.section-alt .btn-outline {
   border: 1px solid var(--border, #dfdac7);
 }
 .raoul-msg p {
-  max-width: none;
-  margin: 0;
-  color: inherit;
-  overflow-wrap: anywhere;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: inherit;
+  margin: 0 0 4px 0;
+  max-width: none;
 }
 .raoul-msg-raoul h4 {
   margin: 0 0 4px;
@@ -3364,6 +3364,11 @@ main > .section-tight.section-alt .btn-outline {
   background: var(--surface-2);
   font-family: var(--font-mono);
   font-size: 0.9em;
+=======
+  margin: 0 0 4px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+>>>>>>> e2cfcb365232f83794fab46edcf003c977ce412e
 }
 
 .raoul-typing {

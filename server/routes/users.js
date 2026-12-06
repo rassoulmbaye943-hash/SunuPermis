@@ -23,10 +23,9 @@ const crypto = require("crypto");
 const authService = require("../lib/auth-service");
 const { authUser } = require("../middleware/auth-user");
 
-const router = express.Router();
-
 // Le repository est injecté par le serveur principal pour partager la même instance.
 function createRoutes(repo, authLimiter) {
+  const router = express.Router();
   const {
     hashPassword,
     verifyPassword,
@@ -192,6 +191,11 @@ function createRoutes(repo, authLimiter) {
         return res
           .status(400)
           .json({ erreur: err.message || "Impossible de créer le compte." });
+      }
+      if (err && err.code === "23505" && err.constraint === "sp_users_email_key") {
+        return res
+          .status(409)
+          .json({ erreur: "Un compte existe déjà avec cet e-mail." });
       }
       logAuthFailure("inscription", err);
       return authUnavailable(res);

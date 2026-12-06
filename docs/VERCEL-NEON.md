@@ -1,4 +1,4 @@
-# Déploiement Vercel, Neon et NVIDIA
+# Déploiement Vercel, Neon et Groq
 
 Ce guide décrit le contrat du code local; il ne confirme pas l’état actuel des paramètres Vercel ou Neon. Aucune valeur d’environnement ne doit être copiée dans Git, le navigateur, les journaux ou le chat.
 
@@ -6,8 +6,8 @@ Ce guide décrit le contrat du code local; il ne confirme pas l’état actuel d
 
 - Vercel transmet les requêtes `/api/*` au handler `api/[...path].js`, qui charge l’application Express.
 - En production, `DATABASE_URL` est obligatoire et l’application utilise PostgreSQL (`server/lib/postgres-repository.js`). Le repository JSON dans `server/data/db.json` est réservé au développement local.
-- L’API vérifie que les six tables attendues existent avant de servir les routes. Les migrations ne s’exécutent pas automatiquement au démarrage.
-- Raoul utilise le fournisseur NVIDIA côté serveur. `NVIDIA_API_KEY` n’est utile que pour cette fonctionnalité; aucune clé ne doit être placée dans le code client.
+- L’API vérifie que les huit tables attendues existent avant de servir les routes. Les migrations ne s’exécutent pas automatiquement au démarrage.
+- Raoul utilise le fournisseur Groq côté serveur. `GROQ_API_KEY` n’est utile que pour cette fonctionnalité; aucune clé ne doit être placée dans le code client.
 
 ## Variables à configurer
 
@@ -19,8 +19,9 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 | `JWT_SECRET` | Obligatoire pour l’inscription et la connexion; au moins 32 caractères aléatoires. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Nécessaires à la connexion administrateur; l’adresse est réservée à l’inscription publique. |
 | `CORS_ORIGINS` | Origines du site autorisées, séparées par des virgules. Ajoute tout domaine personnalisé utilisé. Le code autorise toujours `https://sunupermis.vercel.app`; si cette variable est absente, les origines localhost sont utilisées par défaut. |
-| `NVIDIA_API_KEY` | Facultative pour l’inscription; requise seulement si Raoul doit appeler NVIDIA. |
-| `NVIDIA_MODEL` | Facultative; modèle NVIDIA de Raoul. Le code fournit une valeur par défaut. |
+| `GROQ_API_KEY` | Facultative pour l’inscription; requise seulement si Raoul doit appeler Groq. À enregistrer comme secret côté serveur. |
+| `GROQ_MODEL` | Facultative; modèle Groq de Raoul. Par défaut `openai/gpt-oss-20b`. |
+| `GROQ_TIMEOUT` | Facultative; délai maximal en millisecondes (20 000 par défaut). |
 | `DATABASE_URL_UNPOOLED` | Utilisée par `npm run db:migrate` en priorité; l’API utilise `DATABASE_URL`. |
 
 `DATABASE_URL` ou `JWT_SECRET` absente/invalide peut faire échouer l’inscription. Le fichier `.env.example` doit rester un exemple sans secret; les valeurs réelles restent dans `.env` local (ignoré par Git) ou dans l’interface protégée de l’hébergeur.
@@ -30,7 +31,7 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 1. Dans Neon, confirme le projet, la branche et la base ciblés avant toute migration.
 2. Applique `server/data/schema.sql` à la base de production autorisée. Il crée les tables et index requis avec `IF NOT EXISTS`; il n’importe aucune donnée locale.
 3. Ne lance pas `npm run db:migrate` à l’aveugle : ce script charge le `.env` local. Vérifie la cible de connexion par une voie protégée avant toute exécution.
-4. Vérifie que `sp_users`, `sp_admins`, `sp_progress`, `sp_questions`, `sp_inscriptions` et `sp_messages` existent. Le serveur ne crée pas ces tables automatiquement.
+4. Vérifie que `sp_users`, `sp_admins`, `sp_progress`, `sp_questions`, `sp_inscriptions`, `sp_messages`, `sp_auto_ecoles` et `sp_auto_ecole_files` existent. Le serveur ne crée pas ces tables automatiquement.
 
 ## Avant et après déploiement
 
