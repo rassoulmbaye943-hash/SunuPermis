@@ -175,7 +175,7 @@ function injectFooter() {
   var chargerVocal = function () {
     if (document.querySelector('script[src$="js/voice-assistant.js"]')) return;
     var vocal = document.createElement("script");
-    vocal.src = "js/voice-assistant.js?v=3";
+    vocal.src = "js/voice-assistant.js?v=4";
     vocal.defer = true;
     document.body.appendChild(vocal);
   };
