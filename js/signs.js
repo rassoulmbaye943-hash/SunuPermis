@@ -1,13 +1,13 @@
-/* SunuPermis — rendu des images individuelles issues du PDF fourni */
+/* SunuPermis — affichage des panneaux de signalisation */
 function spSignSVG(p, size) {
   size = size || 64;
   var src = p.image || "assets/panneaux/pdf-001.png";
   var label =
     (p.nom || "Panneau") +
     (p.code ? " — code " + p.code : "") +
-    " — image du PDF";
+    "";
   return (
-    '<img class="sign-original-pdf" src="' +
+    '<img class="sign-image" src="' +
     src +
     '" width="' +
     size +
@@ -15,7 +15,7 @@ function spSignSVG(p, size) {
     size +
     '" alt="' +
     label.replace(/&/g, "&amp;").replace(/"/g, "&quot;") +
-    '" loading="lazy" decoding="async" onerror="this.classList.add(\'sign-image-missing\');this.alt=\'Image du panneau indisponible\';">'
+    '" loading="lazy" decoding="async" onerror="this.classList.add(\'sign-image-missing\');this.alt=\'Panneau indisponible\';">'
   );
 }
 function oct(s) {
