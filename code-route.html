@@ -134,7 +134,7 @@ function updateSignStats(){
 }
 function stationDetails(p){ if(p.cat!=='stationnement') return ''; var s=(p.signif||'').toLowerCase(),d=[]; if(s.indexOf('entrée')!==-1)d.push('Entrée de zone'); if(s.indexOf('sortie')!==-1)d.push('Sortie de zone'); if(s.indexOf('payant')!==-1)d.push('Stationnement payant'); if(s.indexOf('durée limitée')!==-1)d.push('Durée limitée'); if(s.indexOf('1h30')!==-1)d.push('1 h 30'); if(s.indexOf('disque')!==-1)d.push('Contrôle par disque'); if(s.indexOf('zone bleue')!==-1)d.push('Zone bleue'); if(s.indexOf('alternance semi-mensuelle')!==-1)d.push('Alternance semi-mensuelle'); if(s.indexOf('stationnement interdit')!==-1)d.push('Stationnement interdit'); if(s.indexOf('arrêt et stationnement interdits')!==-1)d.push('Arrêt + stationnement interdits'); if(s.indexOf('du 16 au dernier jour')!==-1)d.push('Du 16 au dernier jour du mois'); if(s.indexOf('du 1er au 15')!==-1)d.push('Du 1er au 15 du mois'); return d.length?'<div class="sign-variant-tags"><strong>À observer :</strong>'+d.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>':''; }
 function signBehavior(p){ return p.comportement || 'Respecter la signification du panneau et adapter sa conduite avant de poursuivre.'; }
-function signExample(p){ return p.exemple && !/^Panneau extrait directement/i.test(p.exemple) ? p.exemple : 'Imagine que tu rencontres ce panneau sur la route : identifie sa signification et adopte le comportement indiqué avant de continuer.'; }
+function signExample(p){ var text=p.exemple||''; if(!text || /^(Panneau extrait directement|Observe ce panneau dans son contexte|Imagine que tu rencontres ce panneau)/i.test(text)) return ''; return text; }
 function signSanctions(p){ return p.sanctions || p.sanction || ''; }
 function renderSigns(cat, query){
   var grid = document.getElementById('signGrid');
@@ -167,17 +167,13 @@ document.getElementById('signSearch').addEventListener('input', function(e){ ren
 function openSign(id){
   var p = PANNEAUX.filter(function(x){return x.id===id;})[0];
   if(!p) return;
-  var quizzes = [
-    {q:'Que dois-tu faire face à ce panneau : « '+p.nom+' » ?', good:p.comportement}
-  ];
   document.getElementById('signModalContent').innerHTML =
     '<button type="button" class="modal-close" id="closeSign" aria-label="Fermer la fiche du panneau">×</button>'+
     '<div class="center" style="margin-bottom:10px;">'+spSignSVG(p,140)+'</div>'+stationDetails(p)+
-    '<div class="sign-modal-code">'+esc(p.code||'')+'</div>'+
     '<h3 class="center" id="signModalTitle">'+esc(p.nom)+'</h3>'+
-    '<div class="sign-detail-block"><strong>Signification</strong><p>'+esc(p.signif)+'</p></div>'+
+    (p.signif && p.signif.trim().toLowerCase() !== (p.nom||'').trim().toLowerCase() ? '<div class="sign-detail-block"><strong>Précision</strong><p>'+esc(p.signif)+'</p></div>' : '')+
     '<div class="sign-detail-block sign-action-block"><strong>🚗 Comportement attendu</strong><p>'+esc(signBehavior(p))+'</p></div>'+
-    '<div class="sign-detail-block"><strong>🧭 Exemple concret</strong><p>'+esc(signExample(p))+'</p></div>'+
+    (signExample(p) ? '<div class="sign-detail-block"><strong>🧭 Exemple concret</strong><p>'+esc(signExample(p))+'</p></div>' : '')+
     (signSanctions(p) ? '<div class="sign-detail-block"><strong>⚠️ Sanctions abordées dans la leçon</strong><p>'+esc(signSanctions(p))+'</p></div>' : '')+
     '<div class="sign-detail-block sign-memory-block"><strong>🧠 À retenir pour apprendre</strong><div class="sign-memory-grid"><div><span>1 · Reconnaître</span><p>'+esc(p.cat==='danger'?'Danger à anticiper.':p.cat==='interdiction'?'Action interdite.':p.cat==='obligation'?'Consigne obligatoire.':p.cat==='priorite'?'Règle de priorité.':p.cat==='stationnement'?'Règle de stationnement.':'Information à utiliser.')+'</p></div><div><span>2 · Agir</span><p>'+esc(signBehavior(p))+'</p></div><div><span>3 · Mémoriser</span><p>'+esc(p.retenir || p.signif)+'</p></div></div></div>'+
     '';
