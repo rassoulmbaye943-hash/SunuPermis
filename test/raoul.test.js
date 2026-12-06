@@ -75,6 +75,30 @@ test('Raoul envoie les messages à Groq avec une clé serveur et convertit le fo
   assert.ok(!capturedRequest.options.body.includes('test-placeholder'), 'la clé ne doit jamais être dans le corps JSON');
 });
 
+test('Raoul normalise titres et listes Markdown en texte brut sans perdre les retours à la ligne', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousFetch = global.fetch;
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  global.fetch = async () => ({
+    ok: true,
+    json: async () => ({
+      choices: [{ message: { content: '**En bref**\r\n\r\n### Étapes\r\n- Premier point\r\n1. Deuxième point\r\n' } }]
+    })
+  });
+  t.after(() => {
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    global.fetch = previousFetch;
+  });
+
+  const route = postHandler(createRoutes());
+  const res = response();
+  await route({ body: { message: 'Explique en deux points.' } }, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.payload.reponse, 'En bref\n\nÉtapes\n• Premier point\n1. Deuxième point');
+});
+
 test('Raoul répond 503 sans GROQ_API_KEY sans appeler le fournisseur', async (t) => {
   const previousKey = process.env.GROQ_API_KEY;
   const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');

@@ -77,7 +77,17 @@ function createRoutes(repo) {
     const contenu = data && data.choices && data.choices[0] && data.choices[0].message
       ? data.choices[0].message.content
       : '';
-    return typeof contenu === 'string' ? contenu.trim() : '';
+    if (typeof contenu !== 'string') return '';
+    return contenu
+      .replace(/\r\n?/g, '\n')
+      .replace(/^[ \t]*```[\w-]*[ \t]*$/gm, '')
+      .replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, '')
+      .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+      .replace(/__([^_\n]+)__/g, '$1')
+      .replace(/`([^`\n]+)`/g, '$1')
+      .replace(/^[ \t]*[-*][ \t]+/gm, '• ')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
   }
 
   /**
