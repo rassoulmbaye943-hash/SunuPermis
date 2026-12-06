@@ -8,6 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#10332B">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages-experience.css">
 </head>
 <body>
 <script src="js/layout.js"></script>
@@ -20,12 +21,44 @@
       });
     </script>
 
-<main id="main-content">
-<section class="section-tight section-alt">
-  <div class="container section-head left">
-    <div class="kicker">Parcours pratique</div>
-    <h1>Apprendre à conduire</h1>
-    <p>Un parcours pratique en 5 étapes : commandes, démarrage, embrayage, côte et vitesses. Travaille une notion à la fois puis valide-la.</p><div class="drive-safety-banner"><strong>Priorité sécurité</strong><span>Ces exercices simulent l’apprentissage. La pratique réelle doit se faire avec un enseignant qualifié, dans un lieu adapté.</span></div>
+<main id="main-content" class="driving-page">
+<section class="drive-hero">
+  <div class="container drive-hero-grid">
+    <div class="drive-hero-copy">
+      <div class="kicker">Parcours pratique · boîte manuelle</div>
+      <h1>Apprendre à conduire, étape par étape.</h1>
+      <p>Prends tes repères dans l’habitacle, prépare le départ et comprends les gestes essentiels avant de les travailler en voiture avec un moniteur.</p>
+      <div class="drive-hero-meta" aria-label="Contenu du parcours">
+        <span><strong>05</strong> modules guidés</span>
+        <span><strong>03</strong> exercices interactifs</span>
+        <span><strong>100 %</strong> à l’arrêt en simulation</span>
+      </div>
+      <a class="btn btn-primary" href="#drivingTabs">Commencer le parcours <span aria-hidden="true">↓</span></a>
+      <div class="drive-safety-banner"><strong>Priorité sécurité</strong><span>Les simulations expliquent des gestes de base : elles ne remplacent ni les cours pratiques ni les consignes d’un enseignant qualifié. Ne t’entraîne pas seul dans un véhicule en circulation.</span></div>
+    </div>
+    <div class="drive-hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 340" role="presentation">
+        <defs>
+          <linearGradient id="driveGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4c574"/><stop offset="1" stop-color="#9fc2b1"/></linearGradient>
+          <linearGradient id="driveDash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#315e50"/><stop offset="1" stop-color="#15372f"/></linearGradient>
+        </defs>
+        <rect x="24" y="20" width="472" height="300" rx="34" fill="#0d2b24"/>
+        <path d="M61 57Q260 3 459 57L428 169H92z" fill="url(#driveGlass)"/>
+        <path d="M38 176Q260 133 482 176l-18 92q-204 48-408 0z" fill="url(#driveDash)"/>
+        <path d="M62 184q198-39 396 0" fill="none" stroke="#e0a639" stroke-width="4" opacity=".9"/>
+        <circle cx="260" cy="219" r="45" fill="#10332b" stroke="#f3f1e8" stroke-width="7"/>
+        <circle cx="260" cy="219" r="10" fill="#e0a639"/>
+        <path d="M260 209v-27m-7 44-23 15m37-15 23 15" stroke="#f3f1e8" stroke-width="6" stroke-linecap="round"/>
+        <rect x="127" y="190" width="46" height="30" rx="6" fill="#16201c" stroke="#91b7a6" stroke-width="2"/>
+        <path d="M136 210a14 14 0 1 1 28 0" fill="none" stroke="#e0a639" stroke-width="3"/>
+        <rect x="347" y="190" width="46" height="30" rx="6" fill="#16201c" stroke="#91b7a6" stroke-width="2"/>
+        <path d="M356 210a14 14 0 1 1 28 0" fill="none" stroke="#e0a639" stroke-width="3"/>
+        <path d="M305 183l17 5-5 22-17-5z" fill="#c0472f"/>
+        <path d="M103 76h80m-64 14h44m173-14h80m-64 14h44" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="92" cy="274" r="5" fill="#e0a639"/><circle cx="428" cy="274" r="5" fill="#e0a639"/>
+      </svg>
+      <span class="drive-art-caption">Cockpit illustré · commandes à repérer</span>
+    </div>
   </div>
 </section>
 
@@ -43,20 +76,26 @@
     <!-- 1. VEHICULE -->
     <div class="drv-panel" id="panel-vehicule" role="tabpanel" tabindex="0" aria-labelledby="tab-vehicule">
       <div class="grid grid-2" style="align-items:center;">
-        <svg viewBox="0 0 400 260" style="background:var(--surface-2);border-radius:8px;">
-          <rect x="40" y="60" width="320" height="140" rx="16" fill="#DFDAC7"/>
-          <g class="carpart" data-part="volant" tabindex="0" role="button" aria-label="Volant" style="cursor:pointer;"><circle cx="120" cy="130" r="30" fill="none" stroke="#10332B" stroke-width="8"/><circle cx="120" cy="130" r="6" fill="#10332B"/></g>
-          <g class="carpart" data-part="tableau" tabindex="0" role="button" aria-label="Tableau de bord" style="cursor:pointer;"><rect x="170" y="90" width="70" height="30" rx="4" fill="#256A59"/></g>
-          <g class="carpart" data-part="levier" tabindex="0" role="button" aria-label="Levier de vitesses" style="cursor:pointer;"><rect x="150" y="150" width="10" height="34" fill="#16201C"/><circle cx="155" cy="150" r="8" fill="#E0A639"/></g>
-          <g class="carpart" data-part="retro" tabindex="0" role="button" aria-label="Rétroviseur" style="cursor:pointer;"><rect x="255" y="70" width="26" height="10" rx="3" fill="#2E7DA6"/></g>
-          <g class="carpart" data-part="clignotant" tabindex="0" role="button" aria-label="Clignotant" style="cursor:pointer;"><rect x="90" y="105" width="8" height="18" rx="2" fill="#E0A639"/></g>
-          <g class="carpart" data-part="essuie" tabindex="0" role="button" aria-label="Essuie-glaces" style="cursor:pointer;"><line x1="200" y1="66" x2="230" y2="80" stroke="#16201C" stroke-width="4"/></g>
-          <g class="carpart" data-part="frein" tabindex="0" role="button" aria-label="Pédale de frein" style="cursor:pointer;"><rect x="290" y="150" width="10" height="34" fill="#9E3823"/></g>
-          <text x="200" y="230" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="var(--text-soft)">Clique sur un élément pour l’explication</text>
+        <svg class="drive-cockpit" viewBox="0 0 460 300" role="group" aria-label="Schéma interactif de l’habitacle et des commandes">
+          <rect x="12" y="12" width="436" height="276" rx="24" fill="var(--surface-2)"/>
+          <path d="M54 52q176-37 352 0l-22 56q-154-28-308 0z" fill="#9fc2b1" opacity=".65"/>
+          <path d="M37 125q193-42 386 0l-12 86q-181 32-362 0z" fill="#315e50"/>
+          <path d="M49 135q181-37 362 0" fill="none" stroke="#e0a639" stroke-width="4"/>
+          <g class="carpart" data-part="volant" tabindex="0" role="button" aria-label="Volant : afficher son rôle"><circle cx="123" cy="164" r="34" fill="#10332b" stroke="#e0a639" stroke-width="5"/><circle cx="123" cy="164" r="7" fill="#f3f1e8"/><path d="M123 157v-22m-6 34-17 12m29-12 17 12" fill="none" stroke="#f3f1e8" stroke-width="4" stroke-linecap="round"/></g>
+          <g class="carpart" data-part="tableau" tabindex="0" role="button" aria-label="Tableau de bord : afficher son rôle"><rect x="181" y="141" width="82" height="38" rx="8" fill="#16201c" stroke="#a8c0ae" stroke-width="2"/><circle cx="205" cy="160" r="10" fill="none" stroke="#e0a639" stroke-width="2"/><circle cx="239" cy="160" r="10" fill="none" stroke="#e0a639" stroke-width="2"/><path d="M205 160l4-5m30 5 4-5" stroke="#f3f1e8" stroke-width="2"/></g>
+          <g class="carpart" data-part="levier" tabindex="0" role="button" aria-label="Levier de vitesses : afficher son rôle"><path d="M291 180l12-33" stroke="#16201c" stroke-width="8" stroke-linecap="round"/><circle cx="305" cy="143" r="11" fill="#e0a639" stroke="#10332b" stroke-width="3"/></g>
+          <g class="carpart" data-part="retro" tabindex="0" role="button" aria-label="Rétroviseur : afficher son rôle"><path d="M222 48v14" stroke="#10332b" stroke-width="4"/><rect x="195" y="34" width="54" height="16" rx="8" fill="#215d7c" stroke="#fff" stroke-width="2"/></g>
+          <g class="carpart" data-part="clignotant" tabindex="0" role="button" aria-label="Clignotant : afficher son rôle"><path d="M89 137l-17-12" stroke="#e0a639" stroke-width="7" stroke-linecap="round"/><circle cx="71" cy="124" r="5" fill="#f3f1e8"/></g>
+          <g class="carpart" data-part="essuie" tabindex="0" role="button" aria-label="Essuie-glaces : afficher leur rôle"><path d="M102 88l39-11m175 11-39-11" stroke="#10332b" stroke-width="5" stroke-linecap="round"/><circle cx="102" cy="88" r="4" fill="#e0a639"/><circle cx="316" cy="88" r="4" fill="#e0a639"/></g>
+          <g class="carpart" data-part="embrayage" tabindex="0" role="button" aria-label="Pédale d’embrayage : afficher son rôle"><rect x="153" y="226" width="26" height="34" rx="5" fill="#2e7da6"/><path d="M159 234h14m-14 7h14m-14 7h14" stroke="#fff" stroke-width="2"/></g>
+          <g class="carpart" data-part="frein" tabindex="0" role="button" aria-label="Pédale de frein : afficher son rôle"><rect x="191" y="226" width="26" height="34" rx="5" fill="#c0472f"/><path d="M197 234h14m-14 7h14m-14 7h14" stroke="#fff" stroke-width="2"/></g>
+          <g class="carpart" data-part="accelerateur" tabindex="0" role="button" aria-label="Pédale d’accélérateur : afficher son rôle"><rect x="229" y="226" width="26" height="34" rx="5" fill="#256a59"/><path d="M235 234h14m-14 7h14m-14 7h14" stroke="#fff" stroke-width="2"/></g>
+          <g class="carpart" data-part="freinMain" tabindex="0" role="button" aria-label="Frein de stationnement : afficher son rôle"><path d="M334 174v-27" stroke="#16201c" stroke-width="6" stroke-linecap="round"/><circle cx="334" cy="144" r="7" fill="#c0472f"/></g>
+          <text x="230" y="279" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-soft)">Sélectionne une commande pour en savoir plus</text>
         </svg>
         <div class="card" id="partInfo">
           <h3>Clique sur un élément de la voiture</h3>
-          <p>Chaque commande a un rôle précis. Explore le schéma pour découvrir volant, embrayage, frein, accélérateur, levier de vitesse, frein à main, clignotants, feux, essuie-glaces, rétroviseurs et tableau de bord.</p>
+          <p>Repère les commandes principales avant de t’installer. Dans une voiture réelle, demande au moniteur de t’expliquer les commandes propres au véhicule utilisé.</p>
         </div>
       </div>
     </div>
@@ -70,25 +109,25 @@
             <li>S’installer confortablement au volant</li>
             <li>Régler le siège</li>
             <li>Régler les rétroviseurs</li>
-            <li>Mettre la ceinture de sécurité</li>
-            <li>Vérifier que le frein à main est serré</li>
-            <li>Démarrer le moteur</li>
-            <li>Enfoncer complètement l’embrayage</li>
-            <li>Sélectionner la première vitesse</li>
-            <li>Trouver le point de patinage</li>
-            <li>Accélérer très progressivement</li>
-            <li>Relâcher progressivement l’embrayage</li>
+            <li>Mettre la ceinture et vérifier la position des passagers</li>
+            <li>S’assurer que le frein de stationnement est serré et que le levier est au point mort</li>
+            <li>Démarrer selon les consignes du véhicule et du moniteur</li>
+            <li>Enfoncer complètement l’embrayage avant de sélectionner un rapport</li>
+            <li>Passer la première vitesse et vérifier l’environnement autour du véhicule</li>
+            <li>Relâcher l’embrayage progressivement jusqu’au point de patinage</li>
+            <li>Ajouter une légère accélération, puis libérer le frein de stationnement au moment indiqué</li>
+            <li>Continuer à relâcher l’embrayage doucement, sans précipiter le départ</li>
           </ol>
         </div>
         <div class="card">
           <h3>Les trois pédales</h3>
-          <p>Clique sur chaque pédale pour voir quel pied intervient et à quel moment.</p>
+          <p>Sur une boîte manuelle, le pied gauche commande l’embrayage. Le pied droit alterne entre frein et accélérateur.</p>
           <div class="pedal-board">
             <button type="button" class="pedal embrayage" data-p="embrayage" aria-pressed="false">EMBRAYAGE</button>
             <button type="button" class="pedal frein" data-p="frein" aria-pressed="false">FREIN</button>
             <button type="button" class="pedal accelerateur" data-p="accelerateur" aria-pressed="false">ACCÉL.</button>
           </div>
-          <p id="pedalInfo" style="min-height:44px;">Embrayage et frein s’actionnent avec le pied gauche pour l’embrayage, et le pied droit alterne entre frein et accélérateur.</p>
+          <p id="pedalInfo" class="drive-feedback" style="min-height:44px;" aria-live="polite">Pied gauche : embrayage. Pied droit : frein ou accélérateur, un à la fois.</p>
         </div>
       </div>
     </div>
@@ -108,7 +147,7 @@
         </div>
         <div class="card">
           <h3>Exercice : trouve le point de patinage</h3>
-          <p>Fais glisser le curseur lentement vers la droite pour simuler le relâchement de l’embrayage. Trouve la zone verte sans caler ni accélérer trop vite.</p>
+          <p>Cette simulation à l’arrêt illustre seulement la progressivité du geste. En voiture, le moniteur adapte l’accélération au véhicule et à la situation.</p>
           <div class="field"><label for="clutchSlider">Relâchement de l’embrayage</label><input type="range" min="0" max="100" value="0" id="clutchSlider" style="width:100%;"></div>
           <p id="clutchResult" style="margin-top:12px;font-weight:600;">Relâche doucement…</p>
         </div>
@@ -121,16 +160,17 @@
         <div class="card">
           <h3>Démarrage en côte, étape par étape</h3>
           <ol class="steps">
-            <li>Frein à main serré, pied droit sur le frein</li>
-            <li>Passer la première vitesse</li>
-            <li>Enfoncer l’embrayage puis trouver le point de patinage</li>
-            <li>Accélérer très légèrement</li>
-            <li>Relâcher le frein à main progressivement</li>
-            <li>Relâcher l’embrayage tout en accélérant pour avancer sans reculer</li>
+            <li>Immobiliser le véhicule et sécuriser la position avec le frein de stationnement</li>
+            <li>Enfoncer l’embrayage et sélectionner la première vitesse</li>
+            <li>Relâcher l’embrayage doucement jusqu’au point de patinage</li>
+            <li>Ajouter une accélération légère, selon les consignes du moniteur</li>
+            <li>Relâcher le frein de stationnement lorsque le véhicule est prêt à avancer</li>
+            <li>Continuer à relâcher l’embrayage progressivement</li>
           </ol>
         </div>
         <div class="card">
           <h3>Simulation guidée</h3>
+          <p>Dans la réalité, cet exercice se fait uniquement avec un enseignant, sur un site adapté et sans gêner la circulation.</p>
           <p>Clique sur chaque action dans le bon ordre.</p>
           <div id="hillSteps" class="chip-row"></div>
           <p id="hillFeedback" style="margin-top:14px;font-weight:600;"></p>
@@ -199,13 +239,16 @@ document.getElementById('drivingTabs').addEventListener('keydown', function(e){
 });
 
 var PARTS = {
-  volant:'Le volant dirige les roues avant. Tenir à 9h15 ou 10h10, mains souples.',
-  tableau:'Le tableau de bord affiche vitesse, régime moteur, niveau de carburant et voyants d’alerte.',
-  levier:'Le levier de vitesse permet de choisir le rapport adapté à l’allure et à la situation.',
-  retro:'Les rétroviseurs permettent de surveiller l’environnement arrière et les angles latéraux.',
-  clignotant:'Les clignotants signalent une intention de changement de direction ou de voie.',
-  essuie:'Les essuie-glaces dégagent le pare-brise en cas de pluie ou de poussière.',
-  frein:'La pédale de frein ralentit ou immobilise le véhicule, actionnée du pied droit.'
+  volant:'Le volant permet de diriger le véhicule. Garde une prise souple et regarde loin devant, selon les indications du moniteur.',
+  tableau:'Le tableau de bord regroupe les instruments et voyants du véhicule. Apprends à identifier les alertes avant le départ.',
+  levier:'Le levier sélectionne un rapport. Sur une boîte manuelle, débraye complètement et suis le schéma propre à la voiture.',
+  retro:'Les rétroviseurs aident à contrôler l’arrière et les côtés. Ils se règlent avant le départ, puis complètent le contrôle visuel.',
+  clignotant:'Le clignotant annonce une intention. Il ne donne jamais la priorité : observe et vérifie que la manœuvre est possible.',
+  essuie:'Les essuie-glaces améliorent la visibilité par pluie ou poussière. Choisis la vitesse adaptée aux conditions.',
+  frein:'La pédale de frein ralentit ou immobilise le véhicule. Sur une boîte manuelle, elle se commande avec le pied droit.',
+  embrayage:'La pédale d’embrayage, commandée avec le pied gauche, désaccouple temporairement le moteur pour démarrer ou changer de rapport.',
+  accelerateur:'L’accélérateur, commandé avec le pied droit, règle la puissance demandée. Appuie progressivement et évite de freiner en même temps.',
+  freinMain:'Le frein de stationnement immobilise le véhicule à l’arrêt et aide au démarrage en pente. Son fonctionnement dépend du véhicule.'
 };
 document.querySelectorAll('.carpart').forEach(function(el){
   function showPart() {
@@ -225,9 +268,9 @@ document.querySelectorAll('.pedal').forEach(function(p){
       x.setAttribute('aria-pressed', x === p ? 'true' : 'false');
     });
     var msgs = {
-      embrayage:'Pied GAUCHE — enfoncé pour changer de vitesse ou éviter de caler, relâché progressivement au démarrage.',
-      frein:'Pied DROIT — pour ralentir ou immobiliser le véhicule.',
-      accelerateur:'Pied DROIT — pour accélérer, jamais en même temps que le frein.'
+      embrayage:'Pied gauche — enfonce complètement pour changer de rapport, puis relâche progressivement au démarrage.',
+      frein:'Pied droit — ralentis ou immobilise le véhicule. Le moniteur t’indiquera le dosage adapté.',
+      accelerateur:'Pied droit — accélère avec progressivité. Le pied droit ne commande pas frein et accélérateur en même temps.'
     };
     document.getElementById('pedalInfo').textContent = msgs[p.dataset.p];
   });
@@ -246,12 +289,12 @@ if(slider){
   });
 }
 
-var hillOrder = ['Frein serré','1ère vitesse','Point de patinage','Léger accélérateur','Relâcher le frein à main'];
+var hillOrder = ['Frein de stationnement','1ère vitesse','Point de patinage','Légère accélération','Relâcher le frein de stationnement','Finir de relâcher l’embrayage'];
 var hillClicked = [];
 function renderHill(){
   document.getElementById('hillSteps').innerHTML = hillOrder.map(function(s,i){
     var done = hillClicked.indexOf(i) > -1;
-    return '<button class="tab-btn'+(done?' active':'')+'" data-i="'+i+'" '+(done?'disabled':'')+'>'+s+'</button>';
+    return '<button type="button" class="tab-btn'+(done?' active':'')+'" data-i="'+i+'" aria-pressed="'+(done?'true':'false')+'" '+(done?'disabled':'')+'>'+s+'</button>';
   }).join('');
 }
 renderHill();
@@ -279,7 +322,7 @@ document.getElementById('hillSteps').addEventListener('click', function(e){
         injectFooter();
       });
     </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script>try{if("serviceWorker" in navigator){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js").catch(function(){});}catch(_error){}});}}catch(_error){}</script>
 <script src="js/raoul-chat.js"></script>
 </body>
 </html>

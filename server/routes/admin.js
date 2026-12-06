@@ -20,6 +20,7 @@ const { authUser } = require('../middleware/auth-user');
 const { authAdmin } = require('../middleware/auth-admin');
 const { loadContent } = require('../lib/content');
 const { cleanQuestion } = require('../lib/validate');
+const { adminSchool } = require('./auto-ecoles');
 
 function createRoutes(repo) {
   const router = express.Router();
@@ -181,6 +182,62 @@ function createRoutes(repo) {
       return res.status(200).json({ message: 'Question supprimée.' });
     } catch (_error) {
       return res.status(500).json({ erreur: 'Impossible de supprimer la question pour le moment.' });
+    }
+  });
+
+  router.get('/auto-ecoles', requireAuth, authAdmin, async (req, res) => {
+    try {
+      const status = req.query.status ? String(req.query.status) : '';
+      if (status && !['en_attente', 'verifiee', 'rejetee'].includes(status)) {
+        return res.status(400).json({ erreur: 'Filtre de statut invalide.' });
+      }
+      const records = await repo.listAutoEcoles(status || undefined);
+      return res.json({ count: records.length, autoEcoles: records.map(adminSchool) });
+    } catch (error) {
+      console.error('Lecture des dossiers auto-écoles impossible :', error.message);
+      return res.status(503).json({ erreur: 'Impossible de charger les dossiers auto-écoles.' });
+    }
+  });
+
+  router.patch('/auto-ecoles/:id/status', requireAuth, authAdmin, async (req, res) => {
+    try {
+      const status = String(req.body && req.body.status || '');
+      if (!['en_attente', 'verifiee', 'rejetee'].includes(status)) {
+        return res.status(400).json({ erreur: 'Choisis En attente, Vérifiée ou Rejetée.' });
+      }
+      const reviewNote = String(req.body && req.body.reviewNote || '').trim().slice(0, 600);
+      if (status === 'rejetee' && reviewNote.length < 5) {
+        return res.status(400).json({ erreur: 'Ajoute un motif de rejet précis (5 caractères minimum).' });
+      }
+      const updated = await repo.updateAutoEcole(req.params.id, {
+        status,
+        reviewNote: status === 'rejetee' ? reviewNote : '',
+        reviewedAt: new Date().toISOString()
+      });
+      if (!updated) return res.status(404).json({ erreur: 'Dossier auto-école introuvable.' });
+      return res.json({ autoEcole: adminSchool(updated) });
+    } catch (error) {
+      console.error('Mise à jour du dossier auto-école impossible :', error.message);
+      return res.status(503).json({ erreur: 'Impossible d’enregistrer la décision.' });
+    }
+  });
+
+  router.get('/auto-ecoles/:id/:kind', requireAuth, authAdmin, async (req, res) => {
+    const kind = req.params.kind === 'logo' ? 'logo' : req.params.kind === 'agrement' ? 'agrement' : '';
+    if (!kind) return res.sendStatus(404);
+    try {
+      const file = await repo.getAutoEcoleFile(req.params.id, kind);
+      if (!file) return res.sendStatus(404);
+      res.set({
+        'Content-Type': file.mimeType,
+        'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(file.name)}`,
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff'
+      });
+      return res.send(Buffer.from(file.base64, 'base64'));
+    } catch (error) {
+      console.error('Lecture du justificatif auto-école impossible :', error.message);
+      return res.sendStatus(503);
     }
   });
 

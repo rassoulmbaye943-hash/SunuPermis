@@ -11,6 +11,7 @@
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#10332B" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages-experience.css" />
   </head>
   <body>
     <script src="js/layout.js"></script>
@@ -238,6 +239,12 @@
               </svg>
               <span>Utilisateurs</span
               ><span class="adm-count" id="cntUsers" hidden></span>
+            </a>
+            <a href="#auto-ecoles" data-view="auto-ecoles">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01" />
+              </svg>
+              <span>Auto-écoles</span>
             </a>
             <a href="#messages" data-view="messages">
               <svg
@@ -530,6 +537,22 @@
             <div class="adm-messages" id="messagesList"></div>
           </section>
 
+          <!-- Dossiers partenaires -->
+          <section class="adm-view" id="view-auto-ecoles" aria-label="Dossiers auto-écoles" hidden>
+            <div class="adm-toolbar">
+              <label for="schoolStatusFilter">Filtrer les dossiers</label>
+              <select id="schoolStatusFilter" aria-label="Filtrer les auto-écoles par statut">
+                <option value="">Tous les statuts</option>
+                <option value="en_attente">En attente</option>
+                <option value="verifiee">Vérifiées</option>
+                <option value="rejetee">Rejetées</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="refreshAutoEcoles">Actualiser</button>
+            </div>
+            <p class="adm-count-line" id="schoolCount" aria-live="polite"></p>
+            <div class="adm-school-grid" id="autoEcolesList" aria-live="polite"></div>
+          </section>
+
           <!-- Contenus -->
           <section
             class="adm-view"
@@ -782,10 +805,18 @@
       });
     </script>
     <script>
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", function () {
-          navigator.serviceWorker.register("sw.js").catch(function () {});
-        });
+      try {
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", function () {
+            try {
+              navigator.serviceWorker.register("sw.js").catch(function () {});
+            } catch (_error) {
+              /* Certains aperçus sandboxés bloquent les Service Workers. */
+            }
+          });
+        }
+      } catch (_error) {
+        /* Certains aperçus sandboxés bloquent les Service Workers. */
       }
     </script>
   </body>

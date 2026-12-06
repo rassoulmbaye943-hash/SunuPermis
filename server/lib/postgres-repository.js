@@ -28,6 +28,20 @@ function mapAdmin(row) {
   };
 }
 
+function mapAutoEcole(row) {
+  if (!row) return null;
+  const payload = row.payload && typeof row.payload === 'object' ? row.payload : {};
+  return Object.assign({}, payload, {
+    id: row.id,
+    email: row.email,
+    passwordHash: row.password_hash,
+    status: row.status,
+    files: row.files || payload.files || {},
+    createdAt: new Date(row.created_at).toISOString(),
+    updatedAt: new Date(row.updated_at).toISOString()
+  });
+}
+
 class PostgresRepository {
   constructor(connectionString) {
     if (!connectionString) throw new Error('DATABASE_URL est requis pour le repository Postgres.');
@@ -45,7 +59,9 @@ class PostgresRepository {
               to_regclass('public.sp_progress') IS NOT NULL AS progress,
               to_regclass('public.sp_questions') IS NOT NULL AS questions,
               to_regclass('public.sp_inscriptions') IS NOT NULL AS inscriptions,
-              to_regclass('public.sp_messages') IS NOT NULL AS messages`
+              to_regclass('public.sp_messages') IS NOT NULL AS messages,
+              to_regclass('public.sp_auto_ecoles') IS NOT NULL AS auto_ecoles,
+              to_regclass('public.sp_auto_ecole_files') IS NOT NULL AS auto_ecole_files`
     ).then(({ rows }) => {
       if (!rows[0] || Object.values(rows[0]).some((exists) => !exists)) {
         throw new Error('Schéma Postgres absent ou incomplet. Exécute npm run db:migrate avant de démarrer l’API.');
@@ -116,6 +132,104 @@ class PostgresRepository {
       [admin.id || createId(), admin.name || 'Administrateur', admin.email, admin.passwordHash, admin.createdAt || new Date().toISOString()]
     );
     return mapAdmin(result.rows[0]);
+  }
+
+  async findAutoEcoleByEmail(email) {
+    if (!email) return undefined;
+    const result = await this.pool.query('SELECT * FROM sp_auto_ecoles WHERE email = lower($1) LIMIT 1', [String(email).trim()]);
+    return mapAutoEcole(result.rows[0]) || undefined;
+  }
+
+  async findAutoEcoleById(id) {
+    const result = await this.pool.query('SELECT * FROM sp_auto_ecoles WHERE id = $1 LIMIT 1', [id]);
+    return mapAutoEcole(result.rows[0]) || undefined;
+  }
+
+  async listAutoEcoles(status) {
+    const result = await this.pool.query(
+      `SELECT e.*,
+         COALESCE((SELECT jsonb_object_agg(kind, jsonb_build_object('name', file_name, 'mimeType', mime_type, 'size', size_bytes))
+                   FROM sp_auto_ecole_files WHERE school_id = e.id), '{}'::jsonb) AS files
+       FROM sp_auto_ecoles e WHERE ($1::text IS NULL OR e.status = $1)
+       ORDER BY e.created_at DESC`, [status || null]
+    );
+    return result.rows.map(mapAutoEcole);
+  }
+
+  async listPublishedAutoEcoles() {
+    return this.listAutoEcoles('verifiee');
+  }
+
+  async addAutoEcole(school) {
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const payload = Object.assign({}, school);
+      delete payload.passwordHash;
+      delete payload.status;
+      delete payload.createdAt;
+      delete payload.updatedAt;
+      delete payload.files;
+      await client.query(
+        `INSERT INTO sp_auto_ecoles (id, email, password_hash, status, payload, created_at, updated_at)
+         VALUES ($1, lower($2), $3, $4, $5::jsonb, $6, $6)`,
+        [school.id, school.email, school.passwordHash, school.status, JSON.stringify(payload), school.createdAt]
+      );
+      for (const [kind, file] of Object.entries(school.files || {})) {
+        await client.query(
+          `INSERT INTO sp_auto_ecole_files (school_id, kind, file_name, mime_type, size_bytes, content)
+           VALUES ($1, $2, $3, $4, $5, $6)`,
+          [school.id, kind, file.name, file.mimeType, file.size, Buffer.from(file.base64, 'base64')]
+        );
+      }
+      await client.query('COMMIT');
+      return school;
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async updateAutoEcole(id, changes) {
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const found = await client.query('SELECT * FROM sp_auto_ecoles WHERE id = $1 FOR UPDATE', [id]);
+      if (!found.rows[0]) {
+        await client.query('COMMIT');
+        return null;
+      }
+      const current = mapAutoEcole(found.rows[0]);
+      const updated = Object.assign({}, current, changes, { updatedAt: new Date().toISOString() });
+      const payload = Object.assign({}, updated);
+      delete payload.passwordHash;
+      delete payload.status;
+      delete payload.createdAt;
+      delete payload.updatedAt;
+      const result = await client.query(
+        `UPDATE sp_auto_ecoles SET status = $2, payload = $3::jsonb, updated_at = $4
+         WHERE id = $1 RETURNING *`,
+        [id, updated.status, JSON.stringify(payload), updated.updatedAt]
+      );
+      await client.query('COMMIT');
+      return mapAutoEcole(result.rows[0]);
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async getAutoEcoleFile(id, kind) {
+    const result = await this.pool.query(
+      `SELECT file_name AS name, mime_type AS "mimeType", size_bytes AS size, content
+       FROM sp_auto_ecole_files WHERE school_id = $1 AND kind = $2 LIMIT 1`, [id, kind]
+    );
+    if (!result.rows[0]) return null;
+    return Object.assign({}, result.rows[0], { base64: result.rows[0].content.toString('base64') });
   }
 
   async getProgress(userId) {

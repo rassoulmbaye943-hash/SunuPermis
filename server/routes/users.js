@@ -115,6 +115,12 @@ function createRoutes(repo, authLimiter) {
       );
     if (v.length > 128)
       throw new InvalidAuthInputError("Mot de passe trop long.");
+    // Vérification de complexité : au moins une lettre minuscule, une majuscule et un chiffre
+    if (!/[a-z]/.test(v) || !/[A-Z]/.test(v) || !/[0-9]/.test(v)) {
+      throw new InvalidAuthInputError(
+        "Le mot de passe doit contenir au moins une lettre minuscule, une majuscule et un chiffre.",
+      );
+    }
     return v;
   }
 

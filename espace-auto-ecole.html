@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace auto-école — SunuPermis</title>
+  <meta name="description" content="Dépose un dossier auto-école partenaire SunuPermis, suis son examen et publie ta fiche après vérification.">
+  <meta name="theme-color" content="#10332B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23E0A639'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages-experience.css">
+</head>
+<body class="school-portal-body">
+  <script src="js/layout.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
+  <div id="sp-header-placeholder"></div>
+  <script>document.addEventListener("DOMContentLoaded", function () { injectHeader("espace-auto-ecole.html"); });</script>
+
+  <main id="main-content" class="school-portal-page">
+    <section class="school-portal-hero">
+      <div class="school-portal-hero-inner">
+        <span class="badge badge-accent">Réseau partenaire SunuPermis</span>
+        <h1>Votre auto-école, visible auprès des futurs conducteurs.</h1>
+        <p>Déposez votre dossier, suivez son examen depuis votre compte et apparaissez dans l’annuaire après vérification.</p>
+        <div class="portal-steps" aria-label="Étapes de traitement du dossier">
+          <div><span>01</span><strong>Inscription</strong><small>Déposez les informations et le justificatif d’agrément.</small></div>
+          <div><span>02</span><strong>Vérification</strong><small>L’équipe SunuPermis examine le dossier.</small></div>
+          <div><span>03</span><strong>Validation</strong><small>Le statut est consultable dans votre espace.</small></div>
+          <div><span>04</span><strong>Publication</strong><small>La fiche vérifiée rejoint l’annuaire régional.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section school-portal-section">
+      <div class="school-portal-container">
+        <div class="school-portal-card card" id="schoolPortalCard">
+          <div class="portal-tabs" role="tablist" aria-label="Espace auto-école">
+            <button type="button" role="tab" id="registerTab" aria-controls="registerPanel" aria-selected="true" class="active">Déposer un dossier</button>
+            <button type="button" role="tab" id="loginTab" aria-controls="loginPanel" aria-selected="false">Suivre mon dossier</button>
+          </div>
+
+          <section id="registerPanel" role="tabpanel" aria-labelledby="registerTab">
+            <div class="portal-panel-heading">
+              <span class="kicker">Inscription partenaire</span>
+              <h2>Présentez votre auto-école</h2>
+              <p>Les champs avec <span aria-hidden="true">*</span> sont nécessaires pour l’examen. Les identifiants de connexion permettent de retrouver le dossier.</p>
+            </div>
+            <p class="form-msg" id="registerMessage" role="alert" aria-live="polite"></p>
+            <form id="schoolRegisterForm" novalidate>
+              <fieldset class="portal-fieldset">
+                <legend>01 · Établissement et responsable</legend>
+                <div class="portal-form-grid">
+                  <div class="field"><label for="schoolName">Nom de l’auto-école *</label><input id="schoolName" name="nom" required maxlength="120" autocomplete="organization"></div>
+                  <div class="field"><label for="schoolManager">Nom du responsable *</label><input id="schoolManager" name="nomResponsable" required maxlength="120" autocomplete="name"></div>
+                  <div class="field"><label for="schoolPhone">Numéro de téléphone *</label><input id="schoolPhone" name="telephone" type="tel" required maxlength="32" autocomplete="tel" placeholder="+221 …"></div>
+                  <div class="field"><label for="schoolEmail">Adresse e-mail de connexion et de contact *</label><input id="schoolEmail" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+                  <div class="field"><label for="schoolPassword">Mot de passe du compte *</label><input id="schoolPassword" name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"><small>8 caractères minimum. Conservez-le pour suivre le dossier.</small></div>
+                  <div class="field"><label for="schoolPasswordConfirm">Confirmer le mot de passe *</label><input id="schoolPasswordConfirm" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></div>
+                  <div class="field field-wide"><label for="schoolAddress">Adresse physique *</label><input id="schoolAddress" name="adresse" required maxlength="240" autocomplete="street-address"></div>
+                  <div class="field"><label for="schoolRegion">Région *</label><select id="schoolRegion" name="regionId" required><option value="">Choisir une région</option><option value="dakar">Dakar</option><option value="diourbel">Diourbel</option><option value="fatick">Fatick</option><option value="kaffrine">Kaffrine</option><option value="kaolack">Kaolack</option><option value="kedougou">Kédougou</option><option value="kolda">Kolda</option><option value="louga">Louga</option><option value="matam">Matam</option><option value="saint-louis">Saint-Louis</option><option value="sedhiou">Sédhiou</option><option value="tambacounda">Tambacounda</option><option value="thies">Thiès</option><option value="ziguinchor">Ziguinchor</option></select></div>
+                  <div class="field"><label for="schoolCity">Ville ou commune *</label><input id="schoolCity" name="ville" required maxlength="120" autocomplete="address-level2"></div>
+                  <div class="field field-wide"><label for="schoolMaps">Lien Google Maps (https) *</label><input id="schoolMaps" name="mapsUrl" type="url" required maxlength="500" placeholder="https://maps.app.goo.gl/…"><small>Copiez le lien de partage de l’emplacement exact.</small></div>
+                  <div class="field"><label for="schoolLatitude">Latitude *</label><input id="schoolLatitude" name="latitude" type="number" step="any" min="-90" max="90" required inputmode="decimal" placeholder="14.7167"></div>
+                  <div class="field"><label for="schoolLongitude">Longitude *</label><input id="schoolLongitude" name="longitude" type="number" step="any" min="-180" max="180" required inputmode="decimal" placeholder="-17.4677"></div>
+                  <div class="field field-wide"><label for="schoolLogo">Logo de l’auto-école <span class="optional">(facultatif)</span></label><input id="schoolLogo" name="logoFile" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG ou WebP, 512 Ko maximum. Le logo ne sera visible qu’après vérification.</small></div>
+                </div>
+              </fieldset>
+
+              <fieldset class="portal-fieldset">
+                <legend>02 · Offre de formation</legend>
+                <div class="portal-form-grid">
+                  <div class="field"><label for="schoolTariff">Tarif communiqué aux apprenants *</label><input id="schoolTariff" name="tarif" required maxlength="180" placeholder="Saisir le montant et les conditions"></div>
+                  <div class="field"><label for="schoolDuration">Durée de la formation *</label><input id="schoolDuration" name="dureeFormation" required maxlength="120" placeholder="Ex. durée communiquée par l’établissement"></div>
+                  <div class="field field-wide"><label for="schoolStudentDocs">Documents nécessaires à l’inscription des apprenants *</label><textarea id="schoolStudentDocs" name="documentsNecessaires" required rows="3" maxlength="1200" placeholder="Listez les documents demandés par votre établissement"></textarea></div>
+                  <div class="field"><label for="schoolCategories">Catégories de permis enseignées *</label><input id="schoolCategories" name="categoriesPermis" required maxlength="240" placeholder="Séparez les catégories par des virgules"></div>
+                  <div class="field"><label for="schoolHours">Horaires de formation *</label><input id="schoolHours" name="horaires" required maxlength="240" placeholder="Jours et plages horaires proposés"></div>
+                  <fieldset class="portal-choice-group field-wide"><legend>Modes de paiement acceptés * <span class="optional">(plusieurs choix possibles)</span></legend>
+                    <label><input type="checkbox" name="modesPaiement" value="Espèces"> Espèces</label>
+                    <label><input type="checkbox" name="modesPaiement" value="Wave"> Wave</label>
+                    <label><input type="checkbox" name="modesPaiement" value="Orange Money"> Orange Money</label>
+                  </fieldset>
+                  <div class="field field-wide"><label for="schoolInstallments">Le paiement en plusieurs fois est-il possible ? *</label><select id="schoolInstallments" name="paiementEchelonne" required><option value="">Choisir</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+                </div>
+              </fieldset>
+
+              <fieldset class="portal-fieldset">
+                <legend>03 · Justificatifs de l’établissement</legend>
+                <div class="portal-document-note"><strong>Justificatifs requis pour l’examen du dossier</strong><ul><li><strong>Obligatoire :</strong> numéro NINEA.</li><li><strong>Obligatoire :</strong> numéro d’agrément, copie de l’agrément, adresse portée sur l’agrément et date de délivrance.</li><li><strong>RCCM :</strong> à renseigner si l’établissement est immatriculé / concerné.</li></ul><p>La copie de l’agrément est conservée dans l’espace privé de vérification et n’est pas publiée dans l’annuaire.</p></div>
+                <div class="portal-form-grid">
+                  <div class="field"><label for="schoolNinea">Numéro NINEA *</label><input id="schoolNinea" name="ninea" required maxlength="40"></div>
+                  <div class="field"><label for="schoolRccm">Numéro RCCM <span class="optional">(si applicable)</span></label><input id="schoolRccm" name="rccm" maxlength="60"></div>
+                  <div class="field"><label for="schoolApprovalNumber">Numéro d’agrément *</label><input id="schoolApprovalNumber" name="agrementNumero" required maxlength="80"></div>
+                  <div class="field"><label for="schoolApprovalDate">Date de délivrance de l’agrément *</label><input id="schoolApprovalDate" name="agrementDate" type="date" required></div>
+                  <div class="field field-wide"><label for="schoolApprovalAddress">Adresse figurant sur l’agrément *</label><input id="schoolApprovalAddress" name="agrementAdresse" required maxlength="240"></div>
+                  <div class="field field-wide"><label for="schoolApprovalFile">Copie de l’agrément (PDF, JPG ou PNG) *</label><input id="schoolApprovalFile" name="agrementFile" type="file" accept="application/pdf,image/jpeg,image/png" required><small>2 Mo maximum. Seuls les administrateurs peuvent consulter cette pièce.</small></div>
+                </div>
+              </fieldset>
+              <label class="portal-consent"><input type="checkbox" id="schoolAccuracy" required><span>Je confirme que les renseignements transmis sont exacts et autorise leur examen par l’équipe SunuPermis. Les coordonnées et informations d’offre pourront être publiées après validation.</span></label>
+              <button class="btn btn-primary portal-submit" id="schoolRegisterSubmit" type="submit">Créer mon compte et transmettre le dossier</button>
+              <p class="portal-privacy">Le mot de passe est haché côté serveur. Les fichiers justificatifs sont réservés à la vérification administrative.</p>
+            </form>
+          </section>
+
+          <section id="loginPanel" role="tabpanel" aria-labelledby="loginTab" hidden>
+            <div class="portal-panel-heading">
+              <span class="kicker">Espace sécurisé</span>
+              <h2>Retrouver votre dossier</h2>
+              <p>Connectez-vous avec l’adresse e-mail et le mot de passe choisis lors du dépôt.</p>
+            </div>
+            <p class="form-msg" id="loginMessage" role="alert" aria-live="polite"></p>
+            <form id="schoolLoginForm" class="portal-login-form">
+              <div class="field"><label for="loginEmail">Adresse e-mail *</label><input id="loginEmail" type="email" required autocomplete="username"></div>
+              <div class="field"><label for="loginPassword">Mot de passe *</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
+              <button class="btn btn-primary" type="submit" id="schoolLoginSubmit">Se connecter</button>
+            </form>
+            <p class="portal-login-hint">Vous n’avez pas encore déposé de dossier ? <button class="link-btn" type="button" data-switch-tab="register">Commencer l’inscription</button></p>
+          </section>
+
+          <section id="schoolAccountPanel" class="school-account-panel" hidden aria-labelledby="accountTitle">
+            <div class="portal-account-top"><div><span class="kicker">Votre espace partenaire</span><h2 id="accountTitle">Suivi du dossier</h2></div><button type="button" class="btn btn-outline btn-sm" id="schoolLogout">Se déconnecter</button></div>
+            <p class="form-msg" id="accountMessage" role="status" aria-live="polite"></p>
+            <div id="accountStatusCard" class="account-status-card"></div>
+            <div class="portal-steps portal-steps--account" id="accountSteps" aria-label="Avancement du dossier"></div>
+            <div class="account-reference"><span>Référence de suivi</span><strong id="schoolReference"></strong><small>Conservez cette référence lorsque vous échangez avec SunuPermis.</small></div>
+            <p class="portal-account-name" id="schoolAccountName"></p>
+            <a class="btn btn-outline" href="carte-senegal.html" id="publishedDirectoryLink" hidden>Voir la fiche dans l’annuaire</a>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sp-footer-placeholder"></div>
+  <script>document.addEventListener("DOMContentLoaded", function () { injectFooter(); });</script>
+  <script src="js/auto-ecole-portal.js"></script>
+  <script>try { if ('serviceWorker' in navigator) window.addEventListener('load', function () { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (_error) { /* Certains aperçus sandboxés bloquent les Service Workers. */ } }); } catch (_error) { /* Certains aperçus sandboxés bloquent les Service Workers. */ }</script>
+  <script src="js/raoul-chat.js"></script>
+</body>
+</html>

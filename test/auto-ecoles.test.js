@@ -1,0 +1,115 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const express = require('express');
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { test } = require('node:test');
+const { Repository } = require('../server/lib/repository');
+const { createRoutes: createAutoEcoleRoutes } = require('../server/routes/auto-ecoles');
+const { createRoutes: createAdminRoutes } = require('../server/routes/admin');
+const authService = require('../server/lib/auth-service');
+
+test('auto-écoles : dépôt, confidentialité, connexion, examen admin et publication', async (t) => {
+  const previous = {
+    jwt: process.env.JWT_SECRET,
+    adminEmail: process.env.ADMIN_EMAIL,
+    adminPassword: process.env.ADMIN_PASSWORD
+  };
+  process.env.JWT_SECRET = 'test-only-secret-with-at-least-32-characters-long';
+  process.env.ADMIN_EMAIL = 'admin-test@example.test';
+  process.env.ADMIN_PASSWORD = 'TestAdminPassword-2026';
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'sunupermis-schools-'));
+  const repo = new Repository(directory);
+  const serverApp = express();
+  serverApp.use(express.json({ limit: '4mb' }));
+  serverApp.use('/api/auto-ecoles', createAutoEcoleRoutes(repo, (_req, _res, next) => next()));
+  serverApp.use('/api/admin', createAdminRoutes(repo));
+  const server = serverApp.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  t.after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(directory, { recursive: true, force: true });
+    if (previous.jwt === undefined) delete process.env.JWT_SECRET; else process.env.JWT_SECRET = previous.jwt;
+    if (previous.adminEmail === undefined) delete process.env.ADMIN_EMAIL; else process.env.ADMIN_EMAIL = previous.adminEmail;
+    if (previous.adminPassword === undefined) delete process.env.ADMIN_PASSWORD; else process.env.ADMIN_PASSWORD = previous.adminPassword;
+  });
+
+  const schoolBody = {
+    nom: 'Auto-école Essai', nomResponsable: 'Responsable Essai', telephone: '+221 77 000 0000',
+    email: 'ecole@example.test', password: 'MotDePasse-Exemple-2026', adresse: 'Adresse à Dakar',
+    regionId: 'dakar', ville: 'Dakar', mapsUrl: 'https://maps.google.com/?q=14.7,-17.4', latitude: '14.7', longitude: '-17.4',
+    tarif: 'Montant communiqué par l’établissement', dureeFormation: 'Durée précisée par l’établissement',
+    documentsNecessaires: 'Pièce d’identité', categoriesPermis: ['B'], horaires: 'À confirmer auprès de l’établissement',
+    modesPaiement: ['Espèces', 'Wave'], paiementEchelonne: true, ninea: 'NINEA-EXEMPLE', rccm: '',
+    agrementNumero: 'AG-EXEMPLE', agrementDate: '2026-01-02', agrementAdresse: 'Adresse conforme à l’agrément',
+    agrementFile: { name: 'agrement.pdf', type: 'application/pdf', data: 'data:application/pdf;base64,JVBERi0xLjQ=' },
+    logoFile: null
+  };
+
+  const incomplete = Object.assign({}, schoolBody, { agrementFile: null });
+  const rejected = await fetch(origin + '/api/auto-ecoles/register', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(incomplete)
+  });
+  assert.equal(rejected.status, 400, 'un dossier sans copie d’agrément ne doit pas être accepté');
+  assert.equal(repo.listAutoEcoles().length, 0);
+
+  const response = await fetch(origin + '/api/auto-ecoles/register', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(schoolBody)
+  });
+  assert.equal(response.status, 201);
+  const created = await response.json();
+  assert.equal(created.autoEcole.status, 'en_attente');
+  assert.equal(created.autoEcole.files, undefined);
+  assert.equal(created.autoEcole.passwordHash, undefined);
+  assert.match(created.reference, /^SP-/);
+  assert.equal(repo.getAutoEcoleFile(created.autoEcole.id, 'agrement').name, 'agrement.pdf');
+
+  let responseBody = await fetch(origin + '/api/auto-ecoles');
+  assert.deepEqual((await responseBody.json()).autoEcoles, [], 'un dossier en attente ne doit pas apparaître dans l’annuaire');
+  const schoolLogin = await fetch(origin + '/api/auto-ecoles/login', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: schoolBody.email, password: schoolBody.password })
+  });
+  assert.equal(schoolLogin.status, 200, 'l’auto-école peut retrouver son dossier');
+  const schoolAccount = await schoolLogin.json();
+  assert.equal(schoolAccount.autoEcole.status, 'en_attente');
+
+  const admin = {
+    id: crypto.randomUUID(), name: 'Administrateur', email: 'admin-test@example.test', role: 'admin',
+    passwordHash: await authService.hashPassword('admin-only-test'), createdAt: new Date().toISOString()
+  };
+  repo.addUser(admin);
+  const adminToken = authService.signToken({ sub: admin.id, role: 'admin' }, process.env.JWT_SECRET, 3600);
+  const unauthorized = await fetch(origin + '/api/admin/auto-ecoles');
+  assert.equal(unauthorized.status, 401, 'les dossiers doivent rester protégés par l’authentification admin');
+  const headers = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + adminToken };
+  const adminList = await fetch(origin + '/api/admin/auto-ecoles', { headers });
+  assert.equal(adminList.status, 200);
+  const reviewedList = await adminList.json();
+  assert.equal(reviewedList.autoEcoles[0].ninea, 'NINEA-EXEMPLE');
+  assert.equal(reviewedList.autoEcoles[0].documents.agrement.name, 'agrement.pdf');
+  assert.equal(reviewedList.autoEcoles[0].passwordHash, undefined);
+  const privateFile = await fetch(origin + '/api/admin/auto-ecoles/' + created.autoEcole.id + '/agrement', { headers });
+  assert.equal(privateFile.status, 200);
+  assert.equal(privateFile.headers.get('cache-control'), 'no-store');
+
+  const approved = await fetch(origin + '/api/admin/auto-ecoles/' + created.autoEcole.id + '/status', {
+    method: 'PATCH', headers, body: JSON.stringify({ status: 'verifiee' })
+  });
+  assert.equal(approved.status, 200);
+  responseBody = await fetch(origin + '/api/auto-ecoles?region=dakar');
+  const published = await responseBody.json();
+  assert.equal(published.autoEcoles.length, 1);
+  assert.equal(published.autoEcoles[0].nom, schoolBody.nom);
+  assert.equal(published.autoEcoles[0].files, undefined);
+  assert.equal(published.autoEcoles[0].passwordHash, undefined);
+
+  const rejectedWithoutReason = await fetch(origin + '/api/admin/auto-ecoles/' + created.autoEcole.id + '/status', {
+    method: 'PATCH', headers, body: JSON.stringify({ status: 'rejetee', reviewNote: 'non' })
+  });
+  assert.equal(rejectedWithoutReason.status, 400);
+});

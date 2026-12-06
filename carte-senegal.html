@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte du Sénégal — SunuPermis</title>
-<meta name="description" content="Carte interactive du Sénégal dans SunuPermis avec repères de circulation par ville.">
+<meta name="description" content="Explore les régions du Sénégal et consulte les auto-écoles partenaires SunuPermis publiées par l’administration.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23E0A639'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#10332B">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages-experience.css">
 </head>
 <body>
 <script src="js/layout.js"></script>
@@ -20,126 +21,186 @@
     injectHeader("carte-senegal.html");
   });
 </script>
-<main id="main-content">
-<section class="section-tight section-alt">
-  <div class="container section-head left">
-    <div class="kicker">Contexte local</div>
-    <h1>Carte du Sénégal</h1>
-    <p>Explore les villes proposées par SunuPermis et affiche leurs repères de circulation. Les conseils sont pédagogiques et généraux : ils ne remplacent pas l’observation de la signalisation sur place.</p>
+<main id="main-content" class="school-map-page">
+<section class="school-map-hero">
+  <div class="container school-map-hero-inner">
+    <div>
+      <span class="badge badge-accent">Réseau SunuPermis</span>
+      <h1>Trouve une auto-école partenaire près de toi.</h1>
+      <p>Choisis ta région pour voir les établissements disponibles et publiés par l’équipe SunuPermis. Sélectionne ensuite ton auto-école pour consulter son tarif.</p>
+    </div>
+    <div class="school-map-mark" aria-hidden="true">
+      <svg viewBox="0 0 260 220"><path d="M42 30 188 20l43 40-9 37 12 32-25 23-8 33-34 16-34-13-28-27-27-42-17-36z" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="3"/><path d="M48 90q61-21 116 3t64 4M77 51q-2 50 24 91t32 56m47-173q-10 56-6 99t20 73" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" opacity=".6"/><circle cx="93" cy="77" r="6" fill="#e0a639"/><circle cx="157" cy="104" r="6" fill="#e0a639"/><circle cx="177" cy="163" r="6" fill="#e0a639"/></svg>
+      <span>14 régions</span>
+    </div>
   </div>
 </section>
-<section class="section">
+
+<section class="section school-map-section">
   <div class="container">
-    <div class="map-dashboard">
-      <div class="card map-card">
-        <div class="map-card-head">
-          <div>
-            <span class="badge badge-accent">Carte interactive</span>
-            <h2>Choisis une ville</h2>
-          </div>
-          <button class="btn btn-outline btn-sm" id="resetCity">Réinitialiser</button>
+    <div class="school-map-layout">
+      <section class="card region-card" aria-labelledby="regionHeading">
+        <div class="school-section-heading">
+          <div><span class="kicker">01 · Région</span><h2 id="regionHeading">Où souhaites-tu apprendre ?</h2></div>
+          <span class="badge">Sénégal</span>
         </div>
-        <div class="senegal-map-wrap modern-map">
-          <svg viewBox="0 0 300 380" aria-label="Carte schématique du Sénégal avec villes interactives" role="group">
-            <defs>
-              <radialGradient id="mapGlow" cx="50%" cy="40%" r="70%">
-                <stop offset="0%" stop-color="var(--baobab-600,#256A59)" stop-opacity=".3" />
-                <stop offset="100%" stop-color="var(--baobab-600,#256A59)" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="300" height="380" fill="var(--surface-2)" rx="18" />
-            <rect width="300" height="380" fill="url(#mapGlow)" rx="18" />
-            <path d="M37 57 L214 37 L260 86 L247 129 L265 166 L235 198 L222 250 L184 281 L168 337 L128 350 L98 319 L73 270 L61 222 L48 180 L42 131 Z" fill="var(--baobab-700,#1C5245)" opacity=".55" stroke="var(--baobab-600,#256A59)" stroke-width="2" />
-            <path d="M44 118 C88 110 122 126 171 113 C205 105 229 116 250 132" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 6" opacity=".55" />
-            <g id="cityDots"></g>
-          </svg>
-        </div>
-        <p class="map-caption">Sélectionne un point. Les positions sont schématiques pour faciliter l’apprentissage.</p>
-      </div>
-      <aside class="card city-panel" id="cityInfo" aria-live="polite" aria-atomic="true">
-        <span class="badge">Repère local</span>
-        <h2>Choisis une ville</h2>
-        <p>Le conseil de circulation apparaîtra ici.</p>
-        <div class="city-placeholder">
-          <span>📍</span>
-          <strong>8 villes disponibles</strong>
-          <small>Dakar · Rufisque · Thiès · Mbour · Saint-Louis · Touba · Kaolack · Ziguinchor</small>
-        </div>
-      </aside>
+        <p class="region-helper">Choisis une région pour afficher les auto-écoles partenaires disponibles.</p>
+        <div class="region-grid" id="regionGrid" role="group" aria-label="Régions du Sénégal"></div>
+        <p class="source-note region-note">La carte d’illustration est schématique. La liste ci-dessus fait foi pour choisir une région.</p>
+      </section>
+
+      <section class="card partner-results" id="partnerResults" aria-live="polite" aria-atomic="true" aria-labelledby="resultsTitle">
+        <span class="badge badge-accent">02 · Auto-écoles partenaires</span>
+        <h2 id="resultsTitle">Sélectionne une région</h2>
+        <p id="resultsIntro">Les établissements publiés pour cette région s’afficheront ici.</p>
+        <div class="partner-school-list" id="partnerSchoolList"></div>
+        <p class="partner-status" id="partnerStatus" role="status"></p>
+      </section>
     </div>
-    <div class="section-head left map-list-head">
-      <div class="kicker">Accès rapide</div>
-      <h2>Villes disponibles</h2>
-      <p>Utilise la liste si tu préfères naviguer sans la carte.</p>
-    </div>
-    <div class="city-list" id="cityList"></div>
-    <div class="source-note">Les conseils de cette page sont des repères pédagogiques généraux présents dans la base SunuPermis. Ils ne constituent pas une information de trafic en temps réel.</div>
+    <div class="school-map-footnote"><strong>Tu ne vois aucune auto-école ?</strong><span>Le catalogue se remplit uniquement avec les établissements réellement enregistrés et publiés par l’administration.</span></div>
   </div>
 </section>
-<script src="js/data-villes.js"></script>
+<script src="js/data-auto-ecoles.js"></script>
 <script>
-  var selected = null;
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function(c) {
-      return {
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[c];
+(function () {
+  "use strict";
+  var api = window.SPAutoEcoles;
+  var regionGrid = document.getElementById("regionGrid");
+  var schoolList = document.getElementById("partnerSchoolList");
+  var resultTitle = document.getElementById("resultsTitle");
+  var resultIntro = document.getElementById("resultsIntro");
+  var status = document.getElementById("partnerStatus");
+  var selectedRegion = "";
+
+  function addText(parent, tag, text, className) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+
+  function renderRegionButtons() {
+    regionGrid.replaceChildren();
+    api.getRegions().forEach(function (region) {
+      var schools = api.getByRegion(region.id);
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "region-button";
+      button.dataset.region = region.id;
+      button.setAttribute("aria-pressed", "false");
+      var name = addText(button, "strong", region.nom);
+      var count = document.createElement("span");
+      count.className = "region-count";
+      count.textContent = schools.length + (schools.length === 1 ? " école" : " écoles");
+      button.appendChild(count);
+      var arrow = addText(button, "span", "→", "region-arrow");
+      arrow.setAttribute("aria-hidden", "true");
+      name.setAttribute("aria-hidden", "true");
+      button.setAttribute("aria-label", region.nom + " — " + count.textContent);
+      regionGrid.appendChild(button);
     });
   }
-  function selectCity(v) {
-    if (!v) return;
-    selected = v.id;
-    document.querySelectorAll('.city-dot-group,.city-list button').forEach(function(x) {
-      x.classList.toggle('active', x.dataset.id === v.id);
-    });
-    document.getElementById('cityInfo').innerHTML =
-      '<span class="badge badge-accent">Repère local</span>' +
-      '<h2>' + esc(v.nom) + '</h2>' +
-      '<p class="city-advice">' + esc(v.conseil) + '</p>' +
-      '<span class="badge">Conseil général — à compléter par la signalisation sur place</span>';
-    document.getElementById('cityInfo').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-  document.getElementById('cityDots').innerHTML = VILLES.map(function(v) {
-    return '<g class="city-dot-group" data-id="' + esc(v.id) + '" tabindex="0" role="button" aria-label="Afficher les conseils pour ' + esc(v.nom) + '" style="cursor:pointer;">' +
-      '<circle class="city-dot-halo" cx="' + v.x + '" cy="' + v.y + '" r="11" />' +
-      '<circle class="city-dot" cx="' + v.x + '" cy="' + v.y + '" r="7" />' +
-      '<text x="' + (v.x + 11) + '" y="' + (v.y + 4) + '" font-size="10" font-weight="700" font-family="IBM Plex Sans" fill="var(--text,#16201C)">' + esc(v.nom) + '</text>' +
-      '</g>';
-  }).join('');
-  document.getElementById('cityList').innerHTML = VILLES.map(function(v) {
-    return '<button class="city-list-item" data-id="' + esc(v.id) + '">' +
-      '<span class="city-pin">●</span>' +
-      '<span><strong>' + esc(v.nom) + '</strong><small>Afficher le repère</small></span>' +
-      '<span aria-hidden="true">→</span>' +
-      '</button>';
-  }).join('');
-  function byId(id) {
-    return VILLES.filter(function(v) {
-      return v.id === id;
-    })[0];
-  }
-  document.getElementById('cityDots').addEventListener('click', function(e) {
-    var g = e.target.closest('.city-dot-group');
-    if (g) selectCity(byId(g.dataset.id));
-  });
-  document.getElementById('cityDots').addEventListener('keydown', function(e) {
-    var g = e.target.closest('.city-dot-group');
-    if (g && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      selectCity(byId(g.dataset.id));
+
+  function renderSchool(school) {
+    var card = document.createElement("article");
+    card.className = "partner-school-card";
+    if (school.logoUrl) {
+      var logo = document.createElement("img");
+      logo.className = "partner-school-logo";
+      logo.src = school.logoUrl;
+      logo.alt = "Logo de " + school.nom;
+      logo.loading = "lazy";
+      card.appendChild(logo);
     }
+    addText(card, "span", "Partenaire SunuPermis", "partner-label");
+    addText(card, "h3", school.nom);
+    if (school.ville) addText(card, "p", [school.ville, school.regionNom].filter(Boolean).join(" · "), "partner-location");
+    if (school.adresse) addText(card, "p", school.adresse, "partner-address");
+    if (school.telephone) addText(card, "p", "Téléphone : " + school.telephone);
+    if (school.tarif) addText(card, "p", "Tarif communiqué : " + school.tarif, "partner-price");
+    if (school.mapsUrl) {
+      var mapLink = document.createElement("a");
+      mapLink.href = school.mapsUrl;
+      mapLink.target = "_blank";
+      mapLink.rel = "noopener noreferrer";
+      mapLink.textContent = "Voir la localisation sur Google Maps";
+      mapLink.className = "partner-map-link";
+      card.appendChild(mapLink);
+    }
+    var action = document.createElement("button");
+    action.type = "button";
+    action.className = "btn btn-primary btn-block partner-select";
+    action.dataset.schoolId = school.id;
+    action.textContent = "Choisir cette auto-école";
+    card.appendChild(action);
+    return card;
+  }
+
+  function showRegion(regionId) {
+    var region = api.getRegions().filter(function (item) { return item.id === regionId; })[0];
+    if (!region) return;
+    selectedRegion = region.id;
+    regionGrid.querySelectorAll(".region-button").forEach(function (button) {
+      var active = button.dataset.region === selectedRegion;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    resultTitle.textContent = "Auto-écoles à " + region.nom;
+    schoolList.replaceChildren();
+    status.textContent = "";
+    var schools = api.getByRegion(region.id);
+    resultIntro.textContent = schools.length
+      ? schools.length + (schools.length === 1 ? " établissement partenaire disponible." : " établissements partenaires disponibles.")
+      : "Aucune auto-école partenaire n’est actuellement publiée pour cette région.";
+    if (!schools.length) {
+      var empty = document.createElement("div");
+      empty.className = "partner-empty";
+      addText(empty, "span", "Aucune école publiée", "partner-empty-title");
+      addText(empty, "p", "Dès qu’une auto-école sera enregistrée et publiée par l’administration, sa fiche apparaîtra ici.");
+      schoolList.appendChild(empty);
+      return;
+    }
+    schools.forEach(function (school) { schoolList.appendChild(renderSchool(school)); });
+  }
+
+  regionGrid.addEventListener("click", function (event) {
+    if (event.target.closest(".retry-catalog")) {
+      status.textContent = "Chargement du catalogue…";
+      api.loadPublic().then(function () {
+        status.textContent = "";
+        renderRegionButtons();
+      }).catch(showCatalogError);
+      return;
+    }
+    var button = event.target.closest(".region-button");
+    if (button) showRegion(button.dataset.region);
   });
-  document.getElementById('cityList').addEventListener('click', function(e) {
-    var b = e.target.closest('.city-list-item');
-    if (b) selectCity(byId(b.dataset.id));
+  schoolList.addEventListener("click", function (event) {
+    var button = event.target.closest(".partner-select");
+    if (!button) return;
+    if (!api.select(button.dataset.schoolId)) {
+      status.textContent = "La sélection n’a pas pu être enregistrée dans ce navigateur. Autorise le stockage local puis réessaie.";
+      return;
+    }
+    window.location.href = "offres.html";
   });
-  document.getElementById('resetCity').addEventListener('click', function() {
-    location.reload();
-  });
+
+  function showCatalogError() {
+    regionGrid.replaceChildren();
+    var retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn btn-outline retry-catalog";
+    retry.textContent = "Réessayer le chargement";
+    regionGrid.appendChild(retry);
+    status.textContent = "Le catalogue n’a pas pu être chargé. Vérifie la connexion au service puis réessaie.";
+  }
+  status.textContent = "Chargement du catalogue des partenaires…";
+  api.loadPublic().then(function () {
+    status.textContent = "";
+    renderRegionButtons();
+  }).catch(showCatalogError);
+})();
 </script>
 </main>
 <div id="sp-footer-placeholder"></div>
@@ -149,11 +210,13 @@
   });
 </script>
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function() {
-      navigator.serviceWorker.register('sw.js').catch(function() {});
-    });
-  }
+  try {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        try { navigator.serviceWorker.register('sw.js').catch(function() {}); } catch (_error) {}
+      });
+    }
+  } catch (_error) {}
 </script>
 <script src="js/raoul-chat.js"></script>
 </body>

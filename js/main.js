@@ -46,6 +46,15 @@ function spWhenReady(callback) {
     );
   }
 
+  function updateBackToTop() {
+    var topBtn = document.getElementById("backToTop");
+    if (!topBtn) return;
+    var visible = window.scrollY > 480;
+    topBtn.classList.toggle("show", visible);
+    topBtn.tabIndex = visible ? 0 : -1;
+    topBtn.setAttribute("aria-hidden", visible ? "false" : "true");
+  }
+
   function setNavOpen(opened) {
     var nav = document.getElementById("mainNav");
     var overlay = document.getElementById("navOverlay");
@@ -81,14 +90,14 @@ function spWhenReady(callback) {
     var nav = document.getElementById("mainNav");
     if (nav) nav.inert = window.matchMedia("(max-width: 920px)").matches && !nav.classList.contains("open");
   });
+  spWhenReady(updateBackToTop);
 
   window.addEventListener(
     "scroll",
     function () {
       var header = document.querySelector(".site-header");
       if (header) header.classList.toggle("scrolled", window.scrollY > 12);
-      var topBtn = document.getElementById("backToTop");
-      if (topBtn) topBtn.classList.toggle("show", window.scrollY > 480);
+      updateBackToTop();
     },
     { passive: true },
   );

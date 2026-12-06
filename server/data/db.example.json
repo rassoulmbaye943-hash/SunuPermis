@@ -1,5 +1,7 @@
 {
   "inscriptions": [],
   "messages": [],
-  "admins": []
+  "admins": [],
+  "autoEcoles": [],
+  "version": 2
 }

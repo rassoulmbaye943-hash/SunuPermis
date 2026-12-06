@@ -39,9 +39,10 @@ function spHeader(active) {
       key: "nav_group_ressources",
       items: [
         ["carte-senegal.html", "Carte du Sénégal", "nav_carte"],
+        ["espace-auto-ecole.html", "Espace auto-école", "nav_espace_auto_ecole"],
         ["glossaire.html", "Glossaire", "nav_glossaire"],
         ["conseils-examen.html", "Conseils", "nav_conseils"],
-        ["offres.html", "Offres Gratuit / Premium", "nav_offres"],
+        ["offres.html", "Offres auto-école", "nav_offres"],
       ],
     },
   ];
@@ -131,7 +132,8 @@ function spFooter() {
     "<div><h4>Ressources</h4>" +
     '<a href="glossaire.html">Glossaire</a>' +
     '<a href="carte-senegal.html">Carte du Sénégal</a>' +
-    '<a href="offres.html">Offres Gratuit / Premium</a>' +
+    '<a href="espace-auto-ecole.html">Espace auto-école</a>' +
+    '<a href="offres.html">Offres auto-école</a>' +
     '<a href="admin.html">Espace administrateur</a>' +
     '<a href="permis.html">Choisir mon permis</a>' +
     "</div>" +

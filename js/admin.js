@@ -39,6 +39,10 @@
       title: "Messages",
       sub: "Messages reçus par le formulaire de contact.",
     },
+    "auto-ecoles": {
+      title: "Auto-écoles partenaires",
+      sub: "Examine les dossiers, leurs justificatifs et les fiches publiées.",
+    },
     content: {
       title: "Contenus",
       sub: "Panneaux de signalisation et vidéos pédagogiques.",
@@ -53,6 +57,7 @@
     questions: [],
     users: [],
     messages: null,
+    autoEcoles: [],
     panneaux: null,
     videos: null,
     qf: { q: "", theme: "", status: "" },
@@ -304,6 +309,7 @@
     el("addQBtn").hidden = !(name === "dashboard" || name === "questions");
     document.title = VIEWS[name].title + " — Administration — SunuPermis";
     if (name === "content") ensureContent();
+    if (name === "auto-ecoles") loadAutoEcoles();
   }
   window.addEventListener("hashchange", function () {
     if (S.admin) showView(currentView());
@@ -1015,6 +1021,117 @@
       el("ctab-panneaux").hidden = S.cTab !== "panneaux";
       el("ctab-videos").hidden = S.cTab !== "videos";
     });
+  });
+
+  /* ---------- Dossiers auto-écoles partenaires ---------- */
+  function schoolStatusLabel(status) {
+    return status === "verifiee" ? "Vérifiée" : status === "rejetee" ? "Rejetée" : "En attente";
+  }
+  function schoolField(label, value) {
+    if (value == null || value === "" || (Array.isArray(value) && !value.length)) return "";
+    return '<div><dt>' + esc(label) + '</dt><dd>' + esc(Array.isArray(value) ? value.join(", ") : value) + '</dd></div>';
+  }
+  function renderAutoEcoles() {
+    var host = el("autoEcolesList");
+    if (!host) return;
+    if (S.autoEcoles === null) {
+      el("schoolCount").textContent = "Impossible de charger les dossiers.";
+      host.innerHTML = '<div class="adm-empty">Le service est inaccessible. <button type="button" class="link-btn" data-retry-schools>Réessayer</button></div>';
+      return;
+    }
+    el("schoolCount").textContent = plural(S.autoEcoles.length, "dossier", "dossiers");
+    if (!S.autoEcoles.length) {
+      host.innerHTML = '<div class="adm-empty">Aucun dossier auto-école pour ce filtre.</div>';
+      return;
+    }
+    host.innerHTML = S.autoEcoles.map(function (school) {
+      var agreement = school.documents && school.documents.agrement;
+      var logo = school.documents && school.documents.logo;
+      var details = [
+        schoolField("Responsable", school.nomResponsable),
+        schoolField("Téléphone", school.telephone),
+        schoolField("E-mail", school.email),
+        schoolField("Adresse", school.adresse),
+        schoolField("Région / ville", [school.regionNom, school.ville].filter(Boolean).join(" · ")),
+        schoolField("Google Maps", school.mapsUrl),
+        schoolField("Coordonnées", school.latitude + ", " + school.longitude),
+        schoolField("Tarif déclaré", school.tarif),
+        schoolField("Durée de formation", school.dureeFormation),
+        schoolField("Documents pour les apprenants", school.documentsNecessaires),
+        schoolField("Catégories enseignées", school.categoriesPermis),
+        schoolField("Horaires", school.horaires),
+        schoolField("Paiements", school.modesPaiement),
+        schoolField("Paiement échelonné", school.paiementEchelonne ? "Oui" : "Non"),
+        schoolField("NINEA", school.ninea),
+        schoolField("RCCM", school.rccm || "Non renseigné"),
+        schoolField("Numéro d’agrément", school.agrementNumero),
+        schoolField("Adresse sur l’agrément", school.agrementAdresse),
+        schoolField("Date de délivrance", fmtDate(school.agrementDate)),
+        school.reviewNote ? schoolField("Motif de la décision précédente", school.reviewNote) : ""
+      ].filter(Boolean).join("");
+      return '<article class="adm-school-card" data-school-card="' + esc(school.id) + '">' +
+        '<header class="adm-school-head"><div><span class="adm-school-status status-' + esc(school.status) + '">' + esc(schoolStatusLabel(school.status)) + '</span><h3>' + esc(school.nom) + '</h3><p>Reçu le ' + esc(fmtDate(school.createdAt)) + ' · Réf. SP-' + esc(String(school.id).slice(0, 8).toUpperCase()) + '</p></div></header>' +
+        '<dl class="adm-school-facts">' + details + '</dl>' +
+        '<div class="adm-school-files"><strong>Justificatifs privés</strong>' +
+        (agreement ? '<button type="button" class="btn btn-outline btn-sm" data-school-file="agrement" data-school-id="' + esc(school.id) + '">Consulter l’agrément · ' + esc(agreement.name) + '</button>' : '<span>Aucun agrément joint.</span>') +
+        (logo ? '<button type="button" class="btn btn-outline btn-sm" data-school-file="logo" data-school-id="' + esc(school.id) + '">Consulter le logo</button>' : '<span>Logo non fourni.</span>') +
+        '</div><div class="adm-school-review"><label for="schoolDecision-' + esc(school.id) + '">Décision</label><select id="schoolDecision-' + esc(school.id) + '" data-school-decision>' +
+        '<option value="en_attente"' + (school.status === "en_attente" ? " selected" : "") + '>En attente</option>' +
+        '<option value="verifiee"' + (school.status === "verifiee" ? " selected" : "") + '>Vérifiée — publier dans l’annuaire</option>' +
+        '<option value="rejetee"' + (school.status === "rejetee" ? " selected" : "") + '>Rejetée</option></select>' +
+        '<label for="schoolNote-' + esc(school.id) + '">Motif à transmettre en cas de rejet</label><textarea id="schoolNote-' + esc(school.id) + '" data-school-note rows="2" maxlength="600" placeholder="Précise les éléments à corriger">' + esc(school.reviewNote || "") + '</textarea>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-save-school="' + esc(school.id) + '">Enregistrer la décision</button></div></article>';
+    }).join("");
+  }
+  function loadAutoEcoles() {
+    if (!api || !el("autoEcolesList")) return Promise.resolve();
+    S.autoEcoles = null;
+    el("schoolCount").textContent = "Chargement des dossiers…";
+    var filter = el("schoolStatusFilter").value;
+    return api.adminAutoEcoles(filter).then(function (r) {
+      S.autoEcoles = r && r.ok ? r.data.autoEcoles || [] : null;
+      renderAutoEcoles();
+    }).catch(function () {
+      S.autoEcoles = null;
+      renderAutoEcoles();
+    });
+  }
+  el("schoolStatusFilter").addEventListener("change", loadAutoEcoles);
+  el("refreshAutoEcoles").addEventListener("click", loadAutoEcoles);
+  el("autoEcolesList").addEventListener("click", function (event) {
+    var fileButton = event.target.closest("[data-school-file]");
+    if (fileButton) {
+      api.adminAutoEcoleFile(fileButton.dataset.schoolId, fileButton.dataset.schoolFile).then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      }).catch(function (error) { toast(error.message || "Justificatif indisponible.", "err"); });
+      return;
+    }
+    var saveButton = event.target.closest("[data-save-school]");
+    if (!saveButton) return;
+    var card = saveButton.closest("[data-school-card]");
+    var id = saveButton.dataset.saveSchool;
+    var status = card.querySelector("[data-school-decision]").value;
+    var reviewNote = card.querySelector("[data-school-note]").value.trim();
+    if (status === "rejetee" && reviewNote.length < 5) {
+      toast("Ajoute un motif de rejet précis (5 caractères minimum).", "err");
+      card.querySelector("[data-school-note]").focus();
+      return;
+    }
+    saveButton.disabled = true;
+    api.adminUpdateAutoEcoleStatus(id, status, reviewNote).then(function (r) {
+      if (!r || !r.ok) throw new Error(errText(r, "La décision n’a pas été enregistrée."));
+      toast("Décision enregistrée : " + schoolStatusLabel(status) + ".", "ok");
+      return loadAutoEcoles();
+    }).catch(function (error) { toast(error.message || "La décision n’a pas été enregistrée.", "err"); })
+      .finally(function () { saveButton.disabled = false; });
   });
 
   /* ---------- Chargement des données ---------- */

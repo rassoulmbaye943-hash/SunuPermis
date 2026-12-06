@@ -9,7 +9,7 @@ var SP_I18N = {
     nav_accueil:'Accueil', nav_permis:'Choisir mon permis', nav_code:'Code de la route',
     nav_conduire:'Apprendre à conduire', nav_manoeuvres:'Manœuvres', nav_videos:'Vidéos',
     nav_quiz:'Quiz', nav_examen:'Examen blanc', nav_progression:'Ma progression',
-    nav_carte:'Carte du Sénégal', nav_glossaire:'Glossaire', nav_conseils:'Conseils', nav_offres:'Offres Gratuit / Premium',
+    nav_carte:'Carte du Sénégal', nav_espace_auto_ecole:'Espace auto-école', nav_glossaire:'Glossaire', nav_conseils:'Conseils', nav_offres:'Offres auto-école',
     nav_group_apprendre:'Apprendre', nav_group_evaluer:'S’évaluer', nav_group_ressources:'Ressources',
     btn_connexion:'Se connecter', btn_compte:'Mon compte',
     hero_eyebrow:'Auto-école numérique — Sénégal',
@@ -23,7 +23,7 @@ var SP_I18N = {
     nav_accueil:'Kër', nav_permis:'Tann sama permi', nav_code:'Kodug yoon wi',
     nav_conduire:'Jàng a woto', nav_manoeuvres:'Manëwar yi', nav_videos:'Widéwoy',
     nav_quiz:'Quiz', nav_examen:'Saytu bu jekk', nav_progression:'Sama jëmm kanam',
-    nav_carte:'Kaart bu Senegaal', nav_glossaire:'Baatujàng', nav_conseils:'Xalaat yi', nav_offres:'Gratis / Premium',
+    nav_carte:'Kaart bu Senegaal', nav_espace_auto_ecole:'Espace auto-école', nav_glossaire:'Baatujàng', nav_conseils:'Xalaat yi', nav_offres:'Offres auto-école',
     nav_group_apprendre:'Jàng', nav_group_evaluer:'Saytu', nav_group_ressources:'Njumte yi',
     btn_connexion:'Dugg', btn_compte:'Sama kompt',
     hero_eyebrow:'Oto-ekol numerik — Senegaal',
@@ -34,8 +34,8 @@ var SP_I18N = {
   }
 };
 
-function spGetLang(){ return localStorage.getItem('sp_lang') || 'fr'; }
-function spSetLang(l){ localStorage.setItem('sp_lang', l); spApplyLang(); }
+function spGetLang(){ try { return localStorage.getItem('sp_lang') || 'fr'; } catch (e) { return 'fr'; } }
+function spSetLang(l){ try { localStorage.setItem('sp_lang', l); } catch (e) {} spApplyLang(); }
 
 function spApplyLang(){
   var lang = spGetLang();

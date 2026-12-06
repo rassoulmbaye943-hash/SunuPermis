@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 const EMPTY_SCHEMA = () => ({
   version: SCHEMA_VERSION,
@@ -17,7 +17,8 @@ const EMPTY_SCHEMA = () => ({
   questions: [],
   inscriptions: [],
   messages: [],
-  admins: []
+  admins: [],
+  autoEcoles: []
 });
 
 function createId() {
@@ -50,6 +51,7 @@ function readRepository(dataFile) {
   data.inscriptions = Array.isArray(data.inscriptions) ? data.inscriptions : [];
   data.messages = Array.isArray(data.messages) ? data.messages : [];
   data.admins = Array.isArray(data.admins) ? data.admins : [];
+  data.autoEcoles = Array.isArray(data.autoEcoles) ? data.autoEcoles : [];
   data.progress = data.progress && typeof data.progress === 'object' ? data.progress : {};
   data.users.forEach((u) => {
     if (!u.id) u.id = createId();
@@ -239,6 +241,47 @@ class Repository {
     this.admins.push(admin);
     this.save();
     return admin;
+  }
+
+  get autoEcoles() { return this.data.autoEcoles; }
+
+  findAutoEcoleByEmail(email) {
+    if (!email) return undefined;
+    return this.autoEcoles.find((school) => String(school.email).toLowerCase() === String(email).toLowerCase());
+  }
+
+  findAutoEcoleById(id) {
+    return this.autoEcoles.find((school) => school.id === id);
+  }
+
+  listAutoEcoles(status) {
+    return this.autoEcoles
+      .filter((school) => !status || school.status === status)
+      .slice()
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+  }
+
+  listPublishedAutoEcoles() {
+    return this.listAutoEcoles('verifiee');
+  }
+
+  addAutoEcole(school) {
+    this.autoEcoles.push(school);
+    this.save();
+    return school;
+  }
+
+  updateAutoEcole(id, changes) {
+    const idx = this.autoEcoles.findIndex((school) => school.id === id);
+    if (idx === -1) return null;
+    this.autoEcoles[idx] = Object.assign({}, this.autoEcoles[idx], changes);
+    this.save();
+    return this.autoEcoles[idx];
+  }
+
+  getAutoEcoleFile(id, type) {
+    const school = this.findAutoEcoleById(id);
+    return school && school.files ? school.files[type] || null : null;
   }
 }
 

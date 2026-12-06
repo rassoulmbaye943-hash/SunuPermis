@@ -337,6 +337,29 @@
   function adminMessages() {
     return apiGet("api/contact");
   }
+  function adminAutoEcoles(status) {
+    return apiGet("api/admin/auto-ecoles" + (status ? "?status=" + encodeURIComponent(status) : ""));
+  }
+  function adminUpdateAutoEcoleStatus(id, status, reviewNote) {
+    return apiPatch("api/admin/auto-ecoles/" + encodeURIComponent(id) + "/status", {
+      status: status,
+      reviewNote: reviewNote || "",
+    });
+  }
+  function adminAutoEcoleFile(id, kind) {
+    if (!sessionToken) return Promise.reject(new Error("Session administrateur requise."));
+    return fetch(cfg.base + "api/admin/auto-ecoles/" + encodeURIComponent(id) + "/" + encodeURIComponent(kind), {
+      headers: { Authorization: "Bearer " + sessionToken },
+      cache: "no-store",
+    }).then(function (response) {
+      if (!response.ok) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          throw new Error(data.erreur || "Impossible d’ouvrir ce justificatif.");
+        });
+      }
+      return response.blob();
+    });
+  }
 
   /* ------------------------- Événements ------------------------- */
   var handlers = {};
@@ -449,6 +472,9 @@
     adminAddQuestion: adminAddQuestion,
     adminDeleteQuestion: adminDeleteQuestion,
     adminMessages: adminMessages,
+    adminAutoEcoles: adminAutoEcoles,
+    adminUpdateAutoEcoleStatus: adminUpdateAutoEcoleStatus,
+    adminAutoEcoleFile: adminAutoEcoleFile,
     escapeHtml: escapeHtml,
     on: on,
     dispatch: dispatch,

@@ -1,7 +1,7 @@
 /* SunuPermis — service worker : cache des pages et ressources statiques. */
 "use strict";
 
-const CACHE_NAME = "sunupermis-v26";
+const CACHE_NAME = "sunupermis-v28";
 const CORE_ASSETS = [
   "/",
   "index.html",
@@ -17,11 +17,13 @@ const CORE_ASSETS = [
   "glossaire.html",
   "conseils-examen.html",
   "carte-senegal.html",
+  "espace-auto-ecole.html",
   "profil.html",
   "compte.html",
   "admin.html",
   "offres.html",
   "css/style.css",
+  "css/pages-experience.css",
   "js/main.js",
   "js/layout.js",
   "js/compte.js",
@@ -32,6 +34,8 @@ const CORE_ASSETS = [
   "js/data-glossaire.js",
   "js/data-manoeuvres.js",
   "js/data-villes.js",
+  "js/data-auto-ecoles.js",
+  "js/auto-ecole-portal.js",
   "js/signs.js",
   "js/quiz.js",
   "js/exam.js",

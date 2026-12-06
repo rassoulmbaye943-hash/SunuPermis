@@ -41,7 +41,28 @@ CREATE TABLE IF NOT EXISTS sp_messages (
   payload JSONB NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS sp_auto_ecoles (
+  id UUID PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'en_attente' CHECK (status IN ('en_attente', 'verifiee', 'rejetee')),
+  payload JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS sp_auto_ecole_files (
+  school_id UUID NOT NULL REFERENCES sp_auto_ecoles(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK (kind IN ('agrement', 'logo')),
+  file_name TEXT NOT NULL,
+  mime_type TEXT NOT NULL,
+  size_bytes INTEGER NOT NULL CHECK (size_bytes > 0),
+  content BYTEA NOT NULL,
+  PRIMARY KEY (school_id, kind)
+);
+
 CREATE INDEX IF NOT EXISTS sp_users_role_idx ON sp_users(role);
 CREATE INDEX IF NOT EXISTS sp_inscriptions_status_date_idx ON sp_inscriptions(status, date_inscription DESC);
 CREATE INDEX IF NOT EXISTS sp_messages_date_idx ON sp_messages(date_envoi DESC);
 CREATE INDEX IF NOT EXISTS sp_questions_created_idx ON sp_questions(created_at DESC);
+CREATE INDEX IF NOT EXISTS sp_auto_ecoles_status_created_idx ON sp_auto_ecoles(status, created_at DESC);

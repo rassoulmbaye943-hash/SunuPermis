@@ -68,6 +68,7 @@ const {
   createRoutes: createInscriptionsRoutes,
 } = require("./routes/inscriptions");
 const { createRoutes: createContactRoutes } = require("./routes/contact");
+const { createRoutes: createAutoEcoleRoutes } = require("./routes/auto-ecoles");
 
 // ---------------------------------------------------------------------------
 // Initialisation du repository unifié (source unique de données).
@@ -131,7 +132,6 @@ app.use(
   }),
 );
 
-app.use(express.json({ limit: "256kb", strict: true }));
 app.use("/api", async (_req, res, next) => {
   try {
     await app.locals.repositoryReady;
@@ -177,6 +177,10 @@ function rateLimit({ windowMs = 15 * 60 * 1000, max = 30 } = {}) {
 
 // Rate limiter dédié aux endpoints d'authentification (plus restrictif).
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
+const autoEcoleRegistrationLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 8 });
+app.use("/api/auto-ecoles/register", autoEcoleRegistrationLimiter);
+app.use("/api/auto-ecoles/register", express.json({ limit: "4mb", strict: true }));
+app.use(express.json({ limit: "256kb", strict: true }));
 
 // ---------------------------------------------------------------------------
 // Route de santé.
@@ -208,6 +212,7 @@ app.use("/api/progress", createProgressRoutes(repo));
 app.use("/api/questions", createQuestionsRoutes(repo));
 app.use("/api/panneaux", createPanneauxRoutes(repo));
 app.use("/api/videos", createVideosRoutes(repo));
+app.use("/api/auto-ecoles", createAutoEcoleRoutes(repo, authLimiter));
 app.use("/api/raoul", rateLimit({ max: 15 }), createRaoulRoutes(repo));
 app.use(
   "/api/inscriptions",
@@ -257,6 +262,9 @@ app.use((_req, res) => res.status(404).send("Page introuvable."));
 // Gestionnaire d'erreurs global (jamais de stack trace dévoilée).
 // ---------------------------------------------------------------------------
 app.use((error, _req, res, _next) => {
+  if (error && error.type === "entity.too.large") {
+    return res.status(413).json({ erreur: "Le fichier envoyé dépasse la taille autorisée." });
+  }
   if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
     return res.status(400).json({ erreur: "Le JSON envoyé est invalide." });
   }
