@@ -13,8 +13,9 @@
 
   const suggestions = [
     "C'est quoi SunuPermis ?",
-    "Comment m'inscrire ?",
-    'Combien coûte le permis ?'
+    'Que signifie un panneau de danger ?',
+    'Comment m’inscrire auprès d’une auto-école ?',
+    'Aide-moi à résoudre une question de maths.'
   ];
 
 
@@ -24,22 +25,53 @@
   wrap.innerHTML =
     '<button type="button" class="raoul-toggle" id="raoulToggle" aria-label="Discuter avec Raoul, l\'assistant SunuPermis" aria-controls="raoulPanel" aria-haspopup="dialog" aria-expanded="false">' +
     '<span class="raoul-toggle-label">Discuter avec Raoul</span>' +
-    '<svg class="raoul-toggle-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/><polyline points="18,14 6,14 6,6"/></svg>' +
+    '<svg class="raoul-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/><polyline points="18,14 6,14 6,6"/></svg>' +
     '</button>' +
     '<div class="raoul-panel" id="raoulPanel" role="dialog" aria-labelledby="raoulTitle" hidden>' +
     '<div class="raoul-header">' +
     '<span class="raoul-avatar" aria-hidden="true">R</span>' +
-    '<div><div class="raoul-title" id="raoulTitle">Raoul</div><div class="raoul-sub">Assistant SunuPermis</div></div>' +
+    '<div><div class="raoul-title" id="raoulTitle">Raoul</div><div class="raoul-sub">Code, conduite et questions générales</div></div>' +
     '<button type="button" class="raoul-close" id="raoulClose" aria-label="Fermer la discussion">✕</button>' +
     '</div>' +
     '<div class="raoul-messages" id="raoulMessages" role="log" aria-live="polite" aria-relevant="additions"></div>' +
-    '<div class="raoul-typing" id="raoulTyping" hidden><span></span><span></span><span></span><span>Raoul \u00e9crit\u2026</span></div>' +
+    '<div class="raoul-typing" id="raoulTyping" hidden><span></span><span></span><span></span><span class="raoul-typing-label">Raoul \u00e9crit\u2026</span></div>' +
     '<div class="raoul-composer">' +
-    '<input id="raoulInput" type="text" placeholder="Pose ta question \u00e0 Raoul\u2026" aria-label="Message pour Raoul" />' +
-    '<button class="raoul-send" id="raoulSend">Envoyer</button>' +
+    '<input id="raoulInput" type="text" maxlength="4000" autocomplete="off" placeholder="Pose ta question \u00e0 Raoul\u2026" aria-label="Message pour Raoul" />' +
+    '<button type="button" class="raoul-send" id="raoulSend">Envoyer</button>' +
     '</div>' +
     '</div>';
   document.body.appendChild(wrap);
+/* ---------- Bouton bascule thème ---------- */
+var wrap = document.getElementById('raoulWidget');
+if (wrap) {
+  var compose = wrap.querySelector('.raoul-composer');
+  if (compose) {
+    var themeBtn = document.createElement('button');
+    themeBtn.type = 'button';
+    themeBtn.className = 'raoul-theme-toggle';
+    themeBtn.id = 'raoulThemeToggle';
+    themeBtn.setAttribute('aria-label', 'Basculer le thème');
+    themeBtn.textContent = '🌙';
+    compose.appendChild(themeBtn);
+    themeBtn.addEventListener('click', function () {
+      window.SunuPermisTheme.toggle();
+      // Mise à jour visuelle simple : changer l'icône
+      themeBtn.textContent = window.SunuPermisTheme.getTheme() === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Mise à jour de l'icône selon le thème initial
+    themeBtn.textContent = window.SunuPermisTheme.getTheme() === 'dark' ? '☀️' : '🌙';
+
+    // Écouter les changements de thème depuis d'autres parties de l'application
+    window.addEventListener('sp:themechange', function (e) {
+      if (e && e.detail) {
+        themeBtn.textContent = e.detail.theme === 'dark' ? '☀️' : '🌙';
+      }
+    });
+  }
+}
+
+/* ---------- Fin bouton bascule thème ---------- */
 
   /* ---------- Logique ---------- */
   var el = function (id) { return document.getElementById(id); };
@@ -53,11 +85,20 @@
 
   var historique = chargerHistorique();
   var ouvert = false;
+  var requeteEnCours = false;
 
   function chargerHistorique() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        var donnees = JSON.parse(raw);
+        if (!Array.isArray(donnees)) return [];
+        return donnees.filter(function (element) {
+          return element &&
+            (element.role === 'user' || element.role === 'raoul') &&
+            typeof element.text === 'string';
+        }).slice(-MAX_HISTORY);
+      }
     } catch (e) { /* stockage indisponible */ }
     return [];
   }
@@ -71,12 +112,111 @@
     zoneMessages.scrollTop = zoneMessages.scrollHeight;
   }
 
+  function ajouterTexteInline(parent, texte) {
+    var marqueur = /(\*\*|__)(.+?)\1|`([^`]+)`|(\*|_)(.+?)\4/g;
+    var position = 0;
+    var resultat;
+    while ((resultat = marqueur.exec(texte))) {
+      if (resultat.index > position) {
+        parent.appendChild(document.createTextNode(texte.slice(position, resultat.index)));
+      }
+      var element = document.createElement(resultat[1] ? 'strong' : resultat[3] ? 'code' : 'em');
+      element.textContent = resultat[2] || resultat[3] || resultat[5];
+      parent.appendChild(element);
+      position = marqueur.lastIndex;
+    }
+    if (position < texte.length) {
+      parent.appendChild(document.createTextNode(texte.slice(position)));
+    }
+  }
+
+  function ajouterTexteStructure(parent, texte) {
+    var lignes = String(texte || '').replace(/\r\n?/g, '\n').split('\n');
+    var paragraphe = [];
+    var liste = null;
+    var typeListe = '';
+
+    function viderParagraphe() {
+      if (!paragraphe.length) return;
+      var p = document.createElement('p');
+      ajouterTexteInline(p, paragraphe.join('\n'));
+      parent.appendChild(p);
+      paragraphe = [];
+    }
+
+    function fermerListe() {
+      liste = null;
+      typeListe = '';
+    }
+
+    function ajouterElementListe(type, contenu) {
+      viderParagraphe();
+      if (!liste || typeListe !== type) {
+        liste = document.createElement(type);
+        typeListe = type;
+        parent.appendChild(liste);
+      }
+      var item = document.createElement('li');
+      ajouterTexteInline(item, contenu.trim());
+      liste.appendChild(item);
+    }
+
+    lignes.forEach(function (ligne) {
+      if (!ligne.trim()) {
+        viderParagraphe();
+        fermerListe();
+        return;
+      }
+
+      var titre = ligne.match(/^\s{0,3}#{1,3}\s+(.+?)\s*#*\s*$/);
+      if (titre) {
+        viderParagraphe();
+        fermerListe();
+        var h = document.createElement('h4');
+        ajouterTexteInline(h, titre[1]);
+        parent.appendChild(h);
+        return;
+      }
+
+      var puce = ligne.match(/^\s*[-*+]\s+(.+)$/);
+      if (puce) {
+        ajouterElementListe('ul', puce[1]);
+        return;
+      }
+
+      var numerote = ligne.match(/^\s*\d+[.)]\s+(.+)$/);
+      if (numerote) {
+        ajouterElementListe('ol', numerote[1]);
+        return;
+      }
+
+      var citation = ligne.match(/^\s*>\s?(.*)$/);
+      if (citation) {
+        viderParagraphe();
+        fermerListe();
+        var blockquote = document.createElement('blockquote');
+        ajouterTexteInline(blockquote, citation[1]);
+        parent.appendChild(blockquote);
+        return;
+      }
+
+      fermerListe();
+      paragraphe.push(ligne.trim());
+    });
+
+    viderParagraphe();
+  }
+
   function ajouterMessage(role, texte, memoriser) {
     var div = document.createElement('div');
     div.className = 'raoul-msg raoul-msg-' + role;
-    var p = document.createElement('p');
-    p.textContent = texte;
-    div.appendChild(p);
+    if (role === 'raoul') {
+      ajouterTexteStructure(div, texte);
+    } else {
+      var p = document.createElement('p');
+      p.textContent = texte;
+      div.appendChild(p);
+    }
     zoneMessages.appendChild(div);
     if (memoriser !== false) {
       historique.push({ role: role, text: texte });
@@ -88,6 +228,7 @@
   function afficherHistorique() {
     zoneMessages.innerHTML = '';
     if (historique.length === 0) {
+      ajouterMessage('raoul', 'Je peux t’aider sur SunuPermis, la conduite et des questions générales. Pour une information officielle ou récente, je te préciserai si je ne peux pas la confirmer.', false);
       var grille = document.createElement('div');
       grille.className = 'raoul-suggestions';
       suggestions.forEach(function (s) {
@@ -125,8 +266,16 @@
   });
 
   async function envoyerUtilisateur(texte) {
-    if (!texte || !texte.trim()) return;
-    ajouterMessage('user', texte.trim());
+    if (requeteEnCours || !texte || !texte.trim()) return;
+    var message = texte.trim();
+    // Le message courant est ajouté à l'UI avant le fetch. On garde un instantané
+    // antérieur pour ne pas l'envoyer une seconde fois comme historique.
+    var historiquePrecedent = historique.slice(-MAX_HISTORY);
+    requeteEnCours = true;
+    boutonEnvoyer.disabled = true;
+    champ.disabled = true;
+    zoneMessages.setAttribute('aria-busy', 'true');
+    ajouterMessage('user', message);
     champ.value = '';
     indicateur.hidden = false;
     defiler();
@@ -135,18 +284,23 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          message: texte.trim(),
-          historique: historique.slice(-MAX_HISTORY)
+          message: message,
+          historique: historiquePrecedent
         })
       });
       var donnees = await reponse.json();
       var texteReponse = donnees.reponse || donnees.erreur || "Je n'ai pas pu r\u00e9pondre. R\u00e9essaie.";
       ajouterMessage('raoul', texteReponse);
     } catch (e) {
-      ajouterMessage('raoul', "Raoul est indisponible pour l'instant. R\u00e9essaie plus tard.");
+      ajouterMessage('raoul', "Raoul est momentanément indisponible. Vérifie ta connexion ou réessaie dans un instant.");
     } finally {
+      requeteEnCours = false;
+      boutonEnvoyer.disabled = false;
+      champ.disabled = false;
+      zoneMessages.removeAttribute('aria-busy');
       indicateur.hidden = true;
       defiler();
+      if (ouvert) champ.focus();
     }
   }
 

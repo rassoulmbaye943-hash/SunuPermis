@@ -7,32 +7,13 @@ function spWhenReady(callback) {
   }
 }
 (function () {
-  // ---- Thème clair / sombre ----
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem("sp_theme"); } catch (e) { /* stockage indisponible */ }
-  if (saved) root.setAttribute("data-theme", saved);
-  else if (
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-  ) {
-    root.setAttribute("data-theme", "dark");
-  }
-
-  function refreshThemeMeta() {
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta)
-      meta.setAttribute(
-        "content",
-        root.getAttribute("data-theme") === "dark" ? "#0E1512" : "#10332B",
-      );
-  }
-
+  // ---- Icône du thème (la préférence est initialisée par js/theme.js) ----
   function refreshThemeIcon() {
-    refreshThemeMeta();
     var btn = document.getElementById("themeToggle");
     if (!btn) return;
-    var dark = root.getAttribute("data-theme") === "dark";
+    var dark = window.SunuPermisTheme
+      ? window.SunuPermisTheme.getTheme() === "dark"
+      : document.documentElement.getAttribute("data-theme") === "dark";
     btn.innerHTML = dark
       ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
       : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
@@ -82,6 +63,7 @@ function spWhenReady(callback) {
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") setNavOpen(false);
   });
+  window.addEventListener("sp:themechange", refreshThemeIcon);
   window.addEventListener("resize", function () {
     var nav = document.getElementById("mainNav");
     if (nav) nav.inert = window.matchMedia("(max-width: 920px)").matches && !nav.classList.contains("open");
@@ -110,11 +92,7 @@ function spWhenReady(callback) {
       faqBtn.setAttribute("aria-expanded", open ? "true" : "false");
     }
     if (e.target.closest("#themeToggle")) {
-      var isDark = root.getAttribute("data-theme") === "dark";
-      var next = isDark ? "light" : "dark";
-      if (next === "light") root.removeAttribute("data-theme");
-      else root.setAttribute("data-theme", "dark");
-      try { localStorage.setItem("sp_theme", next === "light" ? "" : "dark"); } catch (e) { /* stockage indisponible */ }
+      if (window.SunuPermisTheme) window.SunuPermisTheme.toggle();
       refreshThemeIcon();
     }
     if (e.target.closest("#navToggle")) {

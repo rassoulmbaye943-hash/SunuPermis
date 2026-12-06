@@ -53,7 +53,8 @@ test('Raoul envoie les messages à NVIDIA avec une clé serveur et convertit le 
     message: 'Quelle est la règle ?',
     historique: [
       { role: 'user', text: 'Que signifie ce panneau ?' },
-      { role: 'raoul', text: 'Il annonce un danger.' }
+      { role: 'raoul', text: 'Il annonce un danger.' },
+      { role: 'user', text: 'Quelle est la règle ?' }
     ]
   } }, res);
 
@@ -66,6 +67,11 @@ test('Raoul envoie les messages à NVIDIA avec une clé serveur et convertit le 
   assert.equal(body.stream, false);
   assert.deepEqual(body.messages.map((item) => item.role), ['system', 'user', 'assistant', 'user']);
   assert.equal(body.messages.at(-1).content, 'Quelle est la règle ?');
+  assert.match(body.messages[0].content, /toute question raisonnable/i);
+  assert.match(body.messages[0].content, /Commence par répondre directement/i);
+  assert.match(body.messages[0].content, /réponds à chaque partie/i);
+  assert.match(body.messages[0].content, /N'invente jamais de tarif/i);
+  assert.equal(body.max_tokens, 1000);
   assert.ok(!capturedRequest.options.body.includes('test-placeholder'), 'la clé ne doit jamais être dans le corps JSON');
 });
 

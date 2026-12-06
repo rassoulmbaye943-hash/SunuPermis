@@ -3330,7 +3330,40 @@ main > .section-tight.section-alt .btn-outline {
   border: 1px solid var(--border, #dfdac7);
 }
 .raoul-msg p {
-  margin: 0 0 4px 0;
+  max-width: none;
+  margin: 0;
+  color: inherit;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.raoul-msg-raoul h4 {
+  margin: 0 0 4px;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: 0.96em;
+  line-height: 1.35;
+}
+.raoul-msg-raoul ul,
+.raoul-msg-raoul ol {
+  max-width: none;
+  margin: 0;
+  padding-left: 1.25em;
+}
+.raoul-msg-raoul li + li {
+  margin-top: 4px;
+}
+.raoul-msg-raoul blockquote {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  color: var(--text-soft);
+}
+.raoul-msg-raoul code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
 }
 
 .raoul-typing {
@@ -3351,6 +3384,13 @@ main > .section-tight.section-alt .btn-outline {
   border-radius: 50%;
   background: var(--text-soft, #46524b);
   animation: raoulBounce 1.4s infinite both;
+}
+.raoul-typing .raoul-typing-label {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  animation: none;
 }
 .raoul-typing span:nth-child(2) {
   animation-delay: 0.2s;
@@ -3382,7 +3422,7 @@ main > .section-tight.section-alt .btn-outline {
   padding: 10px 16px;
   border: 1px solid var(--border, #dfdac7);
   border-radius: 24px;
-  background: var(--paper-100, #f3f1e8);
+  background: var(--surface-2, #eae6d8);
   color: var(--text, #16201c);
   font: inherit;
   outline: none;
@@ -3391,7 +3431,7 @@ main > .section-tight.section-alt .btn-outline {
   border-color: var(--primary, #1c5245);
   outline: 3px solid var(--ochre-500, #e0a639);
   outline-offset: 2px;
-  color: #000;
+  color: var(--text, #16201c);
 }
 .raoul-composer input:disabled {
   opacity: 0.6;
@@ -4744,7 +4784,7 @@ main > .section-tight.section-alt .btn-outline {
 }
 .adm-linkbtn {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   border: 0;
