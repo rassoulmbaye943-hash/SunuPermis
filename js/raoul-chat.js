@@ -41,37 +41,8 @@
     '</div>' +
     '</div>';
   document.body.appendChild(wrap);
-/* ---------- Bouton bascule thème ---------- */
-var wrap = document.getElementById('raoulWidget');
-if (wrap) {
-  var compose = wrap.querySelector('.raoul-composer');
-  if (compose) {
-    var themeBtn = document.createElement('button');
-    themeBtn.type = 'button';
-    themeBtn.className = 'raoul-theme-toggle';
-    themeBtn.id = 'raoulThemeToggle';
-    themeBtn.setAttribute('aria-label', 'Basculer le thème');
-    themeBtn.textContent = '🌙';
-    compose.appendChild(themeBtn);
-    themeBtn.addEventListener('click', function () {
-      window.SunuPermisTheme.toggle();
-      // Mise à jour visuelle simple : changer l'icône
-      themeBtn.textContent = window.SunuPermisTheme.getTheme() === 'dark' ? '☀️' : '🌙';
-    });
 
-    // Mise à jour de l'icône selon le thème initial
-    themeBtn.textContent = window.SunuPermisTheme.getTheme() === 'dark' ? '☀️' : '🌙';
 
-    // Écouter les changements de thème depuis d'autres parties de l'application
-    window.addEventListener('sp:themechange', function (e) {
-      if (e && e.detail) {
-        themeBtn.textContent = e.detail.theme === 'dark' ? '☀️' : '🌙';
-      }
-    });
-  }
-}
-
-/* ---------- Fin bouton bascule thème ---------- */
 
   /* ---------- Logique ---------- */
   var el = function (id) { return document.getElementById(id); };
