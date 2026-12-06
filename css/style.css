@@ -3331,6 +3331,8 @@ main > .section-tight.section-alt .btn-outline {
 }
 .raoul-msg p {
   margin: 0 0 4px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .raoul-typing {

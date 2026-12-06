@@ -14,7 +14,9 @@
   const suggestions = [
     "C'est quoi SunuPermis ?",
     "Comment m'inscrire ?",
-    'Combien coûte le permis ?'
+    'Combien coûte le permis ?',
+    'Explique-moi un sujet simplement.',
+    "Aide-moi à rédiger un texte."
   ];
 
 

@@ -64,7 +64,12 @@ test('Raoul envoie les messages à Groq avec une clé serveur et convertit le fo
   const body = JSON.parse(capturedRequest.options.body);
   assert.equal(body.model, 'openai/gpt-oss-20b');
   assert.equal(body.stream, false);
-  assert.equal(body.max_completion_tokens, 800);
+  assert.equal(body.max_completion_tokens, 1200);
+  assert.match(body.messages[0].content, /assistant généraliste polyvalent/i);
+  assert.match(body.messages[0].content, /pas seulement pour le permis/i);
+  assert.match(body.messages[0].content, /langue principale de la dernière question/i);
+  assert.match(body.messages[0].content, /titres en texte brut/i);
+  assert.match(body.messages[0].content, /uniquement s'ils sont directement pertinents/i);
   assert.deepEqual(body.messages.map((item) => item.role), ['system', 'user', 'assistant', 'user']);
   assert.equal(body.messages.at(-1).content, 'Quelle est la règle ?');
   assert.ok(!capturedRequest.options.body.includes('test-placeholder'), 'la clé ne doit jamais être dans le corps JSON');
