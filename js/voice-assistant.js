@@ -29,7 +29,10 @@
   function setVoiceButton(label, disabled) {
     var button = byId("raoulVoiceTalk");
     if (!button) return;
-    button.textContent = label;
+    // Conserver le SVG : le libellé est exposé via les attributs accessibles.
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+    button.dataset.listening = listening ? "true" : "false";
     button.disabled = Boolean(disabled);
     button.setAttribute("aria-pressed", listening ? "true" : "false");
   }
