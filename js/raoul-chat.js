@@ -225,6 +225,7 @@
   function ouvrir() {
     panel.hidden = false;
     ouvert = true;
+    wrap.classList.add('raoul-is-open');
     toggle.setAttribute('aria-expanded', 'true');
     afficherHistorique();
     champ.focus();
@@ -232,6 +233,7 @@
   function fermer() {
     panel.hidden = true;
     ouvert = false;
+    wrap.classList.remove('raoul-is-open');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.focus();
   }
