@@ -38,6 +38,7 @@
     '</div>' +
     '<div class="raoul-messages" id="raoulMessages" role="log" aria-live="polite" aria-relevant="additions"></div>' +
     '<div class="raoul-typing" id="raoulTyping" hidden><span></span><span></span><span></span><span class="raoul-typing-label">Raoul \u00e9crit\u2026</span></div>' +
+    '<div class="raoul-voice-row"><button type="button" class="raoul-voice" id="raoulVoiceTalk" aria-pressed="false">🎙 Parler à Raoul</button><span class="raoul-voice-status" id="raoulVoiceStatus" role="status" aria-live="polite"></span></div>' +
     '<div class="raoul-composer">' +
     '<input id="raoulInput" type="text" maxlength="4000" autocomplete="off" placeholder="Pose ta question \u00e0 Raoul\u2026" aria-label="Message pour Raoul" />' +
     '<button type="button" class="raoul-send" id="raoulSend">Envoyer</button>' +
@@ -56,6 +57,7 @@
   var indicateur = el('raoulTyping');
   var champ = el('raoulInput');
   var boutonEnvoyer = el('raoulSend');
+  var boutonVocal = el('raoulVoiceTalk');
 
   var historique = chargerHistorique();
   var ouvert = false;
@@ -282,6 +284,14 @@
   }
 
   boutonEnvoyer.addEventListener('click', function () { envoyerUtilisateur(champ.value); });
+  boutonVocal.addEventListener('click', function () {
+    if (window.SunuPermisVoice && typeof window.SunuPermisVoice.listenToRaoul === 'function') {
+      window.SunuPermisVoice.listenToRaoul();
+    } else {
+      var statutVocal = el('raoulVoiceStatus');
+      if (statutVocal) statutVocal.textContent = 'La fonction vocale se charge. Réessaie dans un instant.';
+    }
+  });
   champ.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
       e.preventDefault();

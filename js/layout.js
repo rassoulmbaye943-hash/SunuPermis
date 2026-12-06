@@ -175,13 +175,13 @@ function injectFooter() {
   var chargerVocal = function () {
     if (document.querySelector('script[src$="js/voice-assistant.js"]')) return;
     var vocal = document.createElement("script");
-    vocal.src = "js/voice-assistant.js";
+    vocal.src = "js/voice-assistant.js?v=2";
     vocal.defer = true;
     document.body.appendChild(vocal);
   };
   if (!window.SunuPermisRaoulLoaded && !document.querySelector('script[src$="js/raoul-chat.js"]')) {
     var raoul = document.createElement("script");
-    raoul.src = "js/raoul-chat.js";
+    raoul.src = "js/raoul-chat.js?v=2";
     raoul.onload = chargerVocal;
     document.body.appendChild(raoul);
   } else {

@@ -3417,6 +3417,36 @@ main > .section-tight.section-alt .btn-outline {
   background: var(--surface, #fff);
   border-radius: 0 0 15px 15px;
 }
+.raoul-voice-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 0;
+  background: var(--surface, #fff);
+}
+.raoul-voice {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--primary, #1c5245);
+  border-radius: 999px;
+  background: var(--surface-2, #eae6d8);
+  color: var(--primary, #1c5245);
+  cursor: pointer;
+  font: 700 12px var(--font-body, Inter, sans-serif);
+}
+.raoul-voice:hover {
+  background: var(--primary, #1c5245);
+  color: #fff;
+}
+.raoul-voice:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.raoul-voice-status {
+  color: var(--text-soft, #46524b);
+  font-size: 11px;
+  line-height: 1.35;
+}
 .raoul-composer input {
   flex: 1;
   padding: 10px 16px;
