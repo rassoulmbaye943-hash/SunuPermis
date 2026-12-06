@@ -71,6 +71,20 @@
     return chunks;
   }
 
+  function normalizeTranscript(text) {
+    var normalized = String(text || "")
+      .replace(/[\u200B-\u200D\uFEFF]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    normalized = normalized.replace(/^(euh+|heu+|hum+|ben)\s*[,;:.!-]?\s*/i, "");
+    if (!normalized) return "";
+    return normalized.charAt(0).toUpperCase() + normalized.slice(1);
+  }
+
+  function cleanSentenceLabel(text) {
+    return String(text || "").replace(/[.!?…]+$/g, "").trim();
+  }
+
   function stopSpeaking() {
     if (synth) synth.cancel();
     speaking = false;
@@ -135,6 +149,24 @@
     speakText(cloneReadable(element), "Lecture de la fiche");
   }
 
+  function readPanelAloud(element) {
+    var panel = element || byId("signModalContent");
+    if (!panel) return;
+    var parts = [];
+    var title = panel.querySelector("#signModalTitle");
+    if (title && title.textContent.trim()) parts.push("Panneau : " + cleanSentenceLabel(title.textContent) + ".");
+    panel.querySelectorAll(".sign-detail-block").forEach(function (block) {
+      var heading = block.querySelector("strong");
+      var headingText = heading ? cleanSentenceLabel(heading.textContent.replace(/^[^A-Za-zÀ-ÿ]+/, "")) : "";
+      if (!headingText || /^source$/i.test(headingText) || /à retenir/i.test(headingText)) return;
+      var paragraphs = Array.from(block.querySelectorAll("p"))
+        .map(function (paragraph) { return paragraph.textContent.replace(/\s+/g, " ").trim(); })
+        .filter(Boolean);
+      if (paragraphs.length) parts.push(headingText + ". " + paragraphs.join(" "));
+    });
+    speakText(parts.join(" "), "Lecture de la fiche");
+  }
+
   function decoratePanel() {
     var target = byId("signModalContent");
     if (!target || target.querySelector(".sp-voice-inline")) return;
@@ -147,7 +179,7 @@
     button.addEventListener("click", function (event) {
       event.preventDefault();
       event.stopPropagation();
-      readElementAloud(target);
+      readPanelAloud(target);
     });
     if (target.firstElementChild) {
       target.insertBefore(button, target.firstElementChild.nextElementSibling || target.firstElementChild);
@@ -171,23 +203,30 @@
     recognition.lang = "fr-FR";
     recognition.continuous = false;
     recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
+    recognition.maxAlternatives = 3;
     recognition.onstart = function () {
       listening = true;
       setVoiceButton("■ Arrêter l’écoute", false);
       setStatus("Je t’écoute… parle naturellement à Raoul.");
     };
     recognition.onresult = function (event) {
-      var transcript = event.results && event.results[0] && event.results[0][0]
-        ? event.results[0][0].transcript.trim()
-        : "";
+      var transcript = "";
+      for (var index = event.resultIndex || 0; index < event.results.length; index += 1) {
+        if (event.results[index].isFinal) {
+          transcript += " " + event.results[index][0].transcript;
+        }
+      }
+      transcript = normalizeTranscript(transcript);
       if (!transcript) {
         setStatus("Je n’ai pas compris. Appuie à nouveau et parle plus près du micro.");
         return;
       }
-      setStatus("Raoul prépare sa réponse…");
+      setStatus("J’ai compris : « " + transcript + " »");
       if (window.SunuPermisRaoul && typeof window.SunuPermisRaoul.send === "function") {
-        window.SunuPermisRaoul.send(transcript);
+        window.setTimeout(function () {
+          setStatus("Raoul prépare sa réponse…");
+          window.SunuPermisRaoul.send(transcript);
+        }, 180);
       }
     };
     recognition.onerror = function (event) {
@@ -232,7 +271,7 @@
   window.SunuPermisVoice = {
     speak: speakText,
     stop: stopSpeaking,
-    readPanel: function () { readElementAloud(byId("signModalContent")); },
+    readPanel: function () { readPanelAloud(byId("signModalContent")); },
     listenToRaoul: startVoiceConversation,
     supported: Boolean(synth),
     speechRecognitionSupported: Boolean(Recognition),
