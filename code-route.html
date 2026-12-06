@@ -178,6 +178,7 @@ function openSign(id){
     '<div class="sign-detail-block sign-memory-block"><strong>🧠 À retenir pour apprendre</strong><div class="sign-memory-grid"><div><span>1 · Reconnaître</span><p>'+esc(p.cat==='danger'?'Danger à anticiper.':p.cat==='interdiction'?'Action interdite.':p.cat==='obligation'?'Consigne obligatoire.':p.cat==='priorite'?'Règle de priorité.':p.cat==='stationnement'?'Règle de stationnement.':'Information à utiliser.')+'</p></div><div><span>2 · Agir</span><p>'+esc(p.comportement)+'</p></div><div><span>3 · Mémoriser</span><p>'+esc(p.retenir)+'</p></div></div></div>'+
     '<div class="sign-detail-block"><strong>Source</strong><p>Signification reprise du PDF fourni, page '+esc(p.page)+'. Le regroupement par famille est pédagogique et ne remplace pas un texte réglementaire officiel.</p></div>'+
     '<span class="badge badge-check">Source PDF · visuel extrait directement</span>';
+  document.dispatchEvent(new CustomEvent('sp:sign-modal-opened'));
   document.getElementById('signModal').classList.add('open');
   if(typeof SPProgress!=='undefined' && SPProgress.markLessonSeen) SPProgress.markLessonSeen('code:'+p.id);
   var close=document.getElementById('closeSign'); if(close) close.focus();

@@ -168,4 +168,23 @@ function injectFooter() {
   var script = document.createElement("script");
   script.src = "js/main.js";
   document.body.appendChild(script);
+
+  // Raoul était auparavant ajouté manuellement sur presque toutes les pages.
+  // Le charger ici garantit aussi sa présence dans l'espace administrateur et
+  // permet au module vocal de partager exactement la même conversation.
+  var chargerVocal = function () {
+    if (document.querySelector('script[src$="js/voice-assistant.js"]')) return;
+    var vocal = document.createElement("script");
+    vocal.src = "js/voice-assistant.js";
+    vocal.defer = true;
+    document.body.appendChild(vocal);
+  };
+  if (!window.SunuPermisRaoulLoaded && !document.querySelector('script[src$="js/raoul-chat.js"]')) {
+    var raoul = document.createElement("script");
+    raoul.src = "js/raoul-chat.js";
+    raoul.onload = chargerVocal;
+    document.body.appendChild(raoul);
+  } else {
+    chargerVocal();
+  }
 }

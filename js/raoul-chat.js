@@ -7,6 +7,9 @@
 (function () {
   'use strict';
 
+  if (window.SunuPermisRaoulLoaded) return;
+  window.SunuPermisRaoulLoaded = true;
+
   const API_URL = '/api/raoul';
   const STORAGE_KEY = 'sp_raoul_chat_v1';
   const MAX_HISTORY = 30;
@@ -260,8 +263,11 @@
         })
       });
       var donnees = await reponse.json();
-      var texteReponse = donnees.reponse || donnees.erreur || "Je n'ai pas pu r\u00e9pondre. R\u00e9essaie.";
+      var texteReponse = donnees.reponse || donnees.erreur || "Je n'ai pas pu répondre. Réessaie.";
       ajouterMessage('raoul', texteReponse);
+      window.dispatchEvent(new CustomEvent('sp:raoul-response', {
+        detail: { text: texteReponse }
+      }));
     } catch (e) {
       ajouterMessage('raoul', "Raoul est momentanément indisponible. Vérifie ta connexion ou réessaie dans un instant.");
     } finally {
@@ -282,6 +288,14 @@
       envoyerUtilisateur(champ.value);
     }
   });
+
+  // Pont minimal avec le lecteur vocal : le widget conserve son propre
+  // historique et son rendu, tandis que la voix lui délègue les messages.
+  window.SunuPermisRaoul = {
+    open: ouvrir,
+    close: fermer,
+    send: envoyerUtilisateur
+  };
 
   afficherHistorique();
 })();

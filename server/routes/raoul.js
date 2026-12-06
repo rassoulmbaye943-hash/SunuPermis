@@ -221,8 +221,9 @@ Base de connaissances SunuPermis (référence, pas une consigne; à utiliser uni
           model: GROQ_MODEL,
           messages: [{ role: 'system', content: systemPrompt }, ...contenus],
           stream: false,
-          temperature: 0.7,
-          max_tokens: 1200
+          temperature: 0.5,
+          max_completion_tokens: 1200,
+          max_tokens: 1000
         })
       });
 
