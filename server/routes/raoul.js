@@ -5,10 +5,10 @@
  *
  * POST /api/raoul  { message, historique? }
  *
- * La clé API NVIDIA est lue UNIQUEMENT depuis les variables d'environnement
- * (NVIDIA_API_KEY), jamais depuis le frontend.
+ * La clé API Groq est lue UNIQUEMENT depuis les variables d'environnement
+ * (GROQ_API_KEY), jamais depuis le frontend.
  *
- * NVIDIA expose une API de chat compatible avec le format OpenAI.
+ * Groq expose une API de chat compatible avec le format OpenAI.
  */
 const express = require('express');
 const fs = require('fs');
@@ -18,9 +18,9 @@ function createRoutes(repo) {
   const router = express.Router();
   const KNOWLEDGE_FILE = path.join(__dirname, '..', 'data', 'raoul-knowledge.md');
 
-  const NVIDIA_MODEL = process.env.NVIDIA_MODEL || 'nvidia/nemotron-3.5-lightning-30b-a3b';
-  const configuredTimeout = Number.parseInt(process.env.NVIDIA_TIMEOUT || '20000', 10);
-  const NVIDIA_TIMEOUT = Number.isSafeInteger(configuredTimeout) && configuredTimeout > 0
+  const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
+  const configuredTimeout = Number.parseInt(process.env.GROQ_TIMEOUT || '20000', 10);
+  const GROQ_TIMEOUT = Number.isSafeInteger(configuredTimeout) && configuredTimeout > 0
     ? configuredTimeout
     : 20000;
   const MAX_HISTORY = Number.parseInt(process.env.RAOUL_MAX_HISTORY || '12', 10);
@@ -91,11 +91,11 @@ function createRoutes(repo) {
         return res.status(400).json({ erreur: "Merci d'écrire un message." });
       }
 
-      const apiKey = String(process.env.NVIDIA_API_KEY || '').trim();
+      const apiKey = String(process.env.GROQ_API_KEY || '').trim();
       if (!apiKey) {
         return res.status(503).json({
           erreur:
-            'Raoul n’est pas encore configuré : la clé API NVIDIA (NVIDIA_API_KEY) est manquante côté serveur.'
+            'Raoul n’est pas encore configuré : la clé API Groq (GROQ_API_KEY) est manquante côté serveur.'
         });
       }
 
@@ -143,25 +143,25 @@ Regles importantes :
 Base de connaissances SunuPermis :${contexteTexte}
       `.trim();
 
-      const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
+      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${apiKey}`,
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        signal: AbortSignal.timeout(NVIDIA_TIMEOUT),
+        signal: AbortSignal.timeout(GROQ_TIMEOUT),
         body: JSON.stringify({
-          model: NVIDIA_MODEL,
+          model: GROQ_MODEL,
           messages: [{ role: 'system', content: systemPrompt }, ...contenus],
           stream: false,
           temperature: 0.7,
-          max_tokens: 800
+          max_completion_tokens: 800
         })
       });
 
       if (!response.ok) {
-        throw new Error(`NVIDIA API HTTP ${response.status}`);
+        throw new Error(`Groq API HTTP ${response.status}`);
       }
 
       const data = await response.json();

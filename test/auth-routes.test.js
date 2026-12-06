@@ -149,7 +149,11 @@ test('inscription HTTP de bout en bout et conflit de doublon concurrent', async 
     body: JSON.stringify({ name: 'Awa Ndiaye', email: duplicateEmail, password: 'TestPassword123' })
   });
   const conflict = await racedSignup.json();
-  assert.equal(duplicateWriteAttempted, true);
+  assert.equal(
+    duplicateWriteAttempted,
+    true,
+    `écriture non atteinte : HTTP ${racedSignup.status}, réponse ${JSON.stringify(conflict)}`,
+  );
   assert.equal(racedSignup.status, 409);
   assert.equal(conflict.erreur, 'Un compte existe déjà avec cet e-mail.');
 });

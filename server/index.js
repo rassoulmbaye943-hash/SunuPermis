@@ -292,8 +292,8 @@ if (require.main === module) {
         "⚠️  JWT_SECRET absent ou trop court : configure le fichier .env.",
       );
     }
-    if (!process.env.NVIDIA_API_KEY) {
-      console.warn("⚠️  NVIDIA_API_KEY manquante : Raoul sera indisponible.");
+    if (!process.env.GROQ_API_KEY) {
+      console.warn("⚠️  GROQ_API_KEY manquante : Raoul sera indisponible.");
     }
   });
 }
