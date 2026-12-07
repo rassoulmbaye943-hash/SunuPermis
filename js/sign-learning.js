@@ -131,7 +131,7 @@
     if(p.cat==='obligation') return 'Respecter exactement la direction, la voie ou la consigne imposée par le panneau.';
     if(p.cat==='priorite') return 'Identifier la règle de priorité indiquée, contrôler la circulation et s’engager seulement lorsque la situation le permet.';
     if(p.cat==='stationnement') return 'Respecter la règle de stationnement indiquée : emplacement, durée, alternance ou interdiction.';
-    return 'Utiliser l’information du panneau pour préparer sa conduite et suivre la consigne indiquée.';
+    if(p.id && p.id.indexOf('balise-repere-')===0) return 'Repérer la balise sur le bord ou dans l’axe de la route, suivre le guidage qu’elle matérialise et rester dans la voie. Ne pas la confondre avec un panneau qui annonce une interdiction ou une obligation.';\n    return 'Lire l’information, vérifier à quelle voie ou situation elle s’applique, puis adapter sa vitesse et sa trajectoire sans manœuvre brusque.';
   }
 
   function recognition(p){
@@ -170,7 +170,7 @@
     if(has(s,['paiement','péage'])) return 'Péage = je ralentis, je choisis la bonne voie et je paie selon l’indication.';
     if(has(s,['autoroute'])) return 'Autoroute = je prépare mon entrée ou ma sortie et je respecte la voie indiquée.';
     if(has(s,['piste','voie verte','aire piétonne'])) return 'Voie réservée = je respecte l’espace et les usagers auxquels il est destiné.';
-    if(p.cat==='indication') return 'Indication = le panneau me donne une information utile pour préparer ma prochaine action.';
+    if(p.id && p.id.indexOf('balise-repere-')===0) return 'Balise = repère de guidage. Je regarde sa couleur, ses bandes ou sa flèche, puis je suis le tracé indiqué en restant attentif à la chaussée.';\n    if(p.cat==='indication') return 'Indication = je retiens l’information précise, l’endroit où elle s’applique et l’action qu’elle m’aide à préparer.';
     if(has(s,['passage à niveau'])) return 'Passage à niveau = je ralentis, j’observe et je ne franchis que si c’est sûr.';
     return 'Méthode : je reconnais le panneau → je comprends la consigne → j’adapte ma conduite.';
   }
