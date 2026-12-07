@@ -183,19 +183,23 @@
     <div class="drv-panel" id="panel-vitesses" role="tabpanel" tabindex="0" aria-labelledby="tab-vitesses" style="display:none;">
       <div class="grid grid-2">
         <div class="card center">
-          <h3>Schéma du levier de vitesses</h3>
-          <svg viewBox="0 0 200 160" style="width:220px;margin:0 auto;">
-            <rect x="10" y="10" width="180" height="140" rx="10" fill="var(--surface-2)"/>
-            <line x1="55" y1="20" x2="55" y2="140" stroke="var(--border)" stroke-width="2"/>
-            <line x1="100" y1="20" x2="100" y2="140" stroke="var(--border)" stroke-width="2"/>
-            <line x1="145" y1="20" x2="145" y2="140" stroke="var(--border)" stroke-width="2"/>
-            <text x="55" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">1</text>
-            <text x="100" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">3</text>
-            <text x="145" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">5</text>
-            <text x="55" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">2</text>
-            <text x="100" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">4</text>
-            <text x="145" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="var(--clay-600, #C0472F)">R</text>
+          <h3>Manipule le levier de vitesses</h3>
+          <p>Attrape le pommeau et fais-le glisser dans le couloir du rapport souhaité. Tu peux aussi utiliser les flèches du clavier quand le pommeau est sélectionné.</p>
+          <svg id="gearShifter" viewBox="0 0 240 230" role="group" aria-label="Levier de vitesses interactif à cinq rapports et marche arrière" style="width:min(100%,300px);margin:10px auto;touch-action:none;user-select:none;">
+            <rect x="15" y="8" width="210" height="210" rx="22" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>
+            <path d="M65 48V180 M120 48V180 M175 48V180 M65 114H175" fill="none" stroke="var(--border)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M65 48V180 M120 48V180 M175 48V180 M65 114H175" fill="none" stroke="var(--text-soft)" stroke-width="3" stroke-linecap="round"/>
+            <g fill="var(--text)" font-size="18" font-weight="800" text-anchor="middle">
+              <text x="65" y="34">1</text><text x="120" y="34">3</text><text x="175" y="34">5</text>
+              <text x="65" y="207">2</text><text x="120" y="207">4</text><text x="175" y="207" fill="#c0472f">R</text>
+            </g>
+            <path id="gearRod" d="M120 114L120 114" stroke="#8a8f8b" stroke-width="11" stroke-linecap="round"/>
+            <circle id="gearKnob" cx="120" cy="114" r="17" fill="#e0a639" stroke="#10332b" stroke-width="4" tabindex="0" role="slider" aria-label="Pommeau du levier de vitesses, point mort" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="Point mort" style="cursor:grab;"/>
+            <circle cx="120" cy="114" r="5" fill="#fff" pointer-events="none"/>
           </svg>
+          <p id="gearCurrent" class="drive-feedback" aria-live="polite" style="font-weight:700;">Position actuelle : point mort</p>
+          <p class="muted" style="font-size:.9em;">Simulation pédagogique : le dessin représente un schéma courant de boîte manuelle à 5 rapports. Le placement de la marche arrière peut varier selon le véhicule.</p>
+          <button type="button" class="btn btn-secondary" id="gearReset" style="margin-top:8px;">Remettre au point mort</button>
         </div>
         <div class="card">
           <h3>Quel rapport choisir ?</h3>
@@ -295,21 +299,64 @@ if(slider){
   });
 }
 
-var manualSpeed = document.getElementById('manualSpeed');
-if (manualSpeed) {
-  manualSpeed.addEventListener('input', function () {
-    var feedback = document.getElementById('manualSpeedFeedback');
-    if (manualSpeed.value === '') {
-      feedback.textContent = 'Entre une vitesse pour l’afficher ici. Le rapport à choisir dépend aussi du moteur, de la pente et des conditions.';
-      return;
-    }
-    var speed = Number(manualSpeed.value);
-    if (!Number.isFinite(speed) || speed < 0 || speed > 250) {
-      feedback.textContent = 'Saisis une valeur comprise entre 0 et 250 km/h.';
-      return;
-    }
-    feedback.textContent = 'Vitesse saisie : ' + speed + ' km/h. Choisis le rapport selon le régime moteur et les conditions ; cette valeur seule ne détermine pas un rapport universel.';
+var gearSvg = document.getElementById('gearShifter');
+if (gearSvg) {
+  var gearKnob = document.getElementById('gearKnob');
+  var gearRod = document.getElementById('gearRod');
+  var gearCurrent = document.getElementById('gearCurrent');
+  var gearPositions = [
+    {name:'1ère',x:65,y:48},{name:'2ème',x:65,y:180},
+    {name:'3ème',x:120,y:48},{name:'4ème',x:120,y:180},
+    {name:'5ème',x:175,y:48},{name:'Marche arrière',x:175,y:180}
+  ];
+  var gearPoint = {x:120,y:114};
+  var gearDragging = false;
+  function setGearPosition(x,y,finalize) {
+    x = Math.max(48,Math.min(192,x)); y = Math.max(35,Math.min(193,y));
+    if (finalize) {
+      var nearest = gearPositions.reduce(function(best,p){
+        var d = Math.hypot(p.x-x,p.y-y);
+        return d < best.distance ? {point:p,distance:d} : best;
+      },{point:null,distance:Infinity});
+      if (nearest.distance < 48) gearPoint = {x:nearest.point.x,y:nearest.point.y};
+      else gearPoint = {x:120,y:114};
+    } else gearPoint = {x:x,y:y};
+    gearKnob.setAttribute('cx',gearPoint.x);
+    gearKnob.setAttribute('cy',gearPoint.y);
+    gearRod.setAttribute('d','M120 114L'+gearPoint.x+' '+gearPoint.y);
+    var selected = gearPositions.find(function(p){return p.x===gearPoint.x&&p.y===gearPoint.y;});
+    var label = selected ? selected.name : 'point mort';
+    gearCurrent.textContent = 'Position actuelle : ' + label;
+    gearKnob.setAttribute('aria-valuetext',label);
+    gearKnob.setAttribute('aria-valuenow',selected ? String(gearPositions.indexOf(selected)+1) : '0');
+  }
+  function gearCoordinates(event) {
+    var point = gearSvg.createSVGPoint();
+    point.x = event.clientX; point.y = event.clientY;
+    return point.matrixTransform(gearSvg.getScreenCTM().inverse());
+  }
+  gearKnob.addEventListener('pointerdown',function(event){
+    gearDragging=true; gearKnob.setPointerCapture(event.pointerId);
+    gearKnob.style.cursor='grabbing'; event.preventDefault();
   });
+  gearKnob.addEventListener('pointermove',function(event){
+    if(!gearDragging)return;
+    var p=gearCoordinates(event); setGearPosition(p.x,p.y,false);
+  });
+  function finishGearDrag(event){
+    if(!gearDragging)return;
+    gearDragging=false; gearKnob.style.cursor='grab';
+    var p=gearCoordinates(event); setGearPosition(p.x,p.y,true);
+  }
+  gearKnob.addEventListener('pointerup',finishGearDrag);
+  gearKnob.addEventListener('pointercancel',function(){gearDragging=false;gearKnob.style.cursor='grab';setGearPosition(120,114,true);});
+  gearKnob.addEventListener('keydown',function(event){
+    var delta={ArrowLeft:[-55,0],ArrowRight:[55,0],ArrowUp:[0,-66],ArrowDown:[0,66]};
+    if(!delta[event.key])return;
+    event.preventDefault();
+    setGearPosition(gearPoint.x+delta[event.key][0],gearPoint.y+delta[event.key][1],true);
+  });
+  document.getElementById('gearReset').addEventListener('click',function(){setGearPosition(120,114,true);});
 }
 
 var hillOrder = ['Frein de stationnement','1ère vitesse','Point de patinage','Légère accélération','Relâcher le frein de stationnement','Finir de relâcher l’embrayage'];
