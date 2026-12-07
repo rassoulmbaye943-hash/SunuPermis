@@ -134,6 +134,32 @@
     return 'Utiliser l’information du panneau pour préparer sa conduite et suivre la consigne indiquée.';
   }
 
+  function recognition(p){
+    var n=(p.nom||p.signif||"").toLowerCase();
+    var family={
+      danger:"Sa forme est triangulaire à bord rouge : c’est un panneau d’avertissement. Le pictogramme au centre indique le danger précis.",
+      interdiction:"Sa forme est généralement ronde avec un bord rouge : il annonce une interdiction ou une restriction. Le symbole ou le chiffre précise ce qui est interdit.",
+      obligation:"Il est généralement rond à fond bleu : il impose une direction, une voie ou un comportement. Le pictogramme blanc indique l’obligation.",
+      priorite:"Observe sa forme et ses couleurs : les panneaux de priorité ont des formes distinctives (triangle inversé, octogone ou losange notamment). Elles permettent de reconnaître la règle avant même de lire le symbole.",
+      stationnement:"Repère le fond bleu, les marques rouges ou le symbole lié à l’arrêt et au stationnement. Les inscriptions et panonceaux précisent les horaires, la durée ou les conditions.",
+      indication:"C’est un panneau d’indication : son fond et son pictogramme donnent une information sur la route, un service, une voie ou une direction. Lis le symbole et les éventuelles inscriptions."
+    };
+    var detail="";
+    if(/fin de|fin d’|fin d'/.test(n)) detail=" Le mot « fin » est l’indice essentiel : il annonce que la règle, la zone ou l’aménagement indiqué auparavant se termine.";
+    else if(/entrée/.test(n)) detail=" Le mot « entrée » indique le début de la zone ou de l’aménagement concerné.";
+    else if(/sortie/.test(n)) detail=" Le mot « sortie » indique la fin d’un parcours ou l’accès vers une autre voie ou zone.";
+    else if(/limitation|vitesse minimale|km\/h/.test(n)) detail=" Repère le chiffre : c’est lui qui donne la valeur de vitesse à respecter ou à ne pas dépasser selon le panneau.";
+    else if(/stationnement/.test(n)) detail=" Observe les symboles, les périodes et les durées : ce sont eux qui précisent exactement où et quand le stationnement est autorisé ou interdit.";
+    else if(/direction|tourner|contournement|chemin obligatoire/.test(n)) detail=" La flèche indique précisément la direction ou le côté à suivre.";
+    else if(/passage à niveau|voie ferrée/.test(n)) detail=" Le pictogramme ferroviaire signale la proximité ou les conditions de franchissement d’une voie ferrée.";
+    else if(/balise|chevron|cartouche|repère/.test(n)) detail=" Ce dispositif est une balise ou un repère : observe surtout ses bandes, sa couleur, son inclinaison et les flèches pour comprendre le guidage.";
+    else if(/péage|paiement/.test(n)) detail=" Les mots ou pictogrammes indiquent le mode de paiement ou l’approche de la section à péage.";
+    else if(/interdit|interdiction/.test(n)) detail=" Le pictogramme central désigne précisément l’usager, le véhicule ou la manœuvre concernée par l’interdiction.";
+    else if(/priorité|cédez|stop/.test(n)) detail=" La forme et le graphisme du panneau identifient la règle de priorité ; ne te fie pas uniquement à sa couleur.";
+    else detail=" Pour l’identifier sans confusion, associe toujours sa forme, sa couleur, son pictogramme et le mot-clé de son intitulé.";
+    return (family[p.cat]||family.indication)+detail+" Nom à reconnaître : « "+(p.nom||p.signif||"Panneau")+" ».";
+  }
+
   function memory(p, action){
     var s=(p.signif||p.nom||'').toLowerCase();
     if(p.cat==='danger') return 'Danger = je ralentis, j’observe et j’anticipe.';
@@ -150,7 +176,7 @@
   }
 
   PANNEAUX.forEach(function(p){
-    p.comportement = behavior(p);
+    p.reconnaissance = recognition(p);\n    p.comportement = behavior(p);
     p.retenir = memory(p, p.comportement);
   });
 })();
