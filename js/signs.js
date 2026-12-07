@@ -6,10 +6,19 @@ function spSignSVG(p, size) {
     (p.nom || "Panneau") +
     (p.code ? " — code " + p.code : "") +
     "";
+  var cropStyle = "";
+  if (p.crop) {
+    var crop = p.crop;
+    var xPos = (crop.x / (1004 - crop.w)) * 100;
+    var yPos = (crop.y / (594 - crop.h)) * 100;
+    cropStyle = ' style="width:' + ((crop.w / crop.h) * size) + 'px;height:' + size +
+      'px;max-width:none;object-fit:cover;object-position:' + xPos + '% ' + yPos + '%;border-radius:0;background:#fff;"';
+  }
   return (
     '<img class="sign-image" src="' +
     src +
-    '" width="' +
+    '"' + cropStyle +
+    ' width="' +
     size +
     '" height="' +
     size +
