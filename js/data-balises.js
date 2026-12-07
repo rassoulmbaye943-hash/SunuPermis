@@ -25,7 +25,19 @@
     item.signif = "Repère visuel de signalisation. Observer sa forme, ses couleurs et son emplacement dans la situation de conduite.";
     item.exemple = "";
     item.verified = false;
-    item.comportement = "Repérer le dispositif, observer la direction ou l’information qu’il matérialise et adapter sa trajectoire en fonction de la signalisation présente.";
+    var actions = {
+      "balise-repere-01": "Suis visuellement la balise pour repérer le tracé ou le bord de la route. Maintiens ton véhicule dans la voie et ne dévie pas vers la balise.",
+      "balise-repere-02": "Repère la balise et son marquage rouge, puis suis le cheminement indiqué. Reste dans ta voie et évite toute manœuvre brusque.",
+      "balise-repere-03": "Utilise la balise comme repère de position; garde une trajectoire régulière et respecte les autres panneaux et marquages présents.",
+      "balise-repere-04": "Lis l’orientation du marquage oblique pour identifier le côté signalé. Réduis ta vitesse si nécessaire et suis le tracé de la chaussée sans couper la trajectoire.",
+      "balise-repere-05": "Observe le repère vert et son emplacement pour identifier l’itinéraire ou le point de référence. Continue selon les panneaux directionnels et le marquage au sol.",
+      "balise-repere-06": "Observe le nombre et l’orientation des bandes rouges pour estimer l’approche du passage à niveau. Ralentis progressivement, redouble de vigilance et respecte les feux, barrières et règles de franchissement.",
+      "balise-repere-07": "Suis l’orientation des bandes bleues pour lire le cheminement signalé. Maintiens ta voie et adapte ta trajectoire au tracé réel de la route.",
+      "balise-repere-08": "Suis les chevrons dans le sens qu’ils indiquent pour négocier le virage. Réduis ta vitesse avant le virage et reste dans ta voie.",
+      "balise-repere-09": "Suis la flèche pour identifier la direction à prendre. Place-toi à l’avance dans la voie appropriée et ne change de direction qu’après avoir vérifié que la manœuvre est sûre.",
+      "balise-repere-10": "Lis le numéro de route N7 et le repère kilométrique 142 pour situer ton trajet. Utilise ces indications pour te repérer; elles ne donnent pas à elles seules une priorité ni une autorisation de manœuvre."
+    };
+    item.comportement = actions[item.id] || "Observe le repère, identifie l’information qu’il fournit et poursuis en respectant la signalisation et le marquage au sol.";
     item.retenir = "Observer les couleurs, les bandes et les flèches ; elles permettent de distinguer les différents repères.";
     delete item.body;
     delete item.viewBox;
