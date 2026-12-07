@@ -113,9 +113,9 @@
   <div class="modal" id="signModalContent" role="dialog" aria-modal="true" aria-labelledby="signModalTitle"></div>
 </div>
 
-<script src="js/data-panneaux.js?v=2"></script>
+<script src="js/data-panneaux.js"></script>
 <script src="js/data-balises.js"></script>
-<script src="js/signs.js?v=2"></script>
+<script src="js/signs.js"></script>
 <script src="js/sign-learning.js"></script>
 <script>
 var currentCat = 'tous';
@@ -209,7 +209,7 @@ function openSign(id){
   if(!p) return;
   document.getElementById('signModalContent').innerHTML =
     '<button type="button" class="modal-close" id="closeSign" aria-label="Fermer la fiche du panneau">×</button>'+
-      '<div class="center" style="margin-bottom:10px;">'+(p.images ? spSignGallery(p,72) : spSignSVG(p,140))+'</div>'+stationDetails(p)+
+      '<div class="center" style="margin-bottom:10px;">'+spSignSVG(p,140)+'</div>'+stationDetails(p)+
     '<h3 class="center" id="signModalTitle">'+esc(p.nom)+'</h3>'+
     (p.signif && p.signif.trim().toLowerCase() !== (p.nom||'').trim().toLowerCase() ? '<div class="sign-detail-block"><strong>Précision</strong><p>'+esc(p.signif)+'</p></div>' : '')+
     '<div class="sign-detail-block sign-action-block"><strong>🚗 Comportement attendu</strong><p>'+esc(signBehavior(p))+'</p></div>'+

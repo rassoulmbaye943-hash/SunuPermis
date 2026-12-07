@@ -670,46 +670,6 @@ a:focus-visible {
   height: 90px;
   margin: 0 auto 10px;
 }
-.sign-image-gallery {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 470px;
-  margin: 0 auto;
-  padding: 8px;
-  border-radius: 14px;
-  background: var(--surface-2, #eef3f0);
-}
-.sign-image-gallery figure {
-  min-width: 0;
-  margin: 0;
-  text-align: center;
-}
-.sign-image-gallery .sign-original-pdf {
-  width: 100%;
-  height: 72px;
-  margin: 0;
-  object-fit: contain;
-}
-.sign-image-gallery figcaption {
-  margin-top: 3px;
-  color: var(--muted, #66736f);
-  font-size: 0.72rem;
-  font-weight: 800;
-}
-.sign-tile .sign-image-gallery {
-  display: none;
-}
-@media (max-width: 520px) {
-  .sign-image-gallery {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
-    padding: 5px;
-  }
-  .sign-image-gallery .sign-original-pdf {
-    height: 56px;
-  }
-}
 .sign-image-missing {
   background: var(--surface-2);
 }

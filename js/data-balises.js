@@ -1,16 +1,17 @@
 /* SunuPermis — balises routières et repères kilométriques.
    Désignations et explications harmonisées avec la liste fournie pour la bibliothèque. */
 (function () {
-  // Source originale déposée dans le dépôt : les cartes affichent des recadrages
-  // de cette image, sans redessiner ni modifier les balises.
-  var sourceImage = "https://raw.githubusercontent.com/rassoulmbaye943-hash/SunuPermis/main/Capture%20d%27%C3%A9cran%202026-12-06%20235532.png";
-  function svg() { return sourceImage; }
-  var crops = [
-    {x:78,y:75,w:50,h:195},{x:282,y:75,w:50,h:195},
-    {x:486,y:75,w:50,h:195},{x:696,y:75,w:45,h:195},
-    {x:900,y:75,w:65,h:198},{x:20,y:390,w:162,h:180},
-    {x:285,y:382,w:52,h:195},{x:415,y:445,w:195,h:72},
-    {x:665,y:430,w:103,h:105},{x:895,y:415,w:85,h:120}
+  var images = [
+    "assets/panneaux/balises/balise-01.png",
+    "assets/panneaux/balises/balise-02.png",
+    "assets/panneaux/balises/balise-03.png",
+    "assets/panneaux/balises/balise-04.png",
+    "assets/panneaux/balises/balise-05.png",
+    "assets/panneaux/balises/balise-06.png",
+    "assets/panneaux/balises/balise-07.png",
+    "assets/panneaux/balises/balise-08.png",
+    "assets/panneaux/balises/balise-09.png",
+    "assets/panneaux/balises/balise-10.png"
   ];
 
   var balises = [
@@ -107,8 +108,7 @@
   ];
 
   balises.forEach(function (item, index) {
-    item.image = svg();
-    item.crop = crops[index];
+    item.image = images[index];
     item.cat = "indication";
     item.forme = "image";
     item.exemple = "";

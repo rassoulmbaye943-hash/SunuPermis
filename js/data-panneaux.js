@@ -1909,18 +1909,6 @@ var PANNEAUX = [
     "id": "pdf183",
     "code": "SIG-174",
     "image": "assets/panneaux/pdf-183.png",
-    "images": [
-      "assets/panneaux/balises/balise-01.png",
-      "assets/panneaux/balises/balise-02.png",
-      "assets/panneaux/balises/balise-03.png",
-      "assets/panneaux/balises/balise-04.png",
-      "assets/panneaux/balises/balise-05.png",
-      "assets/panneaux/balises/balise-06.png",
-      "assets/panneaux/balises/balise-07.png",
-      "assets/panneaux/balises/balise-08.png",
-      "assets/panneaux/balises/balise-09.png",
-      "assets/panneaux/balises/balise-10.png"
-    ],
     "cat": "danger",
     "forme": "image",
     "nom": "Balises d’annonce d’un passage à niveau.",
