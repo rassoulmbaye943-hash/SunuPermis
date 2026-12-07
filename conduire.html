@@ -206,6 +206,11 @@
             <li>Montée raide ou charge lourde → rapport plus court</li>
             <li>Marche arrière → toujours à l’arrêt complet</li>
           </ul>
+          <div class="field" style="margin-top:18px;">
+            <label for="manualSpeed">Saisis la vitesse du véhicule (km/h)</label>
+            <input id="manualSpeed" type="number" min="0" max="250" step="1" inputmode="numeric" placeholder="Ex. 50" aria-describedby="manualSpeedFeedback" style="width:100%;">
+          </div>
+          <p id="manualSpeedFeedback" class="drive-feedback" aria-live="polite">Entre une vitesse pour l’afficher ici. Le rapport à choisir dépend aussi du moteur, de la pente et des conditions.</p>
         </div>
       </div>
     </div>
@@ -287,6 +292,23 @@ if(slider){
       v < 85 ? 'Le véhicule avance — continue à relâcher en douceur.' :
       '⚠️ Embrayage totalement relâché trop vite : risque de calage si l’accélérateur ne suit pas.';
     document.getElementById('clutchResult').textContent = msg;
+  });
+}
+
+var manualSpeed = document.getElementById('manualSpeed');
+if (manualSpeed) {
+  manualSpeed.addEventListener('input', function () {
+    var feedback = document.getElementById('manualSpeedFeedback');
+    if (manualSpeed.value === '') {
+      feedback.textContent = 'Entre une vitesse pour l’afficher ici. Le rapport à choisir dépend aussi du moteur, de la pente et des conditions.';
+      return;
+    }
+    var speed = Number(manualSpeed.value);
+    if (!Number.isFinite(speed) || speed < 0 || speed > 250) {
+      feedback.textContent = 'Saisis une valeur comprise entre 0 et 250 km/h.';
+      return;
+    }
+    feedback.textContent = 'Vitesse saisie : ' + speed + ' km/h. Choisis le rapport selon le régime moteur et les conditions ; cette valeur seule ne détermine pas un rapport universel.';
   });
 }
 
