@@ -134,7 +134,46 @@ function updateSignStats(){
   document.getElementById('parkingCount').textContent=counts.stationnement;
 }
 function stationDetails(p){ if(p.cat!=='stationnement') return ''; var s=(p.signif||'').toLowerCase(),d=[]; if(s.indexOf('entrée')!==-1)d.push('Entrée de zone'); if(s.indexOf('sortie')!==-1)d.push('Sortie de zone'); if(s.indexOf('payant')!==-1)d.push('Stationnement payant'); if(s.indexOf('durée limitée')!==-1)d.push('Durée limitée'); if(s.indexOf('1h30')!==-1)d.push('1 h 30'); if(s.indexOf('disque')!==-1)d.push('Contrôle par disque'); if(s.indexOf('zone bleue')!==-1)d.push('Zone bleue'); if(s.indexOf('alternance semi-mensuelle')!==-1)d.push('Alternance semi-mensuelle'); if(s.indexOf('stationnement interdit')!==-1)d.push('Stationnement interdit'); if(s.indexOf('arrêt et stationnement interdits')!==-1)d.push('Arrêt + stationnement interdits'); if(s.indexOf('du 16 au dernier jour')!==-1)d.push('Du 16 au dernier jour du mois'); if(s.indexOf('du 1er au 15')!==-1)d.push('Du 1er au 15 du mois'); return d.length?'<div class="sign-variant-tags"><strong>À observer :</strong>'+d.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>':''; }
-function signBehavior(p){ return p.comportement || 'Respecter la signification du panneau et adapter sa conduite avant de poursuivre.'; }
+function signBehavior(p){
+  if(p.comportement) return p.comportement;
+  var n=(p.nom||'').toLowerCase(), s=(p.signif||'').toLowerCase();
+  if(/stop/.test(n)) return "Immobilise complètement le véhicule à la ligne d’arrêt ou, à défaut, juste avant l’intersection. Contrôle les deux côtés, cède le passage aux usagers prioritaires, puis repars seulement lorsque la voie est libre.";
+  if(/cédez le passage/.test(n)) return "Ralentis à l’approche. Laisse passer les véhicules prioritaires et arrête-toi si nécessaire. Ne t’engage que lorsque tu peux le faire sans gêner.";
+  if(/sens interdit|accès interdit|circulation interdite|interdit aux|interdiction aux/.test(n)) return "N’entre pas dans la voie ou la zone avec le véhicule concerné par l’interdiction. Choisis un itinéraire autorisé.";
+  if(/limitation de vitesse|vitesse limitée|zone à vitesse/.test(n)) return "Réduis ta vitesse avant d’entrer dans la zone et ne dépasse pas la limite indiquée jusqu’au panneau de fin ou à une nouvelle limitation.";
+  if(/vitesse minimale obligatoire/.test(n)) return "Maintiens au moins la vitesse indiquée lorsque les conditions le permettent; si la circulation, la météo ou un danger l’empêche, privilégie la sécurité.";
+  if(/fin de vitesse minimale/.test(n)) return "La vitesse minimale indiquée précédemment ne s’applique plus; respecte les autres limitations et adapte ta vitesse aux conditions.";
+  if(/stationnement interdit|arrêt et stationnement interdits/.test(n)) return "Ne stationne pas à l’endroit ou dans la période indiquée. Si le panneau interdit aussi l’arrêt, ne t’immobilise pas volontairement, sauf nécessité ou obligation de sécurité.";
+  if(/entrée d’une zone|entrée d'une zone/.test(n) && /stationnement/.test(n)) return "À partir de ce panneau, applique les règles de stationnement annoncées (paiement, durée, disque ou alternance). Vérifie les horaires et les indications complémentaires avant de laisser le véhicule.";
+  if(/sortie de zone/.test(n) && /stationnement/.test(n)) return "Tu quittes la zone de stationnement réglementé indiquée; continue à respecter toute autre signalisation présente.";
+  if(/direction obligatoire|directions obligatoires/.test(n)) return "À la prochaine intersection, emprunte uniquement l’une des directions autorisées par le panneau; place-toi à l’avance dans la voie appropriée.";
+  if(/contournement obligatoire par la gauche/.test(n)) return "Passe du côté gauche de l’obstacle ou du dispositif, en suivant la flèche.";
+  if(/contournement obligatoire par la droite/.test(n)) return "Passe du côté droit de l’obstacle ou du dispositif, en suivant la flèche.";
+  if(/obligation de tourner à gauche/.test(n)) return "Tourne à gauche avant d’atteindre le panneau; ne continue pas tout droit.";
+  if(/obligation de tourner à droite/.test(n)) return "Tourne à droite avant d’atteindre le panneau; ne continue pas tout droit.";
+  if(/piste ou bande obligatoire|chemin obligatoire/.test(n)) return "Emprunte la piste ou le chemin réservé indiqué si tu fais partie des usagers concernés; ne circule pas sur la chaussée réservée à un autre usage.";
+  if(/fin de piste|fin de chemin|fin de voie réservée/.test(n)) return "La voie ou le chemin réservé prend fin. Réintègre la circulation ordinaire seulement après avoir vérifié l’absence d’usagers et signalé ton déplacement.";
+  if(/passage pour piétons/.test(n)) return "Ralentis à l’approche, surveille les abords et cède le passage aux piétons engagés ou manifestant clairement l’intention de traverser. Arrête-toi si nécessaire.";
+  if(/passage à niveau|voie ferrée|demi-barrière|barrière/.test(n)) return "Ralentis et observe les voies ainsi que les signaux. Arrête-toi si un train approche, si un feu rouge clignote, si une sonnerie retentit ou si les barrières se ferment. Ne t’engage que lorsque le passage est libre et autorisé.";
+  if(/virage|succession de virages|descente dangereuse|chaussée glissante|cassis|dos-d’âne|ralentisseur/.test(n)) return "Réduis ta vitesse avant la zone dangereuse, garde une trajectoire stable et évite les freinages ou dépassements brusques dans la zone.";
+  if(/chaussée rétrécie|réduction du nombre de voies/.test(n)) return "Ralentis, observe la voie qui se termine et les autres usagers. Prépare-toi à t’insérer sans forcer le passage et respecte les marquages et priorités.";
+  if(/vent latéral|manche à air/.test(n)) return "Tiens fermement le volant, réduis ta vitesse et garde une marge latérale; sois prêt à une rafale, notamment au croisement ou au dépassement d’un véhicule lourd.";
+  if(/enfants|animaux|cavaliers|cyclistes/.test(n)) return "Ralentis, augmente ta vigilance et sois prêt à t’arrêter. Laisse une distance latérale suffisante et ne klaxonne pas de manière à effrayer les usagers ou les animaux.";
+  if(/feux tricolores|annonce de feux/.test(n)) return "Prépare-toi à rencontrer des feux : ralentis, observe leur indication et arrête-toi si le signal l’exige.";
+  if(/tunnel/.test(n)) return "Allume les feux de croisement à l’entrée, conserve une distance de sécurité et ne fais ni demi-tour, ni arrêt, ni stationnement hors emplacement d’urgence.";
+  if(/autoroute|route à accès réglementé/.test(n)) return "Vérifie que ton véhicule et ton trajet sont autorisés, rejoins ou quittes la voie par l’accès prévu, et respecte les limitations et distances de sécurité.";
+  if(/sortie/.test(n)) return "Prépare ta sortie à l’avance, vérifie la signalisation et les véhicules autour, puis emprunte la voie de sortie sans manœuvre brusque.";
+  if(/entrée/.test(n)) return "Vérifie que l’accès est autorisé, adapte ta vitesse et insère-toi uniquement lorsque tu peux le faire sans gêner les usagers déjà engagés.";
+  if(/impasse/.test(n)) return "Si tu dois rejoindre cette voie, anticipe qu’elle ne débouche pas pour les véhicules; ne t’y engage pas si tu ne peux pas y faire demi-tour ou en ressortir en sécurité.";
+  if(/priorité/.test(n)) return "Observe les intersections et la signalisation de priorité. Avance sans imposer ta priorité et cède le passage lorsque la signalisation te l’ordonne.";
+  if(/péage|paiement/.test(n)) return "Prépare le moyen de paiement indiqué, ralentis à l’approche des voies de péage et suis la signalisation de la voie choisie.";
+  if(/arrêt d'urgence|voie de détresse/.test(n)) return "N’utilise cet emplacement ou cette voie qu’en cas d’urgence ou de défaillance nécessitant un arrêt; signale-toi et suis les consignes de sécurité.";
+  if(p.cat==="danger") return "Réduis ta vitesse à l’approche, observe précisément le danger annoncé et prépare-toi à ralentir davantage ou à t’arrêter si la situation l’exige. Ne dépasse pas dans la zone si la visibilité ou la sécurité est insuffisante.";
+  if(p.cat==="obligation") return "Exécute l’obligation indiquée par le panneau dès l’endroit où elle s’applique et maintiens-la jusqu’à la signalisation de fin ou une nouvelle instruction.";
+  if(p.cat==="priorite") return "Approche prudemment, identifie les usagers prioritaires et applique la règle indiquée. Ne t’engage que si tu peux le faire sans danger.";
+  if(p.cat==="interdiction") return "Ne réalise pas la manœuvre ou n’emprunte pas la voie interdite par ce panneau; poursuis par un itinéraire autorisé.";
+  return "Lis l’information indiquée, vérifie qu’elle concerne ta direction et ton véhicule, puis suis l’itinéraire ou le service annoncé sans manœuvre brusque.";
+}
 function signExample(p){ var text=p.exemple||''; if(!text || /^(Panneau extrait directement|Observe ce panneau dans son contexte|Imagine que tu rencontres ce panneau)/i.test(text)) return ''; return text; }
 function signSanctions(p){ return p.sanctions || p.sanction || ''; }
 function renderSigns(cat, query){
