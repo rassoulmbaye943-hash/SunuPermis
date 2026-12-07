@@ -133,7 +133,7 @@ function updateSignStats(){
   document.getElementById('indicationCount').textContent=counts.indication;
   document.getElementById('parkingCount').textContent=counts.stationnement;
 }
-function stationDetails(p){ if(p.cat!=='stationnement') return ''; var s=(p.signif||'').toLowerCase(),d=[]; if(s.indexOf('entrée')!==-1)d.push('Entrée de zone'); if(s.indexOf('sortie')!==-1)d.push('Sortie de zone'); if(s.indexOf('payant')!==-1)d.push('Stationnement payant'); if(s.indexOf('durée limitée')!==-1)d.push('Durée limitée'); if(s.indexOf('1h30')!==-1)d.push('1 h 30'); if(s.indexOf('disque')!==-1)d.push('Contrôle par disque'); if(s.indexOf('zone bleue')!==-1)d.push('Zone bleue'); if(s.indexOf('alternance semi-mensuelle')!==-1)d.push('Alternance semi-mensuelle'); if(s.indexOf('stationnement interdit')!==-1)d.push('Stationnement interdit'); if(s.indexOf('arrêt et stationnement interdits')!==-1)d.push('Arrêt + stationnement interdits'); if(s.indexOf('du 16 au dernier jour')!==-1)d.push('Du 16 au dernier jour du mois'); if(s.indexOf('du 1er au 15')!==-1)d.push('Du 1er au 15 du mois'); return d.length?'<div class="sign-variant-tags"><strong>À observer :</strong>'+d.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>':''; }
+function stationDetails(p){ return ''; }
 function signBehavior(p){
   if(p.comportement) return p.comportement;
   var n=(p.nom||'').toLowerCase(), s=(p.signif||'').toLowerCase();
