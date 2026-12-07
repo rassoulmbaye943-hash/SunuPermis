@@ -2,6 +2,7 @@
 function spSignSVG(p, size) {
   size = size || 64;
   var src = p.image || "assets/panneaux/pdf-001.png";
+  if (p.images && p.images.length) src = p.images[0];
   var label =
     (p.nom || "Panneau") +
     (p.code ? " — code " + p.code : "") +
@@ -26,6 +27,13 @@ function spSignSVG(p, size) {
     label.replace(/&/g, "&amp;").replace(/"/g, "&quot;") +
     '" loading="lazy" decoding="async" onerror="this.classList.add(\'sign-image-missing\');this.alt=\'Panneau indisponible\';">'
   );
+}
+function spSignGallery(p, size) {
+  size = size || 72;
+  if (!p.images || !p.images.length) return spSignSVG(p, size);
+  return '<div class="sign-image-gallery" aria-label="Dix balises illustrées">' + p.images.map(function (src, index) {
+    return '<figure><img class="sign-original-pdf" src="' + src + '" width="' + size + '" height="' + size + '" alt="Balise ' + (index + 1) + '" loading="lazy" decoding="async" onerror="this.classList.add(\'sign-image-missing\');this.alt=\'Image de balise indisponible\';"><figcaption>' + (index + 1) + '</figcaption></figure>';
+  }).join('') + '</div>';
 }
 function oct(s) {
   var k = s * 0.29,
