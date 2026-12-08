@@ -141,14 +141,16 @@
       if (token !== speechToken) return;
       speaking = false;
       setStatus(conversationActive
-        ? "Réponse terminée. Tu peux reprendre la parole."
+        ? "Réponse terminée. Appuie sur le micro pour répondre à nouveau."
         : "Lecture terminée.");
-      if (conversationActive) window.setTimeout(beginRecording, 500);
+      conversationActive = false;
+      setVoiceButton("Parler à Raoul", false);
     } catch (error) {
       if (token !== speechToken) return;
       speaking = false;
       setStatus(error.message || "La lecture vocale a échoué.");
-      if (conversationActive) window.setTimeout(beginRecording, 1200);
+      conversationActive = false;
+      setVoiceButton("Parler à Raoul", false);
     }
   }
 
@@ -279,8 +281,9 @@
       audioContext = null;
     }
     if (!samples.length) {
+      conversationActive = false;
+      setVoiceButton("Parler à Raoul", false);
       setStatus("Je n’ai rien entendu. Réessaie en parlant un peu plus près du micro.");
-      if (conversationActive) window.setTimeout(beginRecording, 1000);
       return;
     }
     setStatus("Je transcris ton message…");
