@@ -116,16 +116,11 @@
     function viderParagraphe() {
       if (!paragraphe.length) return;
       var p = document.createElement('p');
-      ajouterTexteInline(p, paragraphe.join('\n'));
+      ajouterTexteInline(p, paragraphe.join(' '));
       parent.appendChild(p);
       paragraphe = [];
     }
-
-    function fermerListe() {
-      liste = null;
-      typeListe = '';
-    }
-
+    function fermerListe() { liste = null; typeListe = ''; }
     function ajouterElementListe(type, contenu) {
       viderParagraphe();
       if (!liste || typeListe !== type) {
@@ -137,50 +132,108 @@
       ajouterTexteInline(item, contenu.trim());
       liste.appendChild(item);
     }
+    function estSeparateurTableau(ligne) {
+      return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(ligne);
+    }
+    function cellulesTableau(ligne) {
+      var propre = ligne.trim().replace(/^\|/, '').replace(/\|$/, '');
+      return propre.split('|').map(function (cellule) { return cellule.trim(); });
+    }
+    function ajouterTableau(index) {
+      viderParagraphe();
+      fermerListe();
+      var entetes = cellulesTableau(lignes[index]);
+      var tableau = document.createElement('table');
+      tableau.className = 'raoul-table';
+      var thead = document.createElement('thead');
+      var trHead = document.createElement('tr');
+      entetes.forEach(function (cellule) {
+        var th = document.createElement('th');
+        ajouterTexteInline(th, cellule);
+        trHead.appendChild(th);
+      });
+      thead.appendChild(trHead);
+      tableau.appendChild(thead);
+      var tbody = document.createElement('tbody');
+      var j = index + 2;
+      while (j < lignes.length && lignes[j].trim() && lignes[j].indexOf('|') !== -1) {
+        var tr = document.createElement('tr');
+        cellulesTableau(lignes[j]).forEach(function (cellule, col) {
+          var td = document.createElement('td');
+          ajouterTexteInline(td, cellule);
+          tr.appendChild(td);
+        });
+        while (tr.children.length < entetes.length) tr.appendChild(document.createElement('td'));
+        tbody.appendChild(tr);
+        j += 1;
+      }
+      tableau.appendChild(tbody);
+      var conteneur = document.createElement('div');
+      conteneur.className = 'raoul-table-wrap';
+      conteneur.setAttribute('role', 'region');
+      conteneur.setAttribute('aria-label', 'Tableau, défilement horizontal possible');
+      conteneur.tabIndex = 0;
+      conteneur.appendChild(tableau);
+      parent.appendChild(conteneur);
+      return j - 1;
+    }
 
-    lignes.forEach(function (ligne) {
-      if (!ligne.trim()) {
-        viderParagraphe();
-        fermerListe();
-        return;
+    for (var i = 0; i < lignes.length; i += 1) {
+      var ligne = lignes[i];
+      if (!ligne.trim()) { viderParagraphe(); fermerListe(); continue; }
+
+      if (/^\s*```/.test(ligne)) {
+        viderParagraphe(); fermerListe();
+        var langage = ligne.replace(/^\s*```/, '').trim();
+        var code = [];
+        i += 1;
+        while (i < lignes.length && !/^\s*```\s*$/.test(lignes[i])) {
+          code.push(lignes[i]);
+          i += 1;
+        }
+        var pre = document.createElement('pre');
+        pre.className = 'raoul-code-block';
+        if (langage) pre.setAttribute('data-language', langage);
+        var codeElement = document.createElement('code');
+        codeElement.textContent = code.join('\n');
+        pre.appendChild(codeElement);
+        parent.appendChild(pre);
+        continue;
+      }
+
+      if (i + 1 < lignes.length && ligne.indexOf('|') !== -1 && estSeparateurTableau(lignes[i + 1])) {
+        i = ajouterTableau(i + 1) - 1;
+        continue;
       }
 
       var titre = ligne.match(/^\s{0,3}#{1,3}\s+(.+?)\s*#*\s*$/);
       if (titre) {
-        viderParagraphe();
-        fermerListe();
+        viderParagraphe(); fermerListe();
         var h = document.createElement('h4');
         ajouterTexteInline(h, titre[1]);
         parent.appendChild(h);
-        return;
+        continue;
       }
-
       var puce = ligne.match(/^\s*[-*+]\s+(.+)$/);
-      if (puce) {
-        ajouterElementListe('ul', puce[1]);
-        return;
-      }
-
+      if (puce) { ajouterElementListe('ul', puce[1]); continue; }
       var numerote = ligne.match(/^\s*\d+[.)]\s+(.+)$/);
-      if (numerote) {
-        ajouterElementListe('ol', numerote[1]);
-        return;
-      }
-
+      if (numerote) { ajouterElementListe('ol', numerote[1]); continue; }
       var citation = ligne.match(/^\s*>\s?(.*)$/);
       if (citation) {
-        viderParagraphe();
-        fermerListe();
+        viderParagraphe(); fermerListe();
         var blockquote = document.createElement('blockquote');
         ajouterTexteInline(blockquote, citation[1]);
         parent.appendChild(blockquote);
-        return;
+        continue;
       }
-
+      if (/^\s*(---+|___+|\*\*\*+)\s*$/.test(ligne)) {
+        viderParagraphe(); fermerListe();
+        parent.appendChild(document.createElement('hr'));
+        continue;
+      }
       fermerListe();
       paragraphe.push(ligne.trim());
-    });
-
+    }
     viderParagraphe();
   }
 
