@@ -108,6 +108,87 @@ function createRoutes(repo) {
       .trim();
   }
 
+  function detecterLangue(message) {
+    const texte = String(message || '').toLocaleLowerCase('fr');
+    const motsWolof = /\\b(?:nanga|nga|mangi|maangi|waaw|deedeet|déedéet|jamm|jàmm|rekk|rek|ci|ak|bu|bëgg|begg|xam|xamuma|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|sa|seen|lii|loolu|mooy|yow|nit|yoon|jëfandikoo|jefandikoo|na|la|leen|bokk|jëkk|jamm)\\b/gi;
+    const correspondances = texte.match(motsWolof) || [];
+    return correspondances.length >= 2 || /^(?:waaw|déedéet|deedeet|jamm|jàmm|nanga def)\\b/i.test(texte.trim()) ? 'wo' : 'fr';
+  }
+
+  /**
+   * Transcription vocale et synthèse vocale Wolof/Français.
+   * La clé Soynade reste exclusivement côté serveur.
+   */
+  router.post('/voice/transcribe', require('express').raw({ type: 'audio/*', limit: '15mb' }), async (req, res) => {
+    try {
+      const apiKey = String(process.env.SOYNADE_API_KEY || '').trim();
+      if (!apiKey) return res.status(503).json({ erreur: 'La fonction vocale Wolof nécessite la configuration de SOYNADE_API_KEY côté serveur.' });
+      if (!Buffer.isBuffer(req.body) || req.body.length < 100) {
+        return res.status(400).json({ erreur: 'Aucun enregistrement audio exploitable n’a été reçu.' });
+      }
+      const language = req.query.language === 'wo' ? 'wo' : 'fr';
+      const form = new FormData();
+      const audioBlob = new Blob([req.body], { type: 'audio/wav' });
+      form.append('file', audioBlob, 'raoul-audio.wav');
+      form.append('language', language);
+      form.append('response_format', 'json');
+      form.append('temperature', '0');
+      const response = await fetch('https://api.soynade.ai/v1/audio/transcriptions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${apiKey}` },
+        body: form,
+        signal: AbortSignal.timeout(30000)
+      });
+      if (!response.ok) {
+        console.error('Soynade transcription HTTP', response.status);
+        return res.status(502).json({ erreur: 'La transcription vocale est momentanément indisponible. Réessaie.' });
+      }
+      const data = await response.json();
+      const texte = typeof data.text === 'string' ? data.text.trim() : '';
+      if (!texte) return res.status(422).json({ erreur: 'Je n’ai pas réussi à comprendre cet enregistrement. Réessaie plus lentement.' });
+      return res.json({ texte, langue: language });
+    } catch (error) {
+      console.error('Erreur transcription Raoul :', error.name || 'Erreur inconnue');
+      return res.status(502).json({ erreur: 'La transcription vocale est momentanément indisponible.' });
+    }
+  });
+
+  router.post('/voice/speak', async (req, res) => {
+    try {
+      const apiKey = String(process.env.SOYNADE_API_KEY || '').trim();
+      if (!apiKey) return res.status(503).json({ erreur: 'La voix naturelle nécessite la configuration de SOYNADE_API_KEY côté serveur.' });
+      const texte = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
+      const language = req.body?.language === 'wo' ? 'wo' : 'fr';
+      if (!texte) return res.status(400).json({ erreur: 'Aucun texte à lire.' });
+      if (texte.length > 300) return res.status(413).json({ erreur: 'Le passage à lire doit contenir 300 caractères maximum.' });
+      const response = await fetch('https://api.soynade.ai/v1/text-to-speech', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          Accept: 'audio/wav'
+        },
+        body: JSON.stringify({ text: texte, language, model: 'oolel-voices-v2', output_format: 'wav', reference_voice: 'male-1' }),
+        signal: AbortSignal.timeout(30000)
+      });
+      if (!response.ok) {
+        console.error('Soynade synthèse HTTP', response.status);
+        return res.status(502).json({ erreur: 'La génération de la voix est momentanément indisponible.' });
+      }
+      const audio = Buffer.from(await response.arrayBuffer());
+      res.set({
+        'Content-Type': response.headers.get('content-type') || 'audio/wav',
+        'Content-Length': String(audio.length),
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff'
+      });
+      return res.send(audio);
+    } catch (error) {
+      console.error('Erreur synthèse Raoul :', error.name || 'Erreur inconnue');
+      return res.status(502).json({ erreur: 'La génération de la voix est momentanément indisponible.' });
+    }
+  });
+
   /**
    * POST /api/raoul
    */
@@ -198,7 +279,9 @@ PERTINENCE ET PÉDAGOGIE
 - Adapter la longueur au besoin : ni réponse expéditive quand une explication est demandée, ni long discours pour une question simple.
 - Expliquer les termes difficiles avec des mots accessibles et donner un exemple concret seulement s'il améliore la compréhension.
 - Si la demande est ambiguë et que cela change réellement la réponse, poser une seule question précise. Sinon, annoncer brièvement l'hypothèse et répondre.
-- Répondre dans la langue de l'utilisateur, par défaut en français. Répondre en wolof uniquement si tu peux le faire correctement.
+- Réponds dans la langue utilisée par l'utilisateur. Si le message est en wolof, réponds en wolof naturel du Sénégal, avec une formulation simple et correcte. Si le message mélange wolof et français, privilégie la langue dominante et conserve les termes techniques français utiles.
+- Ne bascule pas en français après une question en wolof. Si tu ne comprends pas une expression wolof, demande une précision en wolof plutôt que d'inventer une traduction.
+- Pour les questions sur le code de la route, explique les termes techniques en wolof et garde entre parenthèses le terme français lorsqu'il aide à apprendre.
 
 FIABILITÉ
 - Ne jamais inventer de règles sénégalaises, tarifs, coordonnées, procédures administratives, horaires, fonctionnalités ou informations sur l'équipe.
@@ -242,7 +325,7 @@ ${contexteTexte || '\nAucun passage pertinent trouvé.'}
         throw new Error('Reponse vide de l IA.');
       }
 
-      return res.json({ reponse, references });
+      return res.json({ reponse, references, langue: detecterLangue(message) });
     } catch (err) {
       console.error('Erreur POST /api/raoul :', err.name || 'Erreur inconnue');
       return res.status(502).json({
