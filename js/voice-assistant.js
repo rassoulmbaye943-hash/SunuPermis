@@ -7,6 +7,7 @@
   if (window.SunuPermisVoice) return;
 
   var recording = false;
+  var recognition = null;
   var conversationActive = false;
   var speaking = false;
   var mediaStream = null;
@@ -276,102 +277,84 @@
   function stopRecordingAndTranscribe() {
     if (!recording) return;
     recording = false;
+    if (recognition) {
+      try { recognition.stop(); } catch (error) {}
+    }
     setVoiceButton("Parler à Raoul", false);
-    if (processor) {
-      processor.disconnect();
-      processor.onaudioprocess = null;
-      processor = null;
-    }
-    if (silentGain) {
-      silentGain.disconnect();
-      silentGain = null;
-    }
-    if (mediaStream) {
-      mediaStream.getTracks().forEach(function (track) { track.stop(); });
-      mediaStream = null;
-    }
-    var rate = audioContext ? audioContext.sampleRate : OUTPUT_RATE;
-    var samples = new Float32Array(audioSamples.length);
-    var position = 0;
-    audioSamples.forEach(function (part) {
-      samples.set(part, position);
-      position += part.length;
-    });
-    audioSamples = [];
-    if (audioContext) {
-      audioContext.close().catch(function () {});
-      audioContext = null;
-    }
-    if (!samples.length) {
-      conversationActive = false;
-      setVoiceButton("Parler à Raoul", false);
-      setStatus("Je n’ai rien entendu. Réessaie en parlant un peu plus près du micro.");
-      return;
-    }
-    setStatus("Je transcris ton message…");
-    var audioBlob = encodeWav(samples, rate);
-    fetch("/api/raoul/voice/transcribe?language=" + currentLanguage(), {
-      method: "POST",
-      headers: { "Content-Type": "audio/wav" },
-      body: audioBlob
-    }).then(async function (response) {
-      var data = await response.json();
-      if (!response.ok) throw new Error(data.erreur || "La transcription a échoué.");
-      return data;
-    }).then(function (data) {
-      var transcript = normalizeTranscript(data.texte);
-      if (!transcript) throw new Error("Je n’ai pas réussi à comprendre ton message.");
-      setStatus("J’ai compris : « " + transcript + " »");
-      if (window.SunuPermisRaoul && typeof window.SunuPermisRaoul.send === "function") {
-        window.SunuPermisRaoul.send(transcript, { mode: "voice" });
-      }
-    }).catch(function (error) {
-      conversationActive = false;
-      setVoiceButton("Parler à Raoul", false);
-      setStatus(error.message || "La transcription vocale a échoué.");
-    });
+    setStatus("Je traite ton message…");
   }
 
-  async function beginRecording() {
-    if (!conversationActive || recording || speaking) return;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !AudioContextConstructor) {
-      setStatus("La conversation vocale nécessite un navigateur récent et l’autorisation du microphone.");
+  function beginRecording() {
+    var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition) {
+      setStatus("La reconnaissance vocale française n’est pas prise en charge par ce navigateur. Essaie avec Google Chrome ou Microsoft Edge.");
       conversationActive = false;
       return;
     }
     try {
-      mediaStream = await navigator.mediaDevices.getUserMedia({
-        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-      });
-      audioContext = new AudioContextConstructor({ sampleRate: OUTPUT_RATE });
-      await audioContext.resume();
-      var source = audioContext.createMediaStreamSource(mediaStream);
-      processor = audioContext.createScriptProcessor(4096, 1, 1);
-      silentGain = audioContext.createGain();
-      silentGain.gain.value = 0;
-      audioSamples = [];
-      processor.onaudioprocess = function (event) {
-        if (!recording) return;
-        audioSamples.push(new Float32Array(event.inputBuffer.getChannelData(0)));
+      recognition = new Recognition();
+      recognition.lang = "fr-FR";
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = function () {
+        recording = true;
+        setVoiceButton("Terminer mon message vocal", false);
+        setStatus("Je t’écoute en français. Parle clairement, puis attends la réponse de Raoul.");
       };
-      source.connect(processor);
-      processor.connect(silentGain);
-      silentGain.connect(audioContext.destination);
-      recording = true;
-      setVoiceButton("Terminer mon message vocal", false);
-      setStatus(currentLanguage() === "wo"
-        ? "Maa ngi déglu. Waxal ci wolof, te nga bësaat mikro bi boo noppee."
-        : "Je t’écoute en français. Pour parler wolof, passe le site en WO, puis appuie de nouveau sur le micro pour terminer.");
+
+      recognition.onresult = function (event) {
+        var result = event.results && event.results[event.resultIndex || 0];
+        var transcript = normalizeTranscript(result && result[0] ? result[0].transcript : "");
+        if (!transcript) {
+          setStatus("Je n’ai pas réussi à comprendre. Réessaie en parlant un peu plus près du micro.");
+          return;
+        }
+        recording = false;
+        setVoiceButton("Parler à Raoul", false);
+        setStatus("J’ai compris : « " + transcript + " »");
+        if (window.SunuPermisRaoul && typeof window.SunuPermisRaoul.send === "function") {
+          window.SunuPermisRaoul.send(transcript, { mode: "voice" });
+        } else {
+          conversationActive = false;
+          setStatus("La discussion avec Raoul n’est pas encore prête. Réessaie dans un instant.");
+        }
+      };
+
+      recognition.onerror = function (event) {
+        recording = false;
+        conversationActive = false;
+        setVoiceButton("Parler à Raoul", false);
+        var messages = {
+          "not-allowed": "Autorise l’accès au microphone dans ton navigateur pour parler à Raoul.",
+          "no-speech": "Je n’ai rien entendu. Appuie sur le micro et réessaie.",
+          "audio-capture": "Aucun microphone n’a été détecté. Vérifie ton appareil.",
+          "network": "La reconnaissance vocale nécessite une connexion Internet. Vérifie ta connexion."
+        };
+        setStatus(messages[event.error] || "La reconnaissance vocale a rencontré un problème. Réessaie.");
+      };
+
+      recognition.onend = function () {
+        recording = false;
+        setVoiceButton("Parler à Raoul", false);
+        if (conversationActive && !speaking && !requeteEnCoursVoice()) {
+          // Le message a été envoyé : Raoul répondra dans le même panneau.
+          setStatus("Message vocal terminé.");
+        }
+      };
+
+      recognition.start();
     } catch (error) {
-      if (mediaStream) mediaStream.getTracks().forEach(function (track) { track.stop(); });
-      mediaStream = null;
-      if (audioContext) audioContext.close().catch(function () {});
-      audioContext = null;
-      conversationActive = false;
       recording = false;
+      conversationActive = false;
       setVoiceButton("Parler à Raoul", false);
-      setStatus("Impossible d’accéder au microphone. Vérifie son autorisation dans ton navigateur.");
+      setStatus("Impossible de démarrer la reconnaissance vocale. Vérifie les autorisations du microphone.");
     }
+  }
+
+  function requeteEnCoursVoice() {
+    return Boolean(document.querySelector("#raoulTyping:not([hidden])"));
   }
 
   function startVoiceConversation() {
@@ -409,8 +392,8 @@
     stop: stopPlayback,
     readPanel: function () { readPanelAloud(byId("signModalContent")); },
     listenToRaoul: startVoiceConversation,
-    supported: Boolean(AudioContextConstructor && navigator.mediaDevices),
-    speechRecognitionSupported: Boolean(AudioContextConstructor && navigator.mediaDevices)
+    supported: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition),
+    speechRecognitionSupported: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition)
   };
 
   if (document.readyState === "loading") {
