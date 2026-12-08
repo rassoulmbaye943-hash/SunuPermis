@@ -70,7 +70,7 @@ var PANNEAUX = [
     "signif": "MS Fin d'une piste ou d'une bande cyclable conseillée et réservée aux cycles (vélos) à deux ou trois roues.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "MS Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "woNom": "Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
     "woSignif": "MS Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
     "woExemple": "Seetal panneau bii ci ni mu tege, xam li mu di yégle te topp ndigalug doxalin gi ko aju.",
     "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
@@ -100,7 +100,7 @@ var PANNEAUX = [
     "signif": "KL p Aire piétonne.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "KL p Barab bu doxandéem yi rekk.",
+    "woNom": "Barab bu doxandéem yi rekk.",
     "woSignif": "KL p Barab bu doxandéem yi rekk.",
     "woExemple": "Seetal panneau bi ci li ko wër, xam xaalis bi muy yëgle te topp ndigalum yoon wi aju ci moom.",
     "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
@@ -175,7 +175,7 @@ var PANNEAUX = [
     "signif": "v Fin de route à accès réglementé.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "v Jeexitalu yoon wu dugg ci moom am ay sart.",
+    "woNom": "Jeexitalu yoon wu am ay sart ci dugg.",
     "woSignif": "v Jeexitalu yoon wu dugg ci moom am ay sart.",
     "woExemple": "Seetal pano bii ak li ko wër, xam li mu di yégle, te jëfe ndigalum doxalin bi mu aju ci.",
     "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
@@ -445,7 +445,7 @@ var PANNEAUX = [
     "signif": "K Passage pour piétons.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "K Bérab bi ñu jagleel doxandéem yi ngir jaar.",
+    "woNom": "Bérab bi ñu jagleel doxandéem yi ngir jaar.",
     "woSignif": "K Bérab bi ñu jagleel doxandéem yi ngir jaar.",
     "woExemple": "Seetal panneau bii ak li ko wër, xam li mu lay yëgal te topp ndigal biy aju ci ni ngay doxal.",
     "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
@@ -595,7 +595,7 @@ var PANNEAUX = [
     "signif": "TAXIS Station de taxis.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "TAXIS Bérabu taxi.",
+    "woNom": "Bérabu taxi.",
     "woSignif": "TAXIS Bérabu taxi.",
     "woExemple": "Xoolal taabal bii ci li ko wër, xam xaalad bi muy yëgle, te topp ndigalum yoonu woto bi aju ci.",
     "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
@@ -745,7 +745,7 @@ var PANNEAUX = [
     "signif": "Fur Voie réservée aux véhicules des services réguliers de transport en commun (autobus...).",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "Fur Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis...).",
+    "woNom": "Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis).",
     "woSignif": "Fur Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis...).",
     "woExemple": "Xoolal tanda bii ci li ko wër, xam li muy yëgle te topp ndigalu yoon bi mu aju ci mbir mi.",
     "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
