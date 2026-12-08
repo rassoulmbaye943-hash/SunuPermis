@@ -3366,6 +3366,93 @@ main > .section-tight.section-alt .btn-outline {
   font-size: 0.9em;
 }
 
+/* Réponses structurées de Raoul : tableaux, blocs de code et hiérarchie visuelle. */
+.raoul-msg-raoul {
+  max-width: min(96%, 720px);
+  min-width: 0;
+}
+.raoul-msg-raoul h4 {
+  margin: 12px 0 6px;
+  font-size: 1.02rem;
+}
+.raoul-msg-raoul h4:first-child { margin-top: 0; }
+.raoul-msg-raoul p + p { margin-top: 8px; }
+.raoul-msg-raoul ul,
+.raoul-msg-raoul ol { margin: 6px 0 10px; padding-left: 1.4rem; }
+.raoul-msg-raoul li { padding-left: 2px; }
+.raoul-msg-raoul blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent, #e0a639);
+  background: var(--surface-2, #f2f0e8);
+  border-radius: 0 7px 7px 0;
+}
+.raoul-msg-raoul .raoul-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 10px 0;
+  overflow-x: auto;
+  border: 1px solid var(--border, #dfdac7);
+  border-radius: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.raoul-msg-raoul .raoul-table {
+  width: 100%;
+  min-width: 360px;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+.raoul-msg-raoul .raoul-table th,
+.raoul-msg-raoul .raoul-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border, #dfdac7);
+  border-right: 1px solid var(--border, #dfdac7);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.raoul-msg-raoul .raoul-table th {
+  background: var(--surface-2, #f2f0e8);
+  font-weight: 700;
+}
+.raoul-msg-raoul .raoul-table tr:last-child td { border-bottom: 0; }
+.raoul-msg-raoul .raoul-table th:last-child,
+.raoul-msg-raoul .raoul-table td:last-child { border-right: 0; }
+.raoul-msg-raoul pre.raoul-code-block {
+  max-width: 100%;
+  margin: 10px 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--border, #dfdac7);
+  border-radius: 8px;
+  background: #17231f;
+  color: #f2f5f3;
+  font: 0.86em/1.55 var(--font-mono, monospace);
+  white-space: pre;
+  tab-size: 2;
+}
+.raoul-msg-raoul pre.raoul-code-block code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: pre;
+}
+.raoul-msg-raoul hr {
+  border: 0;
+  border-top: 1px solid var(--border, #dfdac7);
+  margin: 10px 0;
+}
+@media (max-width: 520px) {
+  .raoul-msg-raoul { max-width: 98%; }
+  .raoul-msg-raoul .raoul-table { font-size: 0.82em; }
+  .raoul-msg-raoul .raoul-table th,
+  .raoul-msg-raoul .raoul-table td { padding: 7px 8px; }
+}
+
+
 .raoul-typing {
   display: flex;
   align-items: center;
