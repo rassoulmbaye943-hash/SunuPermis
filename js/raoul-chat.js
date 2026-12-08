@@ -244,7 +244,7 @@
     if (e.key === 'Escape' && ouvert) fermer();
   });
 
-  async function envoyerUtilisateur(texte) {
+  async function envoyerUtilisateur(texte, options) {
     if (requeteEnCours || !texte || !texte.trim()) return;
     var message = texte.trim();
     // Le message courant est ajouté à l'UI avant le fetch. On garde un instantané
@@ -264,7 +264,8 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: message,
-          historique: historiquePrecedent
+          historique: historiquePrecedent,
+          mode: options && options.mode === 'voice' ? 'voice' : 'text'
         })
       });
       var donnees = await reponse.json();
