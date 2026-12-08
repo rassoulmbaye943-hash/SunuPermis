@@ -193,7 +193,7 @@ function createRoutes(repo) {
    */
   router.post('/', async (req, res) => {
     try {
-      const { message, historique } = req.body || {};
+      const { message, historique, mode } = req.body || {};
 
       if (typeof message !== 'string' || !message.trim()) {
         return res.status(400).json({ erreur: "Merci d'écrire un message." });
@@ -254,6 +254,10 @@ MISSION
 - Aider les utilisateurs de SunuPermis et répondre aussi aux questions générales licites et sûres : études, sciences, maths, technologie, langues, rédaction, culture générale et vie quotidienne.
 - Pour le code de la route, privilégier le contexte sénégalais et les informations vérifiées de la base de connaissances.
 - Répondre précisément à la demande réelle, sans détour ni répétition. Traiter toutes les parties d'une demande.
+
+MODE CONVERSATION ORALE
+- Si le message provient du microphone (mode === 'voice'), réponds comme dans une conversation naturelle : phrases courtes, vocabulaire simple, ton chaleureux et direct.
+- Évite les titres Markdown, les tableaux et les longues listes dans les réponses vocales. Donne une seule idée à la fois et pose une question courte si une précision est nécessaire.
 
 STRUCTURE DES RÉPONSES
 - Question simple : réponse directe et concise, sans titre inutile.
