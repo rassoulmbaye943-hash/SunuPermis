@@ -185,7 +185,7 @@ var SP_PAGE_WO = {
   'Changer de langue':'Soppi làkk',
   'Changer de thème':'Soppi melokaan',
   'Ouvrir le menu':'Ubbi menu bi',
-  'Retour en haut de page':'Dellusi ci kaw xët wi'
+  'Retour en haut de page':'Dellusi ci kaw xët wi',
   "panneaux uniques": "panneau yu wuute",
   "dangers": "njàqare yi",
   "interdictions": "ter yi",
