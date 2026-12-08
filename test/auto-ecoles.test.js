@@ -41,7 +41,7 @@ test('auto-écoles : dépôt, confidentialité, connexion, examen admin et publi
   const schoolBody = {
     nom: 'Auto-école Essai', nomResponsable: 'Responsable Essai', telephone: '+221 77 000 0000',
     email: 'ecole@example.test', password: 'MotDePasse-Exemple-2026', adresse: 'Adresse à Dakar',
-    regionId: 'dakar', ville: 'Dakar', mapsUrl: 'https://maps.google.com/?q=14.7,-17.4', latitude: '14.7', longitude: '-17.4',
+    regionId: 'dakar', ville: 'Dakar', mapsUrl: 'https://maps.google.com/?q=14.7,-17.4',
     tarif: 'Montant communiqué par l’établissement', dureeFormation: 'Durée précisée par l’établissement',
     documentsNecessaires: 'Pièce d’identité', categoriesPermis: ['B'], horaires: 'À confirmer auprès de l’établissement',
     modesPaiement: ['Espèces', 'Wave'], paiementEchelonne: true, ninea: 'NINEA-EXEMPLE', rccm: '',
