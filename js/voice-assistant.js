@@ -301,7 +301,7 @@
       if (!transcript) throw new Error("Je n’ai pas réussi à comprendre ton message.");
       setStatus("J’ai compris : « " + transcript + " »");
       if (window.SunuPermisRaoul && typeof window.SunuPermisRaoul.send === "function") {
-        window.SunuPermisRaoul.send(transcript);
+        window.SunuPermisRaoul.send(transcript, { mode: "voice" });
       }
     }).catch(function (error) {
       conversationActive = false;
