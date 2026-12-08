@@ -121,64 +121,78 @@ function createRoutes(repo) {
       ? 'wo' : 'fr';
   }
   /**
-   * Transcription vocale et synthèse vocale Wolof/Français.
-   * La clé Soynade reste exclusivement côté serveur.
+   * Passerelle vocale vers le microservice open source M-Kiriku ASR / ADIA TTS.
+   * Les modèles lourds ne sont pas chargés dans les fonctions serverless Vercel.
    */
+  function voiceServiceConfig() {
+    const baseUrl = String(process.env.VOICE_SERVICE_URL || '').trim().replace(/\\/$/, '');
+    const token = String(process.env.VOICE_SERVICE_TOKEN || '').trim();
+    return { baseUrl, token };
+  }
+
   router.post('/voice/transcribe', express.raw({ type: 'audio/*', limit: '15mb' }), async (req, res) => {
     try {
-      const apiKey = String(process.env.SOYNADE_API_KEY || '').trim();
-      if (!apiKey) return res.status(503).json({ erreur: 'La fonction vocale Wolof nécessite la configuration de SOYNADE_API_KEY côté serveur.' });
+      const { baseUrl, token } = voiceServiceConfig();
+      if (!baseUrl || !token) {
+        return res.status(503).json({ erreur: 'Le service vocal open source n’est pas encore configuré.' });
+      }
       if (!Buffer.isBuffer(req.body) || req.body.length < 100) {
         return res.status(400).json({ erreur: 'Aucun enregistrement audio exploitable n’a été reçu.' });
       }
       const language = req.query.language === 'wo' ? 'wo' : 'fr';
-      const form = new FormData();
-      const audioBlob = new Blob([req.body], { type: 'audio/wav' });
-      form.append('file', audioBlob, 'raoul-audio.wav');
-      form.append('language', language);
-      form.append('response_format', 'json');
-      form.append('temperature', '0');
-      const response = await fetch('https://api.soynade.ai/v1/audio/transcriptions', {
+      const response = await fetch(baseUrl + '/transcribe?language=' + language, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}` },
-        body: form,
-        signal: AbortSignal.timeout(30000)
+        headers: {
+          Authorization: 'Bearer ' + token,
+          'Content-Type': req.get('content-type') || 'audio/wav'
+        },
+        body: req.body,
+        signal: AbortSignal.timeout(120000)
       });
       if (!response.ok) {
-        console.error('Soynade transcription HTTP', response.status);
-        return res.status(502).json({ erreur: 'La transcription vocale est momentanément indisponible. Réessaie.' });
+        const detail = await response.text().catch(() => '');
+        console.error('Service vocal transcription HTTP', response.status, detail.slice(0, 300));
+        return res.status(response.status === 401 ? 503 : 502).json({
+          erreur: 'La transcription vocale est momentanément indisponible. Réessaie.'
+        });
       }
       const data = await response.json();
-      const texte = typeof data.text === 'string' ? data.text.trim() : '';
+      const texte = typeof data.texte === 'string' ? data.texte.trim() : '';
       if (!texte) return res.status(422).json({ erreur: 'Je n’ai pas réussi à comprendre cet enregistrement. Réessaie plus lentement.' });
       return res.json({ texte, langue: language });
     } catch (error) {
       console.error('Erreur transcription Raoul :', error.name || 'Erreur inconnue');
-      return res.status(502).json({ erreur: 'La transcription vocale est momentanément indisponible.' });
+      return res.status(502).json({ erreur: 'Le service de transcription ne répond pas actuellement.' });
     }
   });
 
   router.post('/voice/speak', async (req, res) => {
     try {
-      const apiKey = String(process.env.SOYNADE_API_KEY || '').trim();
-      if (!apiKey) return res.status(503).json({ erreur: 'La voix naturelle nécessite la configuration de SOYNADE_API_KEY côté serveur.' });
+      const { baseUrl, token } = voiceServiceConfig();
+      if (!baseUrl || !token) {
+        return res.status(503).json({ erreur: 'Le service vocal open source n’est pas encore configuré.' });
+      }
       const texte = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
       const language = req.body?.language === 'wo' ? 'wo' : 'fr';
       if (!texte) return res.status(400).json({ erreur: 'Aucun texte à lire.' });
-      if (texte.length > 300) return res.status(413).json({ erreur: 'Le passage à lire doit contenir 300 caractères maximum.' });
-      const response = await fetch('https://api.soynade.ai/v1/text-to-speech', {
+      if (language !== 'wo') return res.status(400).json({ erreur: 'La synthèse serveur est réservée au wolof. Le français utilise la voix du navigateur.' });
+      if (texte.length > 200) return res.status(413).json({ erreur: 'Le passage à lire doit contenir 200 caractères maximum.' });
+      const response = await fetch(baseUrl + '/speak', {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${apiKey}`,
+          Authorization: 'Bearer ' + token,
           'Content-Type': 'application/json',
           Accept: 'audio/wav'
         },
-        body: JSON.stringify({ text: texte, language, model: 'oolel-voices-v2', output_format: 'wav', reference_voice: 'male-1' }),
-        signal: AbortSignal.timeout(30000)
+        body: JSON.stringify({ text: texte }),
+        signal: AbortSignal.timeout(120000)
       });
       if (!response.ok) {
-        console.error('Soynade synthèse HTTP', response.status);
-        return res.status(502).json({ erreur: 'La génération de la voix est momentanément indisponible.' });
+        const detail = await response.text().catch(() => '');
+        console.error('Service vocal synthèse HTTP', response.status, detail.slice(0, 300));
+        return res.status(response.status === 401 ? 503 : 502).json({
+          erreur: 'La voix wolof de Raoul est momentanément indisponible.'
+        });
       }
       const audio = Buffer.from(await response.arrayBuffer());
       res.set({
@@ -190,7 +204,7 @@ function createRoutes(repo) {
       return res.send(audio);
     } catch (error) {
       console.error('Erreur synthèse Raoul :', error.name || 'Erreur inconnue');
-      return res.status(502).json({ erreur: 'La génération de la voix est momentanément indisponible.' });
+      return res.status(502).json({ erreur: 'Le service de synthèse wolof ne répond pas actuellement.' });
     }
   });
 
