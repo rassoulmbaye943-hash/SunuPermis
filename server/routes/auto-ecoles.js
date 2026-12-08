@@ -169,20 +169,6 @@ function cleanSchool(body, passwordHash, id) {
   ) {
     throw new InputError("Utilise un lien Google Maps sécurisé (https).");
   }
-  const latitude = Number(body.latitude);
-  const longitude = Number(body.longitude);
-  if (
-    !Number.isFinite(latitude) ||
-    latitude < -90 ||
-    latitude > 90 ||
-    !Number.isFinite(longitude) ||
-    longitude < -180 ||
-    longitude > 180
-  ) {
-    throw new InputError(
-      "Les coordonnées latitude et longitude sont invalides.",
-    );
-  }
   const issueDate = text(
     body.agrementDate,
     "Date de délivrance de l’agrément",
@@ -219,8 +205,6 @@ function cleanSchool(body, passwordHash, id) {
     nom: text(body.nom, "Nom de l’auto-école", 2, 120),
     telephone: phone,
     mapsUrl: maps.toString(),
-    latitude,
-    longitude,
     tarif: text(body.tarif, "Tarif communiqué", 1, 180),
     documentsNecessaires: text(
       body.documentsNecessaires,
