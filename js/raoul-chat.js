@@ -274,7 +274,11 @@
         detail: { text: texteReponse, langue: donnees.langue || 'fr' }
       }));
     } catch (e) {
-      ajouterMessage('raoul', "Raoul est momentanément indisponible. Vérifie ta connexion ou réessaie dans un instant.");
+      var messageErreur = "Raoul est momentanément indisponible. Vérifie ta connexion ou réessaie dans un instant.";
+      ajouterMessage('raoul', messageErreur);
+      window.dispatchEvent(new CustomEvent('sp:raoul-response', {
+        detail: { text: messageErreur, langue: 'fr' }
+      }));
     } finally {
       requeteEnCours = false;
       boutonEnvoyer.disabled = false;
