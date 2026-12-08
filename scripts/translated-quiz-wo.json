@@ -1,0 +1,1010 @@
+[
+  {
+    "index": 0,
+    "theme": "màndarga yoon yi",
+    "question": "Lan la màndarga bu am formu triàngël te am borduuru xonq di tekki?",
+    "answers": [
+      "Lu nga war a def",
+      "Njàqare bu ci kanam",
+      "Li ñu tere",
+      "Xibaar bu am njariñ"
+    ],
+    "explanation": "Màndarga bu am formu triàngël te borduuru xonq day yëgle nguy ci yoon wi."
+  },
+  {
+    "index": 1,
+    "theme": "màndarga yoon yi",
+    "question": "Màndarga bu wër te am fond bu bul day firndeel lu…",
+    "answers": [
+      "Tere",
+      "Lu war",
+      "Ndigal rekk",
+      "Jeexitalu benn zon"
+    ],
+    "explanation": "Màndarga yu wër te am fond bu bul dañuy digle lu war a def (jëmaleek benn wet, yoonu vélo, ak yeneen)."
+  },
+  {
+    "index": 2,
+    "theme": "màndarga yoon yi",
+    "question": "Màndarga bu wër te am borduuru xonq, bu am màndarga bu ñu xañ, day tekki…",
+    "answers": [
+      "Lu war",
+      "Njàqare",
+      "Tere",
+      "Njëkkal"
+    ],
+    "explanation": "Màndarga bu wër te am borduuru xonq day firndeel tere."
+  },
+  {
+    "index": 3,
+    "theme": "pàneel yi",
+    "question": "Pàneel STOP bi am na ban melokaan?",
+    "answers": [
+      "Triàngal",
+      "Sërkël",
+      "Oktogon",
+      "Losàns"
+    ],
+    "explanation": "Pàneel STOP bi am na melokaan oktogon bu kenn desul, moo tax ñu man koo xàmmee sax buñu ko gisee ci gannaaw."
+  },
+  {
+    "index": 4,
+    "theme": "pàneel yi",
+    "question": "Pàneel buy yëgle ne ekool am na fi, lu mu gën a fàttali mooy…",
+    "answers": [
+      "Radar bu sax ci benn bérab",
+      "Risik bu xale yi di jàll",
+      "Tereb liik",
+      "Fayukaayu yoon"
+    ],
+    "explanation": "Pàneel bii dafay artu ne xale yu ndaw yi mën nañu gën a bari di jàll."
+  },
+  {
+    "index": 5,
+    "theme": "pàneel yi",
+    "question": "Pàneel « joxal yoon » bi am na melokaan…",
+    "answers": [
+      "Triàngal bu kemam jëm kaw",
+      "Triàngal bu kemam jëm suuf",
+      "Sërkël",
+      "Wàll"
+    ],
+    "explanation": "Triàngal bi kemam jëm suuf dafay tekki ne war nga jox yoon."
+  },
+  {
+    "index": 6,
+    "theme": "màndarga yi",
+    "question": "Màndarga bu bulu te ñu def ko rektàng dafay wone lu…",
+    "answers": [
+      "Jafe-jafe bu jege lool",
+      "Xibaar walla tegtal bu am solo",
+      "Tere bu sax",
+      "Jiitu gu mat sëkk"
+    ],
+    "explanation": "Màndarga yu rektàng yi te bulu dañuy ëpp di joxe tegtal (barab yi ñuy parké, yoonu jaarukaay yi, ak sarwiis yi)."
+  },
+  {
+    "index": 7,
+    "theme": "jiitu",
+    "question": "Su amul benn màndarga, ci benn jàllukaay, ban woto moo jiitu ?",
+    "answers": [
+      "Woto bi gën a gaaw",
+      "Woto bi jóge ci ndeyjoor",
+      "Woto bi gën a mag",
+      "Ki jëkk a sonal klakson"
+    ],
+    "explanation": "Su amul màndarga buy soppi yoon wi, woto bi jóge ci ndeyjoor moo jiitu."
+  },
+  {
+    "index": 8,
+    "theme": "jiital",
+    "question": "Bu fekkee ne gis nga panneau STOP, lan nga war a def?",
+    "answers": [
+      "Wàññi gaawtéef lool",
+      "Taxaw bu mat sëkk, ba noppi demaat su yoon wi leer",
+      "Taxaw rekk su fekkee ne am na oto gu feeñ",
+      "Wuutal klaxon bi, ba noppi jëm kanam"
+    ],
+    "explanation": "War nga taxaw bu mat sëkk, doonte yoon wi mel ni kenn nekkul ci."
+  },
+  {
+    "index": 9,
+    "theme": "priorites",
+    "question": "Ci rond-point bi, ñan ñoo ëpp solo ci jiitu ?",
+    "answers": [
+      "Oto yi di dugg ci rond-point bi",
+      "Oto yi nekk ba noppi ci rond-point bi",
+      "Moto ak vélo yi rekk",
+      "Amul benn yoon bu jëfandikoo"
+    ],
+    "explanation": "Su amul màndarga buy wax leneen, oto yi nekk ba noppi ci rond-point bi ñoo jiitu ci oto yi di dugg ci moom."
+  },
+  {
+    "index": 10,
+    "theme": "priorites",
+    "question": "Lan nga war a def bu oto polisi walla pompiye di liggéey, te sirène yi tàqal?",
+    "answers": [
+      "Gaawtal ngir ubbi yoon wi",
+      "Jël ci wet te may ko mu jaar, bu soobee sax taxaw",
+      "Bul ko faale su fekkee ne danga tàmbali jaar",
+      "Jàll ko gaaw"
+    ],
+    "explanation": "Dawalkat bi war na ci saa si may oto yooyu yoon, te dimbali leen ñu jaar."
+  },
+  {
+    "index": 11,
+    "theme": "priorites",
+    "question": "Ci bérab bu yoon wi jaar ci rel te amul barrière, lan la dawalkat bi war a def?",
+    "answers": [
+      "Dugg ci te bañ a waññi gaawug dox",
+      "Wóotalu ne amul tren buy jege, bala ngay dugg ci",
+      "Wuutal ak klaxon, ba noppi dem",
+      "Xaar saa su nekk 5 minutes"
+    ],
+    "explanation": "Ki jëfandikoo yoon wi war na wóotalu ne man na jaar ci kaaraange, bala muy dugg ci."
+  },
+  {
+    "index": 12,
+    "theme": "gaawug dox",
+    "question": "Lan mooy gaawug dox bi ñu gën a maye ci biir dëkk yi ci Senegaal?",
+    "answers": [
+      "30 km/h",
+      "50 km/h",
+      "70 km/h",
+      "90 km/h"
+    ],
+    "explanation": "Su amul benn misaal buy wax leneen, gaawug dox bi mooy 50 km/h ci biir dëkk yi."
+  },
+  {
+    "index": 13,
+    "theme": "gaawug dox",
+    "question": "Gannaaw dëkk bi, ci yoonu réew, gaawug dox bi ñu gën a maye mooy…",
+    "answers": [
+      "50 km/h",
+      "70 km/h",
+      "lu jege 90 km/h (ci li misaal yi wone)",
+      "150 km/h"
+    ],
+    "explanation": "Li ñu bind ci barabi xibaar yi dafay méngoo ci ni gaawug dox bi tollu ci lu jege 90 km/h gannaaw dëkk bi. Waaye li misaal yi ci bérab boobu wone moo war a toppu."
+  },
+  {
+    "index": 14,
+    "theme": "gaawug dox",
+    "question": "Ku toog ci oto war na dëppale gaawug doxam ak…",
+    "answers": [
+      "Li misaal bi rekk wone",
+      "Li misaal bi wone AK anam yi yoon bi tollu (doxinug oto yi/ni nit man a gis)",
+      "Li mu yëg ci boppam rekk",
+      "Gaawug dox gaari yeneen yi"
+    ],
+    "explanation": "War nañu saa su nekk dëppale gaawug dox ak anam yi yoon bi tollu, doonte gaawug dox bi weesuul li misaal bi wone."
+  },
+  {
+    "index": 15,
+    "theme": "vitesse",
+    "question": "Ci wetu ekool bi ñu màndargaal, dees na laa digal nga dox…",
+    "answers": [
+      "Ci gaawug dëkk bi, ni ñu faral di doxe",
+      "Wàññi gaaw gi lool (ñu toll ci 30 km/h)",
+      "Gaawal ngir génn ci barab bi",
+      "Do not soppi dara"
+    ],
+    "explanation": "Dees na laaj ñu wàññi gaawug oto bi lool ci wetu ekool yi."
+  },
+  {
+    "index": 16,
+    "theme": "securite",
+    "question": "Ceinture de sécurité bi ci kanam…",
+    "answers": [
+      "Duñu ko war ci dëkk bi",
+      "War nañu ko sol",
+      "Dees na ko digal rekk guddi",
+      "War nañu ko sol rekk ci autoroute"
+    ],
+    "explanation": "Nit ñi toog ci palaas yi ci kanam, war nañu sol ceinture de sécurité bi."
+  },
+  {
+    "index": 17,
+    "theme": "securite",
+    "question": "Jëfandikoo telefon bi nga téye ci loxo, boo dee doxal oto, …",
+    "answers": [
+      "Ñu ngi ko may su gaaw gi néewee",
+      "Ñu ngi ko tere",
+      "Ñu ngi ko may su wax ji gàtt rekk",
+      "Ñu ngi ko nangu su oto yi taxawoo"
+    ],
+    "explanation": "Ñu ngi tere jëfandikoo telefon ci doxal oto, bu fekkee ne amul kit mains-libres."
+  },
+  {
+    "index": 18,
+    "theme": "securite",
+    "question": "Lan mooy liggéeyu ABS?",
+    "answers": [
+      "Yokk gaawu bu ëpp",
+      "Tere rou yi ñu tëj bi nga freine",
+      "Wàññi njàngum carburant",
+      "Leeral yoon wi gën a bari"
+    ],
+    "explanation": "ABS dafay tere rou yi ñu tëj, ngir nga mën a jiite oto bi bu ngay freine ci lu gaaw."
+  },
+  {
+    "index": 19,
+    "theme": "securite",
+    "question": "Diggante kaaraange bi, lu ëpp, lu lañu koy soxla?",
+    "answers": [
+      "Ngir neexal doorkat bi topp ci ginnaaw",
+      "Ngir man a taxaw te bañ a daanu ci oto bi jiitu",
+      "Ngir wàññi njàngum carburant",
+      "Ngir moytu kontrollu radar"
+    ],
+    "explanation": "Diggante boobu dafay may nga am barab bu doy ngir taxaw, bu oto bi jiitu la freinee ci lu gaaw."
+  },
+  {
+    "index": 20,
+    "theme": "kaaraange",
+    "question": "Doxal oto bi nga màndax alkol mooy…",
+    "answers": [
+      "Ñu ngi ko maye su alkol ci sa yaram weesuwul benn lim bu yoon yi waxul",
+      "Ñu ko maye ci bépp anam",
+      "Amul benn mbugal ci yoon",
+      "Ñu ngi digle nga moytu ko guddi rekk"
+    ],
+    "explanation": "Doxal oto bi nga màndax alkol dafa am mbugal ci yoon. Limu alkoolémie bi war a mat, dañu wara ko laaj kilifa yi, ndax li ñu seetoon waxul ko leer."
+  },
+  {
+    "index": 21,
+    "theme": "depassement",
+    "question": "Bala muy jàll oto, daanukaay bi war na, ci yeneen yi…",
+    "answers": [
+      "Bëpp klaxon te jàll ci saa si",
+      "Seet ndax yoon wi leer na, yëgle ni muy jàll, te wóorlu ne amul oto buy ñëw ci kanam",
+      "Jàll rekk guddi",
+      "Gaawlu te bañ a seet ci mirwaar yi"
+    ],
+    "explanation": "Ngir jàll oto, war na am gis-gis bu leer te seet bu baax bala ngay tàmbali jàll."
+  },
+  {
+    "index": 22,
+    "theme": "depassement",
+    "question": "Mënuloo jàll oto, rawatina…",
+    "answers": [
+      "Ci yoon wu jub te leer",
+      "Bu jegeek kawu yoonu yéeg te gis-gisu yoon wi néew",
+      "Ci autoroute",
+      "Bu amul benn oto ci yeneen yoon yi"
+    ],
+    "explanation": "Bu gis-gisu yoon wi néew, mel ni bu jegeek kawu yoonu yéeg, jàll oto tere na."
+  },
+  {
+    "index": 23,
+    "theme": "depassement",
+    "question": "Ndax mën nga jàll oto bu ndimbal buy liggéey (feux ak sirène yi di dox) ?",
+    "answers": [
+      "Waaw, dara terewul",
+      "Déedéet, jàll oto tere na",
+      "Waaw, guddi rekk",
+      "Waaw, su fekkee nga bëpp klaxon bala"
+    ],
+    "explanation": "Tere na jàll oto yi am sañ-sañ bu mag te di liggéey, su ñuy dox ci benn yoon ak yaw."
+  },
+  {
+    "index": 24,
+    "theme": "bàyyi oto",
+    "question": "Ci biti dëkk bi, bàyyi oto ci yoonu oto…",
+    "answers": [
+      "Mënees na ko saa su ne",
+      "Dees na ko tere, lu dul bu amee xaalis bu kenn manul a moytu",
+      "Mënees na ko guddi rekk",
+      "Mënees na ko su feux de détresse yi tàkk"
+    ],
+    "explanation": "Ci biti dëkk bi, dees na tere bàyyi oto, lu dul bu amee xaalis bu kenn manul a moytu walla su manuloo bàyyi oto ci wetu yoon wi."
+  },
+  {
+    "index": 25,
+    "theme": "bàyyi oto",
+    "question": "Su oto taxaw ci biti dëkk bi ndax xaalis bu kenn manul a moytu, déwante bi war na…",
+    "answers": [
+      "Jëli yoon wi ba ci lu gaaw te bañ a yégle",
+      "Yégle fu oto bi taxaw (ci misaal, ak triangle)",
+      "Bàyyi oto bi te bañ a def benn waññi",
+      "Woo dépanneuse rekk"
+    ],
+    "explanation": "War nañu yégle ñeneen ñi jëfandikoo yoon wi fu oto bi taxaw."
+  },
+  {
+    "index": 26,
+    "theme": "feux yi ci yoon",
+    "question": "Feu orange bu sax dafay tekki…",
+    "answers": [
+      "Gaawal ngir jaar",
+      "Taxaw, lu dul su taxaw bi manul a am ci kaaraange",
+      "Dem ni ñu ko daan defe",
+      "Jox ndimbal rekk ñi dox ci kaw yoon"
+    ],
+    "explanation": "Feu orange dafay laaj nga taxaw, lu dul su oto bi duggee lool ba taxaw ci kaaraange manul."
+  },
+  {
+    "index": 27,
+    "theme": "feux",
+    "question": "Rënk bu sax ci suuf dafay tekki…",
+    "answers": [
+      "Man nañu ko jaar ci kawaru te moytu",
+      "Jaar ci kawam tere nañu ko",
+      "Mu ngi wone fu ñu man a taxaw",
+      "Amul benn solo, rekk ngir taar"
+    ],
+    "explanation": "Warul ñu jaar ci kawaru rënk bu sax, rawatina ngir weesu woto."
+  },
+  {
+    "index": 28,
+    "theme": "feux",
+    "question": "Rënk bu dagg-dagg ci suuf dafay tekki…",
+    "answers": [
+      "Jaar ci kawam tere nañu ko saa su nekk",
+      "Man nañu jaar ci kawam su maneeñu def manœuvre bi ci kaarange",
+      "Yoon wi ñu jagleel bus yi",
+      "Jeexitalu yoon"
+    ],
+    "explanation": "Rënk bu dagg-dagg day may ñu jaar ci kawam bu xaal yi wóor ne man nañu def manœuvre bi ci kaarange."
+  },
+  {
+    "index": 29,
+    "theme": "comportement",
+    "question": "Ngir dawal oto bu ndaw (kategori B) ci Senegaal, at mi gën a néew mooy…",
+    "answers": [
+      "16 at",
+      "18 at",
+      "21 at",
+      "25 at"
+    ],
+    "explanation": "Permi kategori B (oto yu ndaw) mën nañu ko jot dale ko ci 18 at, ci li ñu seet."
+  },
+  {
+    "index": 30,
+    "theme": "Jikko",
+    "question": "Nattum xam-xam bi ngir am permis oto ci Senegaal, ci lu ëpp, am na…",
+    "answers": [
+      "10 laaj",
+      "25 laaj",
+      "50 laaj",
+      "100 laaj"
+    ],
+    "explanation": "Ci téere yi ñu seet, nattum xam-xam bi am na ci lu ëpp 25 laaj yu am ay tànneef; waaye oto-école bi moo war a dëggal loolu."
+  },
+  {
+    "index": 31,
+    "theme": "Jikko",
+    "question": "Dawal oto te amul permis bi méngook kategori oto bi, mooy…",
+    "answers": [
+      "Ñu ko nangu su tukki bi gàtt",
+      "Tooñ yoon bu mën a am mbugal ci àtte",
+      "Ñu maye ko ci jamono jàngale, te amul benn sart",
+      "Amul benn jafe-jafe su amul accident"
+    ],
+    "explanation": "Yoon wi dafay mbugal ci àtte ku dawal oto te amul permis bu dëppook kategori oto bi mu di doxal."
+  },
+  {
+    "index": 32,
+    "theme": "jikko",
+    "question": "Ku jàng di joow oto te ñu ngi topp jàngaleem…",
+    "answers": [
+      "Dafa sax di def jëf ju tegen yoon",
+      "Yoon may na ko lu mu dul ci jamono jàngale bu ñu koy topp",
+      "War na ba noppi am permis",
+      "Amul benn solo ci yoon"
+    ],
+    "explanation": "Yoon dafay may ñi jàng joow oto ñu topp ndigali yoon yi, ñu am lu ñu dul ci jamono jàngale bi."
+  },
+  {
+    "index": 33,
+    "theme": "panneaux",
+    "question": "Losange bu mboq dafay firndeel lu ëpp…",
+    "answers": [
+      "Yoon wu am sañ-sañu jiitu",
+      "Tere jëfandikoo klaxon",
+      "Péage",
+      "Barabu noppalu"
+    ],
+    "explanation": "Losange bu mboq bi dafay wone ne yoon wi am na sañ-sañu jiitu, ba ci panneau buy firndeel jeexitalam."
+  },
+  {
+    "index": 34,
+    "theme": "Misaali yoon yi",
+    "question": "Panneau buy yëgle ne am na virage bu metti, lu war nga def mooy…",
+    "answers": [
+      "Gaawal ngir jaar ci moom lu gaaw",
+      "Wàññi sa gaawte bala ngay dugg ci virage bi",
+      "Jëkkal sax klaxon bi",
+      "Soppi yoonu jaar ci saa si"
+    ],
+    "explanation": "War nga wàññi sa gaawte bala ngay dugg ci virage bi, waaye du bi ngay jaar ci moom."
+  },
+  {
+    "index": 35,
+    "theme": "panneaux",
+    "question": "Màndarga « yoonu oto bi yàqu-yàqu » dafay artu ci nguy…",
+    "answers": [
+      "Radar automatique",
+      "Ay xóot ci yoon walla yoonu oto bi yàqu-yàqu",
+      "Sedd gu dëgër ci yoon wi",
+      "Tàq-tàqute bu sax ci yoon wi"
+    ],
+    "explanation": "Màndarga bi dafay xamle ne yoonu oto bi am na ay xóot walla yàqu-yàqu. War nga moytu te soppi gaasu oto bi."
+  },
+  {
+    "index": 36,
+    "theme": "panneaux",
+    "question": "Panneau buy yëgle jàllug mala yi dafay la ñaax ci…",
+    "answers": [
+      "Bul toppal panneau bi ci dëkk bi",
+      "Wàññi gaawte te nekk diyaar ngir taxaw",
+      "Gaawal ngir génn ci barab bi",
+      "Bawal bu yàgg te wàññiwul gaawte"
+    ],
+    "explanation": "Moytandiku ak wàññi gaawte mooy li gën a baax ngir tontu ci risk bii."
+  },
+  {
+    "index": 37,
+    "theme": "panneaux",
+    "question": "Panneau bu tere ñaari-roo yi dugg dafay aju ci…",
+    "answers": [
+      "Welo yi rekk",
+      "Moto ak cyclomoteur yi",
+      "Camion yi rekk",
+      "Lépp xeetu oto, te kenn du ci des"
+    ],
+    "explanation": "Panneau bii dafay aju ci ñaari-roo yi am motor rekk."
+  },
+  {
+    "index": 38,
+    "theme": "priorites",
+    "question": "Panneau «jeexitalu priorité» dafay tekki ne…",
+    "answers": [
+      "Priorité bi dina dellusi ci kanam",
+      "Ca dale ci barab bii, yoon wi amatu priorité",
+      "War nañu taxaw ci lu war",
+      "Mënatul benn oto jaar"
+    ],
+    "explanation": "Ca dale ci panneau bii, yoon wi amatu priorité; yoonu yoon yi ñuy topp lu ëpp (priorité ci ndeyjoor, ak yeneen) dañuy dellusi."
+  },
+  {
+    "index": 39,
+    "theme": "priorites",
+    "question": "Ci benn croisement bu feu tricolore bi di dox, sañ-sañu jëkk ci ndeyjoor…",
+    "answers": [
+      "Dafa sax, moo am solo ci njëkk",
+      "Feu bi moo koy wuutu",
+      "Mësu am",
+      "Dafa am solo guddi rekk"
+    ],
+    "explanation": "Feu tricolore bi moo gën a am solo ci yoonu jëkk ci ndeyjoor, bu fekkee ne dafay dox."
+  },
+  {
+    "index": 40,
+    "theme": "priorites",
+    "question": "Dugg ci yoon wi jóge ci benn bretelle dafay laaj nga…",
+    "answers": [
+      "Dugal sa bopp ci yoon wi ndax sañ-sañu jëkk nga am",
+      "May yoon yi oto yi jàppoon yoon bu mag bi",
+      "Moomoo tuut, nga dugg ci yoon wi",
+      "Taxaw saa su nekk ci bretelle bi"
+    ],
+    "explanation": "Oto bi di duggu ci yoon wi war na topp doxalinu oto yi jàppoon yoon bu mag bi."
+  },
+  {
+    "index": 41,
+    "theme": "vitesse",
+    "question": "Daw bi war na saa su nekk méngoo ak…",
+    "answers": [
+      "Limiit bi ñu wone rekk",
+      "Limiit bi ñu wone, li nga man a gis, nekkinu yoon wi ak doxalinu oto yi",
+      "Dawinu oto bi jiitu la rekk",
+      "Limub gan yi nekk ci oto bi"
+    ],
+    "explanation": "Limiit bi ñu wone, dafa tolluwaay bu ëppul. Daw bi nga tànn war na méngoo ak xaalis yi."
+  },
+  {
+    "index": 42,
+    "theme": "vitesse",
+    "question": "Dox ci gaaw-gaaw bu néew lool, te amul sabab, mën na…",
+    "answers": [
+      "Amul benn jafe-jafe mukk",
+      "Jafeel doxalin wi te jur ay risk",
+      "Neex a ko def saa su ne ngir kaarange",
+      "War nañu ko def ci dëkk bi"
+    ],
+    "explanation": "Dox ci gaaw-gaaw bu néew lool te amul lu ko waral, mën na itam jur ay danger ci doxalin wi."
+  },
+  {
+    "index": 43,
+    "theme": "vitesse",
+    "question": "Su gis-gisu néewee (taw, pënd), war nañu…",
+    "answers": [
+      "Dox ci gaawaay biñ may",
+      "Wàññi sa gaawaay, ba su ko soxlaa wàcci ci suufal lim biñ bind",
+      "Gaawal ngir génn ci barab bi lu gaaw",
+      "Dox te fekk sa feux yi fey ngir aar batari bi"
+    ],
+    "explanation": "Su xaalis yi ko soxlaa, war nañu wàññi gaawaay bi ba mu wàcci ci suufal lim biñ bind."
+  },
+  {
+    "index": 44,
+    "theme": "securite",
+    "question": "War nañu yóbbu xale yi…",
+    "answers": [
+      "Ci kaw cérub mag ci kanam",
+      "Ak jumtukaay bu leen tënk bu méngoo ak seen at walla seen tollu",
+      "Taxaw ci ginnaaw",
+      "Te amul benn sart bu leen jagleel"
+    ],
+    "explanation": "Jumtukaay bi ñu tëral ci seen tollu, mel ni sièj oto walla réhausseur, moo gën a aar xale yi lu dul jàpp leen ak loxo."
+  },
+  {
+    "index": 45,
+    "theme": "securite",
+    "question": "Fe yuuy xëcc (warnings) dañu leen war a jëfandikoo…",
+    "answers": [
+      "Guddi gépp",
+      "Bu amee musiba mu jot walla bu oto taxawee ci xaalis bu gaaw",
+      "Ngir won fu ñuy jëme",
+      "Ngir bëgg a wax ak saxaan bi"
+    ],
+    "explanation": "Ñu ngi yégle musiba walla oto bu taxaw ci anam wu dul woon, waaye duñu leen jëfandikoo saa su nekk."
+  },
+  {
+    "index": 46,
+    "theme": "securite",
+    "question": "Nakat ci kaw oto day yokk rawatina risku…",
+    "answers": [
+      "Jëfandikoo ay gaasolin yu ëpp",
+      "Nelaw ci kaw oto ak yàggal waxtu tontu",
+      "Tëkk pneu",
+      "Tàngal bu ëpp ci motër bi"
+    ],
+    "explanation": "Nakat day wàññi xelal te yàggal waxtu tontu, loolu am solo lool ci sabab yi di jur aksidaŋ."
+  },
+  {
+    "index": 47,
+    "theme": "securite",
+    "question": "Triŋgal bu yégle pénalisasiyoŋ bi, lu mu doon def?",
+    "answers": [
+      "Tëral oto bi",
+      "Yégle ñeneen ñi ñu gis oto bu taxaw",
+      "Wuutu fe yuuy xëcc yi",
+      "Wone li ëpp ci gaaw-gaw"
+    ],
+    "explanation": "Dafa yégle otoy toppandoo yi ne oto taxaw na, rawatina ci biti dëkk."
+  },
+  {
+    "index": 48,
+    "theme": "jàll ci kanam",
+    "question": "Jàll ci kanam ci wëccukaay bu gisuloo lu nekk ci kanam…",
+    "answers": [
+      "Ñu maye ko su yoon wi yaatu",
+      "Ñu tere ko",
+      "Ñu maye ko guddi rekk",
+      "Ñu maye ko moto yi rekk"
+    ],
+    "explanation": "Gisuñu lu nekk ci kanam ci wëccukaay bi, moo tax jàll ci kanam tere la te itam lu métti la."
+  },
+  {
+    "index": 49,
+    "theme": "depassement",
+    "question": "Gannaaw bi nga rawee oto bi, war nga…",
+    "answers": [
+      "Dellu ci sa rëdd ci lu gaaw, bu amee kaarange",
+      "Toog ci rëdd gu rawe ba fàww",
+      "Yokkati gaas bi lool",
+      "Tàqal oto bi bu gaaw ci kanam oto bi nga rawe"
+    ],
+    "explanation": "Dellu ci sa rëdd ci kaarange, bu diggante bi ak oto bi nga rawe tolloo ci li man."
+  },
+  {
+    "index": 50,
+    "theme": "taxawal oto",
+    "question": "Taxawal oto ci kanam robine bu ñu jëfandikoo ngir fay safara walla yoonu ndimbal, …",
+    "answers": [
+      "Ñu maye ko bu oto bi taxaw lu néew rekk",
+      "Ñu tere ko",
+      "Ñu maye ko guddi",
+      "Ñu ngi ko muñal bu nit ñu baree"
+    ],
+    "explanation": "Yoon yii dañoo war a des yu ubbeeku saa su ne, ngir ñi di wallu ci xaalis."
+  },
+  {
+    "index": 51,
+    "theme": "stationnement",
+    "question": "Taxawal oto bu jafeeral yoonu dox day mel ni…",
+    "answers": [
+      "Oto bu taxaw ci bérab bi ñu maye taxaw",
+      "Oto bu taxaw te tere yoonu dox walla dugg ci benn bérab",
+      "Oto bu taxaw guddi",
+      "Oto bu feux d’urgence yi tàkk"
+    ],
+    "explanation": "Li koy doon taxawal oto bu jafeeral mooy muy tere yoonu dox walla dugg ci benn bérab."
+  },
+  {
+    "index": 52,
+    "theme": "feux",
+    "question": "Feu orange bu di fenk-fenk ci jàppante yoon yi, lu muy tekki ci lu ëpp solo…",
+    "answers": [
+      "Taxaw gu mat sëkk, ni ci STOP",
+      "Jàllal ak te moytu lool",
+      "Yoon bu ñu tere jàll",
+      "Jeexital yoon"
+    ],
+    "explanation": "Feu orange bu di fenk-fenk dafay woo nit ñi ñu moytu lool, waaye du tekki taxaw gu mat sëkk ni ci STOP."
+  },
+  {
+    "index": 53,
+    "theme": "feux",
+    "question": "Ñaari rëdd yu sax ci suuf dañuy tekki…",
+    "answers": [
+      "Mën nañu jiitu oto ci benn ci ñaari yoon yi",
+      "Jàll ci kaw rëdd yi tere nañu ci ñaari xeetu doxalin yi",
+      "Bérab la ngir taxaw",
+      "Amul benn tekki bu am solo"
+    ],
+    "explanation": "Ñaari rëdd yu sax dañuy tere jàll ci kaw rëdd yi ci ñaari xeetu doxalin yi."
+  },
+  {
+    "index": 54,
+    "theme": "feux",
+    "question": "Màrk bu mel ni damye (zébras) ci suuf dafay wone…",
+    "answers": [
+      "Barab bu kenn warul jaar ci kaw te warul taxawal fa",
+      "Barab bu ñu man a taxaw ci te amul fay",
+      "Barab bu ñu def ngir wàññi gaawug oto",
+      "Yoonu vélo"
+    ],
+    "explanation": "Màrk bii dafay xàmme barab bu war a nekk féex, ngir doxalin bi gën a leer te aar nit ñi."
+  },
+  {
+    "index": 55,
+    "theme": "comportement",
+    "question": "Yeesalaat walla saxug permi de conduire bi ci Sénégal…",
+    "answers": [
+      "Amul, permi bi sax na ba fàww te soxlawul dara",
+      "Mën nañu laaj ñu matal ay jëfandikoo yu administratif, waaye war nañu ko seet",
+      "War nañu ko defaat at mu nekk ci bépp xaal",
+      "Dañu koy yeesalaat ci lu gaaw te amul benn sart"
+    ],
+    "explanation": "Yoonu dëgg-dëgg yi jëm ci saxug permi bi ak yeesalaat ko, war nañu leen seet ci Direction des Transports Terrestres."
+  },
+  {
+    "index": 56,
+    "theme": "jikko",
+    "question": "Bu aksidaŋ bu néew te yàq alal rekk amee, njiit bi war na…",
+    "answers": [
+      "Génn fa gaaw",
+      "Taxaw, joxante xibaar yi soxla, te bu waree bind konstaa aksidaŋ bi",
+      "Bañ a def dara",
+      "Waxtaan ci xaalis te dem te bàyyiwul benn màndarga"
+    ],
+    "explanation": "Taxaw te joxante xibaar yi soxla mooy liñ war a def ngir wone jikko ju am yitte gannaaw aksidaŋ."
+  },
+  {
+    "index": 57,
+    "theme": "comportement",
+    "question": "Daw ci bérab bi aksidaŋ bi amee, te bañ a xamle sa bopp, mooy…",
+    "answers": [
+      "Amul dara lu ci topp su kenn dhaawuwul",
+      "Jëf ju yoon tere te yoon mën na la ko mbugal",
+      "Ñu nangu ko su yoon wi fees",
+      "Ñu maye ko su oto bi amee assurance"
+    ],
+    "explanation": "Génn ci bérab bi aksidaŋ bi amee te bañ a xamle sa bopp, njuumte la te yoon dafay mbugal ko."
+  },
+  {
+    "index": 58,
+    "theme": "manoeuvres",
+    "question": "Laata ngay parké oto ci diggante ñaari oto, war nga…",
+    "answers": [
+      "Seet bérab yi nga mënu gis ci seetu oto bi (angles morts), te won li ngay def",
+      "Gaawloo lool ngay tàmbali",
+      "Feyy oto bi",
+      "Xool rekk li nekk sa kanam"
+    ],
+    "explanation": "Seet bérab yi nga mënu gis ci seetu oto bi (angles morts) te won li ngay def, lu am solo la laata ngay def manœuvre bu nekk."
+  },
+  {
+    "index": 59,
+    "theme": "manoeuvres",
+    "question": "Bu ñuy delloo oto ci ginnaaw, njiitkat bi dafa war…",
+    "answers": [
+      "Jàpp ci seetu bi rekk, mi nekk ci diggante oto bi",
+      "Dellu seet ci ginnaaw te/ walla jëfandikoo seetu yi mu mana jëfandikoo yépp",
+      "Yokk gaas bu baax ngir gaaw",
+      "Bañ a faale nit ñi dox ci ginnaawam"
+    ],
+    "explanation": "Am lu leer nga mana gis ci ginnaaw, jaarale ko ci seetu yi, te dellu seet ci ginnaaw su soxlaa, am solo lool boo demee oto ci ginnaaw."
+  },
+  {
+    "index": 60,
+    "theme": "manoeuvres",
+    "question": "Wëlbati yoonu oto bi war nañu ko moytoo…",
+    "answers": [
+      "Ci yoon wu yaatu te amul lu ko tënk",
+      "Ci yoon wu oto yi bari, walla fa nga mëna gis lu néew",
+      "Ci parkings bu neen",
+      "Mukk, ci bépp xaalis"
+    ],
+    "explanation": "Wëlbati yoonu oto bi am nañu ca risk fa nga mëna gis lu néew walla fa oto yi bari."
+  },
+  {
+    "index": 61,
+    "theme": "yoonu gaaw",
+    "question": "Ngir dugg ci yoonu gaaw, lan nga war a jëfandikoo…",
+    "answers": [
+      "Bande d’arrêt d’urgence bi",
+      "Yoonu yokk gaawte bi, ngir jot gaawte gu méngoo ak gaawte gi ñuy doxal",
+      "Klaxon rekk",
+      "Feux de détresse yi, di leen tëjewoo"
+    ],
+    "explanation": "Yoonu yokk gaawte bi dafay may nga jot gaawte gu méngoo ak gaawte gi ñuy doxal, bala ngay dugg ci yoon wi."
+  },
+  {
+    "index": 62,
+    "theme": "autoroute",
+    "question": "Bàndu taxaw bu gaaw bi, dañu koy jëfandikoo…",
+    "answers": [
+      "Ngir doxal gaaw gën ñeneen yi",
+      "Ci xaalu gaaw gu dëgg rekk",
+      "Ngir taxaw te noppalu",
+      "Ngir jàll ci ndijoor"
+    ],
+    "explanation": "Bàndu taxaw bu gaaw bi, xaal yu gaaw rekk lañu ko jagleel (oto bu yàqu, malaise, aksidaŋ); duñu ko jëfandikoo ci xaal yu biasa."
+  },
+  {
+    "index": 63,
+    "theme": "yoon wu gaaw",
+    "question": "Ci yoon wu gaaw, diggante gu wóor war na…",
+    "answers": [
+      "Wàññiku ndax yoon wi leer na",
+      "Gën a yaatu ndax gaaw gi ëpp na",
+      "Amul solo",
+      "Dafa yem lu gaaw gi manee doon"
+    ],
+    "explanation": "Lu gaaw gi yokkee, lañuy dox ba taxaw itam dafay yokku : kon war nañu yokk diggante gu wóor."
+  },
+  {
+    "index": 64,
+    "theme": "màndarga-yoon",
+    "question": "Màndarga 5.09 « jubluwaayu yoon wu am ngëneel » dafay…",
+    "answers": [
+      "Wone jubluwaayu yoon wu am ngëneel bi war a topp",
+      "Tere wëlbëtu ci ndijoor",
+      "Yégle ne fa am na ab postu ndimbal",
+      "Digal gaaw-gannaaw gu néew gi war a topp"
+    ],
+    "explanation": "Tàbbali màndarga bi dafay wone jubluwaayu yoon wu am ngëneel bi war a topp ci rond-point bi."
+  },
+  {
+    "index": 65,
+    "theme": "màndarga-yoon",
+    "question": "Màndarga bu weeru bu baxe te am ab ràññat bu weex buy jublu ci ndijoor, lu muy tekki…",
+    "answers": [
+      "Jubluwaay bu ñu digle",
+      "Wàll wu ñu war a topp ci ndijoor",
+      "Tere wëlbëtu ci ndijoor",
+      "Yoon wu am ngëneel"
+    ],
+    "explanation": "Màndarga bu baxe dafay tekki ne am na lu ñu war a def : war nañu topp jubluwaay bi mu wone."
+  },
+  {
+    "index": 66,
+    "theme": "màndarga yu yoon",
+    "question": "Bu ngeen gis màndarga buy yëgle ne yoon wi dafay ñor, lan moo gën a war a def doorkat bi…",
+    "answers": [
+      "Tàyyi oto bi gaaw-gaaw te ci doole",
+      "Wàññi gaawaayu oto bi ndank-ndank te moytu jëf yu gaaw",
+      "Yokk gaawaayu oto bi ci bëñ bi",
+      "Tàq motor bi ci saa si"
+    ],
+    "explanation": "Ci yoon bu ñor, tàyyi oto bi walla soppi yoonu doxal bu gaaw mën nañu tax oto bi ñàkk jàppoo ak yoon wi."
+  },
+  {
+    "index": 67,
+    "theme": "màndargay yoon",
+    "question": "Màndargay yoon buy wone limu gaasu oto bu sax…",
+    "answers": [
+      "Gaasu bi gën a néew te war nañu ko topp",
+      "Gaasu bi gën a réy te waruñu ko weesu",
+      "Gaasu bi ñu digal, waaye du lu war",
+      "Gaasu bi ñu jagleel oto yu diis"
+    ],
+    "explanation": "Lim bi ñu wone mooy gaasu bi ñu may, te warul ñu ko weesu ba kera ñu wone beneen lim."
+  },
+  {
+    "index": 68,
+    "theme": "panneaux",
+    "question": "Lan la màndarga buy wone jeexug tere jàll ci kanam di tekki?",
+    "answers": [
+      "Jàll ci kanam mën nañu ko defaat, bu fekkee ne xaalis yi wóor",
+      "War nañu jàll ci kanam ci saa si",
+      "Yoon wi moo jëkk",
+      "Woto yépp war nañu taxaw"
+    ],
+    "explanation": "Bu tere jàll ci kanam jeexee, war nañu sax seet bu baax li ñu man a gis ak ndax jàll gi amul danger."
+  },
+  {
+    "index": 69,
+    "theme": "priorites",
+    "question": "Su jiitekatug liik joxe ndigal ju wuute ak feu bi, lan nga war topp ?",
+    "answers": [
+      "Feu bi rekk, saa su ne",
+      "Ndigalu jiitekat bi",
+      "Woto bi gën jege",
+      "Yoonu maye nit ki jóge ndeyjoor"
+    ],
+    "explanation": "Ndigalu jiitekat bi ñu dénk muy saytu liik moo jiitu feux yi ak màndarga yoon yi."
+  },
+  {
+    "index": 70,
+    "theme": "priorites",
+    "question": "Bu soxlaa génn parking walla toolu kër gu ñu séddale, jëm ci yoon, war nga…",
+    "answers": [
+      "Jël yoonu jiitu bu fekkee nga ñëw ci kanam",
+      "May yoonu ñi nekk ba noppi ci yoon",
+      "Bip te dugg ci yoon",
+      "Xaar rekk ñaari woto yi jóge càmmooñ"
+    ],
+    "explanation": "Bu ngay génn ci barab bu ñu séddale, war nga seetlu ba bañ a tere kenn ci ñi nekk ba noppi ci yoon."
+  },
+  {
+    "index": 71,
+    "theme": "priorites",
+    "question": "Ci jàkkaarloo yoon yi amul màndarga walla feu, bala ngay dugg, war nga…",
+    "answers": [
+      "Xool rekk ci càmmooñ",
+      "Xool fépp te topp yoonu maye nit ki jóge ndeyjoor",
+      "Gaaw, ngir romb ñi ci sa kanam",
+      "Topp woto bi jiitu te bañ a seetlu"
+    ],
+    "explanation": "War nga xool bu baax jàkkaarloo yoon yi lépp bala ngay topp yoonu maye nit ki jóge ndeyjoor."
+  },
+  {
+    "index": 72,
+    "theme": "securite",
+    "question": "Bala muy tàmbali, lan la ki diite oto war a seet, ci biir yeneen?",
+    "answers": [
+      "Niw mi rekk",
+      "Toogam, rétroviseur yi, ceinture de sécurité bi ak li ko wër ci wetam",
+      "Radio bi rekk",
+      "Melo oto bi nekk ci wetam"
+    ],
+    "explanation": "Toog bu jub ci oto bi ak xool li nga wër, dafay wàññi risk yi, dale ci meetar yu njëkk yi."
+  },
+  {
+    "index": 73,
+    "theme": "securite",
+    "question": "Bu taw bi baree, diggante bi oto bi soxla ngir taxaw ci frein bi man naa…",
+    "answers": [
+      "Wàññiku",
+      "Yokkiku",
+      "Des na sax di mel ni noonu",
+      "Des na sax di mel ni noonu bu fekkee ne fe yi tàkk nañu"
+    ],
+    "explanation": "Ndox mi day wàññi ni oto bi man a jàpp yoon wi, te loolu man naa yokk diggante bi oto bi soxla ngir taxaw."
+  },
+  {
+    "index": 74,
+    "theme": "kaarange",
+    "question": "Ngir moytu bérab bu soforu beneen oto mënu gis, li gën mooy…",
+    "answers": [
+      "Des lu yàgg ci wetu oto bi",
+      "Màggat ko gaaw, walla nga sore ko ba mu man la gis",
+      "Doxal te taalul feñalukaay yi",
+      "Dawal biib bi diir bu yàgg"
+    ],
+    "explanation": "War nga moytu des ci bérab bi soforu oto bi ci sa wetu mënu gis ci seetu yi."
+  },
+  {
+    "index": 75,
+    "theme": "securite",
+    "question": "Nit ku dox te tàmbalee romb ci buntu rombukaay bu ñu aar, war na…",
+    "answers": [
+      "Bàyyi oto yi ñu jàll",
+      "Bàyyi ko mu romb; soofeer bi wàññi gaawte walla taxaw su soxla",
+      "Daw ngir génn ci yoon wi",
+      "Yëgle ko ak klaxon bu yàgg"
+    ],
+    "explanation": "Soofeer bi war na xalaat lu jiitu te bàyyi nit ki mu romb, bu nit ki tàmbalee romb. "
+  },
+  {
+    "index": 76,
+    "theme": "manoeuvres",
+    "question": "Bu ngay def manœuvre, su doxandéem feeñee ci ginnaaw oto bi, lu war nga def…",
+    "answers": [
+      "Jàllal ndànk",
+      "Taxaw, te kontineel rekk bu berab bi setee",
+      "Gaawal ngir jeexal",
+      "Xool rekk ci kanam"
+    ],
+    "explanation": "Kaarange moo njëkk: war nañu taxawal manœuvre bi bu berab bi nekk lu am danger."
+  },
+  {
+    "index": 77,
+    "theme": "manoeuvres",
+    "question": "Ngir parké oto bi ci diggante oto yi bu baax, kilifa oto bi da na njëkk…",
+    "answers": [
+      "Tànn bérab bu baax te wone li muy def",
+      "Dawal volant bi ci lu gaaw te bañ a seet",
+      "Yéeg ci trottoir bi",
+      "Dindi rétroviseur yi"
+    ],
+    "explanation": "Tànn bérab bi, wone li nga bëgg def ak seetlu xaalis bi, loolu lépp war na weesu njëkk ngay dawal volant bi."
+  },
+  {
+    "index": 78,
+    "theme": "manoeuvres",
+    "question": "Bu ngay taxawale oto bi ci bérab bu ñu taxawale oto yi ci wetam, oto bi war na…",
+    "answers": [
+      "Ne ci diggu bérabam, te bañ a tere bérab yi ko wër",
+      "Taxaw ci kaw raaya bu séddale bérab yi",
+      "Jublu ci wet ci doxalinu oto yi",
+      "Jege oto bi ko wër bi ci gën a bare"
+    ],
+    "explanation": "Su oto bi nekk ci diggu bérabam, oto yi ak doxkat yi am nañu barab bu ñu man a jaar."
+  },
+  {
+    "index": 79,
+    "theme": "comportement",
+    "question": "Doxalkat bu moytukaay war na soppi ni muy doxale, ngir méngale ko ak jëfandikukat yi yoon bi gën a yomb a lor, rawatina…",
+    "answers": [
+      "Doxkat yi, jëfandikukat vélo yi ak moto yi",
+      "Doxalkat yu yore oto yu mag yi rekk",
+      "Jëfandikukat oto yu bees yi rekk",
+      "Kenn, su yoon wi yaatu"
+    ],
+    "explanation": "Jëfandikukat yi yoon bi gën a yomb a lor dañuy soxla barab bu kaarange bu gën a yaatu ak moytu gu am solo."
+  },
+  {
+    "index": 80,
+    "theme": "comportement",
+    "question": "Bu ngay jege marse walla ekool, li gën mooy…",
+    "answers": [
+      "Gaawal bala ngay dugg ci barab bi",
+      "Wàññi gaawug oto bi te xalaat bu jëkk ne nit ñi man nañu jàll saa su nekk",
+      "Dox ci wet wu yoon wi",
+      "Jëfandikoo fe yi di leeral yoon wi ci bëccëg"
+    ],
+    "explanation": "Doxkat yi ak xale yi ci wetam dañuy laaj nga wàññi gaawug oto bi te moytu lu ëpp."
+  },
+  {
+    "index": 81,
+    "theme": "feux",
+    "question": "Laata ngay soppi bande, lan mooy ordre bi gën a war…",
+    "answers": [
+      "Jubbanti volant bi, ba noppi xool",
+      "Xool, yégle, seet angle mort, te soppi bande bi su fekkee ne man nga ko",
+      "Xàcc te tëj bët yi",
+      "Gaawal te bañ a yégle"
+    ],
+    "explanation": "War nga jëkk a xool ak a yégle, bala ngay jóge ci sa bande."
+  },
+  {
+    "index": 82,
+    "theme": "feux",
+    "question": "Feux de croisement yi dañu am solo, rawatina…",
+    "answers": [
+      "Ngir gën a gis te ñu gis la, te bañ a leerloo ñeneen ñi",
+      "Lu dul bu oto bi taxaw",
+      "Ngir wuutu clignotant bi",
+      "Ngir yégle ne dangay jàll kanam"
+    ],
+    "explanation": "Dañuy yokk gis-gisu ñépp, te wàññi leer lu metti ñeneen ñi."
+  },
+  {
+    "index": 83,
+    "theme": "autoroute",
+    "question": "Su panne amee ci yoon wu gaaw, li nga war a jëkk a def mooy…",
+    "answers": [
+      "Des ci diggante bande bi",
+      "Jëkk a def lu tax nga nekk ci kaaraange, yégle njàqare bi, te woo secours yi su ko soxla",
+      "Dellu ginnaaw",
+      "Dox ci kaw yoon wi te bañ a moytu dara"
+    ],
+    "explanation": "Jëkk a def lu tax nga nekk ci kaaraange, te yégle ne oto bi taxaw na, moo gën a am solo."
+  }
+]

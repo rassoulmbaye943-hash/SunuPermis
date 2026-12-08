@@ -1,4 +1,4 @@
-/* SunuPermis — banque des panneaux de signalisation. */
+/* SunuPermis — banque des panneaux de signalisation (français + wolof). */
 var PANNEAUX = [
   {
     "id": "pdf001",
@@ -9,7 +9,11 @@ var PANNEAUX = [
     "nom": "Sortie d'autoroute.",
     "signif": "Sortie d'autoroute.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Génnukaay ci autoroute.",
+    "woSignif": "Génnukaay ci autoroute.",
+    "woExemple": "Xoolal panneau bii ci xaalatu yoon wi, xam xaalat bi muy yégle te topp ndigalum dawal bi mu aju.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf005",
@@ -20,7 +24,11 @@ var PANNEAUX = [
     "nom": "Entrée d'autoroute.",
     "signif": "Entrée d'autoroute.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggukaay ci autoroute.",
+    "woSignif": "Duggukaay ci autoroute.",
+    "woExemple": "Xoolal panneau bii ci xaalatu yoon wi, xam xaalat bi muy yégle te topp ndigalum dawal bi mu aju.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf009",
@@ -31,7 +39,11 @@ var PANNEAUX = [
     "nom": "Fin de voie verte.",
     "signif": "Fin de voie verte.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu voie verte.",
+    "woSignif": "Jeexitalu voie verte.",
+    "woExemple": "Xoolal panneau bii ci xaalatu yoon wi, xam xaalat bi muy yégle te topp ndigalum dawal bi mu aju.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf013",
@@ -42,7 +54,11 @@ var PANNEAUX = [
     "nom": "Voie verte.",
     "signif": "Voie verte.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu vert.",
+    "woSignif": "Yoonu vert.",
+    "woExemple": "Seetal panneau bii ci ni mu tege, xam li mu di yégle te topp ndigalug doxalin gi ko aju.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf014",
@@ -53,7 +69,11 @@ var PANNEAUX = [
     "nom": "MS Fin d'une piste ou d'une bande cyclable conseillée et réservée aux cycles (vélos) à deux ou trois roues.",
     "signif": "MS Fin d'une piste ou d'une bande cyclable conseillée et réservée aux cycles (vélos) à deux ou trois roues.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "MS Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "woSignif": "MS Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "woExemple": "Seetal panneau bii ci ni mu tege, xam li mu di yégle te topp ndigalug doxalin gi ko aju.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf015",
@@ -64,7 +84,11 @@ var PANNEAUX = [
     "nom": "Piste ou bande cyclable conseillée et réservée aux cycles (vélos) à deux ou trois roues.",
     "signif": "Piste ou bande cyclable conseillée et réservée aux cycles (vélos) à deux ou trois roues.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "woSignif": "Yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "woExemple": "Seetal panneau bii ci ni mu tege, xam li mu di yégle te topp ndigalug doxalin gi ko aju.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf016",
@@ -75,7 +99,11 @@ var PANNEAUX = [
     "nom": "KL p Aire piétonne.",
     "signif": "KL p Aire piétonne.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "KL p Barab bu doxandéem yi rekk.",
+    "woSignif": "KL p Barab bu doxandéem yi rekk.",
+    "woExemple": "Seetal panneau bi ci li ko wër, xam xaalis bi muy yëgle te topp ndigalum yoon wi aju ci moom.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf017",
@@ -86,7 +114,11 @@ var PANNEAUX = [
     "nom": "Fin d'aire piétonne.",
     "signif": "Fin d'aire piétonne.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu barab bu doxandéem yi rekk.",
+    "woSignif": "Jeexitalu barab bu doxandéem yi rekk.",
+    "woExemple": "Seetal panneau bi ci li ko wër, xam xaalis bi muy yëgle te topp ndigalum yoon wi aju ci moom.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf018",
@@ -97,7 +129,11 @@ var PANNEAUX = [
     "nom": "Sortie de tunnel.",
     "signif": "Sortie de tunnel.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Génnukaayu tunnel.",
+    "woSignif": "Génnukaayu tunnel.",
+    "woExemple": "Seetal panneau bi ci li ko wër, xam xaalis bi muy yëgle te topp ndigalum yoon wi aju ci moom.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf019",
@@ -108,7 +144,11 @@ var PANNEAUX = [
     "nom": "Entrée d'un tunnel où il est interdit de faire demi-tour, de s'arrêter et de stationner en dehors des emplacements d'arrêt d'urgence prévus à cet effet, et où l'allumage des feux de croisement est obligatoire.",
     "signif": "Entrée d'un tunnel où il est interdit de faire demi-tour, de s'arrêter et de stationner en dehors des emplacements d'arrêt d'urgence prévus à cet effet, et où l'allumage des feux de croisement est obligatoire.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Fu tunel bi di tàmbalee, fa tere na ñu dellu gannaaw, taxaw walla bàyyi oto bi, lu dul ci barab yi ñu jagleel taxawaay bu gaaw. Dañu war itam a taal feux de croisement.",
+    "woSignif": "Fu tunel bi di tàmbalee, fa tere na ñu dellu gannaaw, taxaw walla bàyyi oto bi, lu dul ci barab yi ñu jagleel taxawaay bu gaaw. Dañu war itam a taal feux de croisement.",
+    "woExemple": "Seetal pano bii ak li ko wër, xam li mu di yégle, te jëfe ndigalum doxalin bi mu aju ci.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf020",
@@ -119,7 +159,11 @@ var PANNEAUX = [
     "nom": "Route à accès réglementé.",
     "signif": "Route à accès réglementé.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon wu dugg ci moom am ay sart.",
+    "woSignif": "Yoon wu dugg ci moom am ay sart.",
+    "woExemple": "Seetal pano bii ak li ko wër, xam li mu di yégle, te jëfe ndigalum doxalin bi mu aju ci.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf021",
@@ -130,7 +174,11 @@ var PANNEAUX = [
     "nom": "v Fin de route à accès réglementé.",
     "signif": "v Fin de route à accès réglementé.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "v Jeexitalu yoon wu dugg ci moom am ay sart.",
+    "woSignif": "v Jeexitalu yoon wu dugg ci moom am ay sart.",
+    "woExemple": "Seetal pano bii ak li ko wër, xam li mu di yégle, te jëfe ndigalum doxalin bi mu aju ci.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf022",
@@ -141,7 +189,11 @@ var PANNEAUX = [
     "nom": "Paiement par abonnement.",
     "signif": "Paiement par abonnement.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Fey ci abonemaŋ.",
+    "woSignif": "Fey ci abonemaŋ.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam xaal bi muy yëgle, te topp ndigalum doxalin bi aju ci.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf023",
@@ -152,7 +204,11 @@ var PANNEAUX = [
     "nom": "Paiement automatique par carte bancaire ou accréditive.",
     "signif": "Paiement automatique par carte bancaire ou accréditive.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Fey bu otomatik ak kart bankeer walla kart accréditive.",
+    "woSignif": "Fey bu otomatik ak kart bankeer walla kart accréditive.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam xaal bi muy yëgle, te topp ndigalum doxalin bi aju ci.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf024",
@@ -163,7 +219,11 @@ var PANNEAUX = [
     "nom": "Paiement automatique par pièces et billets.",
     "signif": "Paiement automatique par pièces et billets.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Fey bu otomatik ak xaalis yu ndaw ak xaalis yu kawe.",
+    "woSignif": "Fey bu otomatik ak xaalis yu ndaw ak xaalis yu kawe.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam xaal bi muy yëgle, te topp ndigalum doxalin bi aju ci.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf025",
@@ -174,7 +234,11 @@ var PANNEAUX = [
     "nom": "Paiement auprès d’un péagiste.",
     "signif": "Paiement auprès d’un péagiste.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Feyug péage ci liggéeykat bi.",
+    "woSignif": "Feyug péage ci liggéeykat bi.",
+    "woExemple": "Seetal tegtal bii ci anam wi mu nekk, xam xaal wi mu yégle, te topp ndigalum doxalin bi mu waral.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf026",
@@ -185,7 +249,11 @@ var PANNEAUX = [
     "nom": "présignalisation du paiement du péage.",
     "signif": "présignalisation du paiement du péage.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tegtal bu njëkk ci feyug péage.",
+    "woSignif": "Tegtal bu njëkk ci feyug péage.",
+    "woExemple": "Seetal tegtal bii ci anam wi mu nekk, xam xaal wi mu yégle, te topp ndigalum doxalin bi mu waral.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf027",
@@ -196,7 +264,11 @@ var PANNEAUX = [
     "nom": "Section à péage 1500 m Présignalisation du début d'une section à péage.",
     "signif": "Section à péage 1500 m Présignalisation du début d'une section à péage.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon wu am péage 1500 m — tegtal bu njëkk ci tambali yoonu péage.",
+    "woSignif": "Yoon wu am péage 1500 m — tegtal bu njëkk ci tambali yoonu péage.",
+    "woExemple": "Seetal tegtal bii ci anam wi mu nekk, xam xaal wi mu yégle, te topp ndigalum doxalin bi mu waral.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf028",
@@ -207,7 +279,11 @@ var PANNEAUX = [
     "nom": "Section de route à 3 voies affectées.",
     "signif": "Section de route à 3 voies affectées.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Wàll wu yoon wi am 3 voies yu ñu jagleel.",
+    "woSignif": "Wàll wu yoon wi am 3 voies yu ñu jagleel.",
+    "woExemple": "Seetal panneau bii ci li mu nekke, xam xaalad bi mu yégle, te jëfe ndigalum doxalin bi aju ci moom.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf029",
@@ -218,7 +294,11 @@ var PANNEAUX = [
     "nom": "Fin d'un créneau de dépassement à trois voies affectées.",
     "signif": "Fin d'un créneau de dépassement à trois voies affectées.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu voie buñuy jaar ngir rawante, ci yoon wu am ñetti voies yu ñu jagleel.",
+    "woSignif": "Jeexitalu voie buñuy jaar ngir rawante, ci yoon wu am ñetti voies yu ñu jagleel.",
+    "woExemple": "Seetal panneau bii ci li mu nekke, xam xaalad bi mu yégle, te jëfe ndigalum doxalin bi aju ci moom.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf030",
@@ -229,7 +309,11 @@ var PANNEAUX = [
     "nom": "Créneau de dépassement à 3 voies affectées.",
     "signif": "Créneau de dépassement à 3 voies affectées.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Voie buñuy jaar ngir rawante, ci yoon wu am 3 voies yu ñu jagleel.",
+    "woSignif": "Voie buñuy jaar ngir rawante, ci yoon wu am 3 voies yu ñu jagleel.",
+    "woExemple": "Seetal panneau bii ci li mu nekke, xam xaalad bi mu yégle, te jëfe ndigalum doxalin bi aju ci moom.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf031",
@@ -240,7 +324,11 @@ var PANNEAUX = [
     "nom": "Présignalisation d'un créneau de dépassement ou d'une section de route à chaussées séparées.",
     "signif": "Présignalisation d'un créneau de dépassement ou d'une section de route à chaussées séparées.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Avèrtisma bu njëkk ci ab yoon wu ñu mën a dépasse walla ci benn wàll bu yoon wi am ay chaussées yu séparate.",
+    "woSignif": "Avèrtisma bu njëkk ci ab yoon wu ñu mën a dépasse walla ci benn wàll bu yoon wi am ay chaussées yu séparate.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yégle te topp ndigalu doxalin bi aju ci xaalis boobu.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf032",
@@ -251,7 +339,11 @@ var PANNEAUX = [
     "nom": "Réduction du nombre de voies sur une route à chaussées séparées.",
     "signif": "Réduction du nombre de voies sur une route à chaussées séparées.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Wàññi limu yoon yi ci yoon wu am ay chaussées yu séparate.",
+    "woSignif": "Wàññi limu yoon yi ci yoon wu am ay chaussées yu séparate.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yégle te topp ndigalu doxalin bi aju ci xaalis boobu.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf033",
@@ -262,7 +354,11 @@ var PANNEAUX = [
     "nom": "Rappel des limites de vitesse sur autoroute.",
     "signif": "Rappel des limites de vitesse sur autoroute.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Faatali limi gaawug dox ci autoroute.",
+    "woSignif": "Faatali limi gaawug dox ci autoroute.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yégle te topp ndigalu doxalin bi aju ci xaalis boobu.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf034",
@@ -273,7 +369,11 @@ var PANNEAUX = [
     "nom": "Voie de détresse à droite.",
     "signif": "Voie de détresse à droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu mucc bi nekk ci ndeyjoor.",
+    "woSignif": "Yoonu mucc bi nekk ci ndeyjoor.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaalin wi mu yégle, te topp ndigalu doxalin wi méngook xaalin woowu.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf035",
@@ -284,7 +384,11 @@ var PANNEAUX = [
     "nom": "La voie de droite est réservée aux usagers qui tournent à droite.",
     "signif": "La voie de droite est réservée aux usagers qui tournent à droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu ndeyjoor bi jagleel nañu ko jëfandikookat yi bëgg tëb ci ndeyjoor.",
+    "woSignif": "Yoonu ndeyjoor bi jagleel nañu ko jëfandikookat yi bëgg tëb ci ndeyjoor.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaalin wi mu yégle, te topp ndigalu doxalin wi méngook xaalin woowu.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf036",
@@ -295,7 +399,11 @@ var PANNEAUX = [
     "nom": "Conditions particulières de circulation sur la route ou la voie transversale.",
     "signif": "Conditions particulières de circulation sur la route ou la voie transversale.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Anam yu wuute yu doxalin ci yoon wi walla ci yoonu jàllale bi.",
+    "woSignif": "Anam yu wuute yu doxalin ci yoon wi walla ci yoonu jàllale bi.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaalin wi mu yégle, te topp ndigalu doxalin wi méngook xaalin woowu.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf037",
@@ -306,7 +414,11 @@ var PANNEAUX = [
     "nom": "Surélévation de la chaussée (ralentisseur).",
     "signif": "Surélévation de la chaussée (ralentisseur).",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu oto bi yéeg na (ralentisseur).",
+    "woSignif": "Yoonu oto bi yéeg na (ralentisseur).",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam li mu lay yëgal te topp ndigal biy aju ci ni ngay doxal.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf038",
@@ -317,7 +429,11 @@ var PANNEAUX = [
     "nom": "La voie de circulation en sens inverse est réservée aux autobus.",
     "signif": "La voie de circulation en sens inverse est réservée aux autobus.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu jëmmal gi jagleel nañu ko autobus yi.",
+    "woSignif": "Yoonu jëmmal gi jagleel nañu ko autobus yi.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam li mu lay yëgal te topp ndigal biy aju ci ni ngay doxal.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf039",
@@ -328,7 +444,11 @@ var PANNEAUX = [
     "nom": "K Passage pour piétons.",
     "signif": "K Passage pour piétons.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "K Bérab bi ñu jagleel doxandéem yi ngir jaar.",
+    "woSignif": "K Bérab bi ñu jagleel doxandéem yi ngir jaar.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam li mu lay yëgal te topp ndigal biy aju ci ni ngay doxal.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf040",
@@ -339,7 +459,11 @@ var PANNEAUX = [
     "nom": "Présignalisation d'une impasse.",
     "signif": "Présignalisation d'une impasse.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yégle bu njëkk ci yoonu jeex.",
+    "woSignif": "Yégle bu njëkk ci yoonu jeex.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaalad bi mu yégle, te topp ndigal jëfandikoo yoon wi njëkk.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf041",
@@ -350,7 +474,11 @@ var PANNEAUX = [
     "nom": "Impasse comportant une issue pour les piétons et les cyclistes.",
     "signif": "Impasse comportant une issue pour les piétons et les cyclistes.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu jeex bu am bunt génn ñeel doxandéem ak ñi waral vélo.",
+    "woSignif": "Yoonu jeex bu am bunt génn ñeel doxandéem ak ñi waral vélo.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaalad bi mu yégle, te topp ndigal jëfandikoo yoon wi njëkk.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf042",
@@ -361,7 +489,11 @@ var PANNEAUX = [
     "nom": "Priorité par rapport à la circulation venant en sens inverse.",
     "signif": "Priorité par rapport à la circulation venant en sens inverse.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Sa am na ngëneel ci kaw ñi jóge ci sa kanam.",
+    "woSignif": "Sa am na ngëneel ci kaw ñi jóge ci sa kanam.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaalad bi mu yégle, te topp ndigal jëfandikoo yoon wi njëkk.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf043",
@@ -372,7 +504,11 @@ var PANNEAUX = [
     "nom": "Impasse.",
     "signif": "Impasse.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu jaarewul.",
+    "woSignif": "Yoonu jaarewul.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp sàrtu daan bi méngoo ak moom.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf044",
@@ -383,7 +519,11 @@ var PANNEAUX = [
     "nom": "Circulation à sens unique.",
     "signif": "Circulation à sens unique.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu benn wet.",
+    "woSignif": "Yoonu benn wet.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp sàrtu daan bi méngoo ak moom.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf045",
@@ -394,7 +534,11 @@ var PANNEAUX = [
     "nom": "Impasse comportant une issue pour les piétons.",
     "signif": "Impasse comportant une issue pour les piétons.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu jaarewul, waaye nit ñi dox man nañu génne ci beneen wet.",
+    "woSignif": "Yoonu jaarewul, waaye nit ñi dox man nañu génne ci beneen wet.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp sàrtu daan bi méngoo ak moom.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf046",
@@ -405,7 +549,11 @@ var PANNEAUX = [
     "nom": "Era Arrêt d'autobus.",
     "signif": "Era Arrêt d'autobus.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Era, barabu taxawaayu bas.",
+    "woSignif": "Era, barabu taxawaayu bas.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam xaal bi mu yégle, te jëfe ndigalu yoon wi tollook.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf047",
@@ -416,7 +564,11 @@ var PANNEAUX = [
     "nom": "Emplacement d'arrêt d'urgence.",
     "signif": "Emplacement d'arrêt d'urgence.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Barab bu ñu taxawalee bu xaalis amee.",
+    "woSignif": "Barab bu ñu taxawalee bu xaalis amee.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam xaal bi mu yégle, te jëfe ndigalu yoon wi tollook.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf048",
@@ -427,7 +579,11 @@ var PANNEAUX = [
     "nom": "Fin de vitesse conseillée.",
     "signif": "Fin de vitesse conseillée.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu gaawaay bi ñu digle.",
+    "woSignif": "Jeexitalu gaawaay bi ñu digle.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam xaal bi mu yégle, te jëfe ndigalu yoon wi tollook.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf049",
@@ -438,7 +594,11 @@ var PANNEAUX = [
     "nom": "TAXIS Station de taxis.",
     "signif": "TAXIS Station de taxis.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "TAXIS Bérabu taxi.",
+    "woSignif": "TAXIS Bérabu taxi.",
+    "woExemple": "Xoolal taabal bii ci li ko wër, xam xaalad bi muy yëgle, te topp ndigalum yoonu woto bi aju ci.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf050",
@@ -449,7 +609,11 @@ var PANNEAUX = [
     "nom": "Vitesse conseillée.",
     "signif": "Vitesse conseillée.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Gaawaayu ñu digle.",
+    "woSignif": "Gaawaayu ñu digle.",
+    "woExemple": "Xoolal taabal bii ci li ko wër, xam xaalad bi muy yëgle, te topp ndigalum yoonu woto bi aju ci.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf051",
@@ -460,7 +624,11 @@ var PANNEAUX = [
     "nom": "Attention au feu",
     "signif": "Attention au feu — risque d’incendie.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Moytu safara",
+    "woSignif": "Moytu safara — am na risku taal.",
+    "woExemple": "Xoolal taabal bii ci li ko wër, xam xaalad bi muy yëgle, te topp ndigalum yoonu woto bi aju ci.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf052",
@@ -471,7 +639,11 @@ var PANNEAUX = [
     "nom": "Lieu aménagé pour le stationnement payant.",
     "signif": "Lieu aménagé pour le stationnement payant.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Barab bu ñuy fey ngir taxawal oto.",
+    "woSignif": "Barab bu ñuy fey ngir taxawal oto.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaalis bu mu yégle, te topp ndigalu yoonu nijaay bi ko yelloo.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf053",
@@ -482,7 +654,11 @@ var PANNEAUX = [
     "nom": "Lieu aménagé pour le stationnement gratuit à durée limitée avec contrôle par disque.",
     "signif": "Lieu aménagé pour le stationnement gratuit à durée limitée avec contrôle par disque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Barab bu ñu man a taxawalee oto te amul fey, waaye diir bi yam na, te disque lañuy seetale.",
+    "woSignif": "Barab bu ñu man a taxawalee oto te amul fey, waaye diir bi yam na, te disque lañuy seetale.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaalis bu mu yégle, te topp ndigalu yoonu nijaay bi ko yelloo.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf054",
@@ -493,7 +669,11 @@ var PANNEAUX = [
     "nom": "Station d'autopartage.",
     "signif": "Station d'autopartage.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Barabu séddoo oto.",
+    "woSignif": "Barabu séddoo oto.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaalis bu mu yégle, te topp ndigalu yoonu nijaay bi ko yelloo.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf055",
@@ -504,7 +684,11 @@ var PANNEAUX = [
     "nom": "Lieu aménagé pour le stationnement gratuit à durée limitée à 1h30, avec contrôle par disque.",
     "signif": "Lieu aménagé pour le stationnement gratuit à durée limitée à 1h30, avec contrôle par disque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Bérab bu ñu waajal ngir taxawale oto yi te amul fay, ci diir bu mat 1h30, ñu di saytu ko ak disque.",
+    "woSignif": "Bérab bu ñu waajal ngir taxawale oto yi te amul fay, ci diir bu mat 1h30, ñu di saytu ko ak disque.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigal gu jëm ci doxalin bi.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf056",
@@ -515,7 +699,11 @@ var PANNEAUX = [
     "nom": "Fin de l’obligation d’allumage des feux.",
     "signif": "Fin de l’obligation d’allumage des feux.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu warug tàkkal feux yi.",
+    "woSignif": "Jeexitalu warug tàkkal feux yi.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigal gu jëm ci doxalin bi.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf057",
@@ -526,7 +714,11 @@ var PANNEAUX = [
     "nom": "Obligation d’allumage des feux.",
     "signif": "Obligation d’allumage des feux.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "War nga tàkkal feux yi.",
+    "woSignif": "War nga tàkkal feux yi.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigal gu jëm ci doxalin bi.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf058",
@@ -537,7 +729,11 @@ var PANNEAUX = [
     "nom": "Lieu aménagé pour le stationnement.",
     "signif": "Lieu aménagé pour le stationnement.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Barab bu ñu waajal ngir taxawal oto.",
+    "woSignif": "Barab bu ñu waajal ngir taxawal oto.",
+    "woExemple": "Xoolal tanda bii ci li ko wër, xam li muy yëgle te topp ndigalu yoon bi mu aju ci mbir mi.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf059",
@@ -548,7 +744,11 @@ var PANNEAUX = [
     "nom": "Fur Voie réservée aux véhicules des services réguliers de transport en commun (autobus...).",
     "signif": "Fur Voie réservée aux véhicules des services réguliers de transport en commun (autobus...).",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Fur Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis...).",
+    "woSignif": "Fur Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis...).",
+    "woExemple": "Xoolal tanda bii ci li ko wër, xam li muy yëgle te topp ndigalu yoon bi mu aju ci mbir mi.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf060",
@@ -559,7 +759,11 @@ var PANNEAUX = [
     "nom": "Fin de vitesse minimale obligatoire.",
     "signif": "Fin de vitesse minimale obligatoire.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu ndigalu gaawanté bu néew lu war.",
+    "woSignif": "Jeexitalu ndigalu gaawanté bu néew lu war.",
+    "woExemple": "Xoolal tanda bii ci li ko wër, xam li muy yëgle te topp ndigalu yoon bi mu aju ci mbir mi.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf061",
@@ -570,7 +774,11 @@ var PANNEAUX = [
     "nom": "Vitesse minimale obligatoire.",
     "signif": "Vitesse minimale obligatoire.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Gaawugaan gu néew gi war.",
+    "woSignif": "Gaawugaan gu néew gi war.",
+    "woExemple": "Seetal nataal bii ci li ko wër, xam li muy yégle te topp ndigalal jaarukaay bi ci dëppoo ak moom.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf062",
@@ -581,7 +789,11 @@ var PANNEAUX = [
     "nom": "Fin de voie réservée aux véhicules des services réguliers de transport en commun (autobus...).",
     "signif": "Fin de voie réservée aux véhicules des services réguliers de transport en commun (autobus...).",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu yoonu ñeel otoy yóbbu nit ñu bare ci transport régulier (autobus...).",
+    "woSignif": "Jeexitalu yoonu ñeel otoy yóbbu nit ñu bare ci transport régulier (autobus...).",
+    "woExemple": "Seetal nataal bii ci li ko wër, xam li muy yégle te topp ndigalal jaarukaay bi ci dëppoo ak moom.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf063",
@@ -592,7 +804,11 @@ var PANNEAUX = [
     "nom": "Fin de chemin obligatoire pour cavaliers.",
     "signif": "Fin de chemin obligatoire pour cavaliers.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu yoonu war ci ñi war fas.",
+    "woSignif": "Jeexitalu yoonu war ci ñi war fas.",
+    "woExemple": "Seetal nataal bii ci li ko wër, xam li muy yégle te topp ndigalal jaarukaay bi ci dëppoo ak moom.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf064",
@@ -603,7 +819,11 @@ var PANNEAUX = [
     "nom": "Chemin obligatoire pour cavaliers.",
     "signif": "Chemin obligatoire pour cavaliers.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu ñi kaw fas yi ñu wara jëfandikoo.",
+    "woSignif": "Yoonu ñi kaw fas yi ñu wara jëfandikoo.",
+    "woExemple": "Seetal panneau bii ci anam bi mu nekk, xam xaalab bi mu yégle, te jëfe ndigal dëkkandoo bi ko waral.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf065",
@@ -614,7 +834,11 @@ var PANNEAUX = [
     "nom": "Chemin obligatoire pour piétons.",
     "signif": "Chemin obligatoire pour piétons.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu doxkat yi ñu wara jëfandikoo.",
+    "woSignif": "Yoonu doxkat yi ñu wara jëfandikoo.",
+    "woExemple": "Seetal panneau bii ci anam bi mu nekk, xam xaalab bi mu yégle, te jëfe ndigal dëkkandoo bi ko waral.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf066",
@@ -625,7 +849,11 @@ var PANNEAUX = [
     "nom": "Fin de chemin obligatoire pour piétons.",
     "signif": "Fin de chemin obligatoire pour piétons.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu yoonu doxkat yi ñu wara jëfandikoo.",
+    "woSignif": "Jeexitalu yoonu doxkat yi ñu wara jëfandikoo.",
+    "woExemple": "Seetal panneau bii ci anam bi mu nekk, xam xaalab bi mu yégle, te jëfe ndigal dëkkandoo bi ko waral.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf067",
@@ -636,7 +864,11 @@ var PANNEAUX = [
     "nom": "Fin de piste ou bande obligatoire pour cycles (vélos) sans side-car ou remorque.",
     "signif": "Fin de piste ou bande obligatoire pour cycles (vélos) sans side-car ou remorque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu yoonu walla bëndu yoon bi ñu war a jëfandikoo ngir vélo yi amul side-car walla remorque.",
+    "woSignif": "Jeexitalu yoonu walla bëndu yoon bi ñu war a jëfandikoo ngir vélo yi amul side-car walla remorque.",
+    "woExemple": "Xoolal panneau bi ak li ko wër, xam xaalis bi muy yégle te topp ndigal bi aju ci ni ngay doxale.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf068",
@@ -647,7 +879,11 @@ var PANNEAUX = [
     "nom": "Piste ou bande obligatoire pour les cycles (vélos) sans side-car ou remorque.",
     "signif": "Piste ou bande obligatoire pour les cycles (vélos) sans side-car ou remorque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu walla bëndu yoon bi vélo yi amul side-car walla remorque war a jëfandikoo.",
+    "woSignif": "Yoonu walla bëndu yoon bi vélo yi amul side-car walla remorque war a jëfandikoo.",
+    "woExemple": "Xoolal panneau bi ak li ko wër, xam xaalis bi muy yégle te topp ndigal bi aju ci ni ngay doxale.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf069",
@@ -658,7 +894,11 @@ var PANNEAUX = [
     "nom": "Directions obligatoires à la prochaine intersection : à droite ou à gauche.",
     "signif": "Directions obligatoires à la prochaine intersection : à droite ou à gauche.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ci nattukaay bi ñëw, war nga jublu ci ndeyjoor walla càmmooñ.",
+    "woSignif": "Ci nattukaay bi ñëw, war nga jublu ci ndeyjoor walla càmmooñ.",
+    "woExemple": "Xoolal panneau bi ak li ko wër, xam xaalis bi muy yégle te topp ndigal bi aju ci ni ngay doxale.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf070",
@@ -669,7 +909,11 @@ var PANNEAUX = [
     "nom": "Directions obligatoires à la prochaine intersection : tout droit ou à gauche.",
     "signif": "Directions obligatoires à la prochaine intersection : tout droit ou à gauche.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon yi war a jële ci jàkkaarlo bi ci topp: jëm kanam walla cammooñ.",
+    "woSignif": "Yoon yi war a jële ci jàkkaarlo bi ci topp: jëm kanam walla cammooñ.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaalis bi muy yëgal, te topp ndigal li aju ci ni ñuy doxale.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf071",
@@ -680,7 +924,11 @@ var PANNEAUX = [
     "nom": "Directions obligatoires à la prochaine intersection : tout droit ou à droite.",
     "signif": "Directions obligatoires à la prochaine intersection : tout droit ou à droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon yi war a jële ci jàkkaarlo bi ci topp: jëm kanam walla ndijoor.",
+    "woSignif": "Yoon yi war a jële ci jàkkaarlo bi ci topp: jëm kanam walla ndijoor.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaalis bi muy yëgal, te topp ndigal li aju ci ni ñuy doxale.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf072",
@@ -691,7 +939,11 @@ var PANNEAUX = [
     "nom": "Direction obligatoire à la prochaine intersection : à gauche.",
     "signif": "Direction obligatoire à la prochaine intersection : à gauche.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon bi war a jële ci jàkkaarlo bi ci topp: cammooñ.",
+    "woSignif": "Yoon bi war a jële ci jàkkaarlo bi ci topp: cammooñ.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaalis bi muy yëgal, te topp ndigal li aju ci ni ñuy doxale.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf073",
@@ -702,7 +954,11 @@ var PANNEAUX = [
     "nom": "Direction obligatoire à la prochaine intersection : à droite.",
     "signif": "Direction obligatoire à la prochaine intersection : à droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Waral nga jubbanti ci ndeyjoor ci rond-point bi ci kanam.",
+    "woSignif": "Waral nga jubbanti ci ndeyjoor ci rond-point bi ci kanam.",
+    "woExemple": "Xoolal pano bii ak li ko wër, xam xaalis bi mu yégle, te topp yoonu doxalin wi ko waral.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf074",
@@ -713,7 +969,11 @@ var PANNEAUX = [
     "nom": "Direction obligatoire à la prochaine intersection : tout droit.",
     "signif": "Direction obligatoire à la prochaine intersection : tout droit.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Waral nga jëm ci kanam ci rond-point bi ci kanam.",
+    "woSignif": "Waral nga jëm ci kanam ci rond-point bi ci kanam.",
+    "woExemple": "Xoolal pano bii ak li ko wër, xam xaalis bi mu yégle, te topp yoonu doxalin wi ko waral.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf075",
@@ -724,7 +984,11 @@ var PANNEAUX = [
     "nom": "Contournement obligatoire par la gauche.",
     "signif": "Contournement obligatoire par la gauche.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Waral nga jaar ci wetu càmmooñ.",
+    "woSignif": "Waral nga jaar ci wetu càmmooñ.",
+    "woExemple": "Xoolal pano bii ak li ko wër, xam xaalis bi mu yégle, te topp yoonu doxalin wi ko waral.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf076",
@@ -735,7 +999,11 @@ var PANNEAUX = [
     "nom": "Obligation de tourner à gauche avant le panneau.",
     "signif": "Obligation de tourner à gauche avant le panneau.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "War nga wëlbëti ci càmmoñ bala ngay jot ci panneau bi.",
+    "woSignif": "War nga wëlbëti ci càmmoñ bala ngay jot ci panneau bi.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam li muy yëgle te topp ndigal jëfandikoo yoon bi mu waral.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf077",
@@ -746,7 +1014,11 @@ var PANNEAUX = [
     "nom": "Obligation de tourner à droite avant le panneau.",
     "signif": "Obligation de tourner à droite avant le panneau.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "War nga wëlbëti ci ndeyjoor bala ngay jot ci panneau bi.",
+    "woSignif": "War nga wëlbëti ci ndeyjoor bala ngay jot ci panneau bi.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam li muy yëgle te topp ndigal jëfandikoo yoon bi mu waral.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf078",
@@ -757,7 +1029,11 @@ var PANNEAUX = [
     "nom": "Contournement obligatoire par la droite.",
     "signif": "Contournement obligatoire par la droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "War nga wër ko ci ndeyjoor.",
+    "woSignif": "War nga wër ko ci ndeyjoor.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam li muy yëgle te topp ndigal jëfandikoo yoon bi mu waral.",
+    "woComportement": "Def li panneau bi digle te topp ko ba ci panneau bu ko jeexal."
   },
   {
     "id": "pdf079",
@@ -768,7 +1044,11 @@ var PANNEAUX = [
     "nom": "Entrée d’une zone à stationnement unilatéral à alternance semi-mensuelle et à durée limitée, avec contrôle par disque.",
     "signif": "Entrée d’une zone à stationnement unilatéral à alternance semi-mensuelle et à durée limitée, avec contrôle par disque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Dugg ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo, ñuy saytu ko ak disk.",
+    "woSignif": "Dugg ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo, ñuy saytu ko ak disk.",
+    "woExemple": "Seetël màndarga bii ci li ko wër, xam li muy yégle te topp ndigalu jëfandikoo yoon bi aju ci.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf080",
@@ -779,7 +1059,11 @@ var PANNEAUX = [
     "nom": "Sortie de zone à stationnement unilatéral à alternance semi-mensuelle et à durée limitée, avec contrôle par disque.",
     "signif": "Sortie de zone à stationnement unilatéral à alternance semi-mensuelle et à durée limitée, avec contrôle par disque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Génn ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo, ñuy saytu ko ak disk.",
+    "woSignif": "Génn ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo, ñuy saytu ko ak disk.",
+    "woExemple": "Seetël màndarga bii ci li ko wër, xam li muy yégle te topp ndigalu jëfandikoo yoon bi aju ci.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf081",
@@ -790,7 +1074,11 @@ var PANNEAUX = [
     "nom": "Entrée d’une zone à stationnement unilatéral à alternance semi-mensuelle et à durée limitée à 1h30, avec contrôle par disque.",
     "signif": "Entrée d’une zone à stationnement unilatéral à alternance semi-mensuelle et à durée limitée à 1h30, avec contrôle par disque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Dugg ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo bu tollook 1h30, ñuy saytu ko ak disk.",
+    "woSignif": "Dugg ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo bu tollook 1h30, ñuy saytu ko ak disk.",
+    "woExemple": "Seetël màndarga bii ci li ko wër, xam li muy yégle te topp ndigalu jëfandikoo yoon bi aju ci.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf082",
@@ -801,7 +1089,11 @@ var PANNEAUX = [
     "nom": "Sortie de zone à stationnement payant.",
     "signif": "Sortie de zone à stationnement payant.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Génn ci barab bi ñuy fay ngir taxaw.",
+    "woSignif": "Génn ci barab bi ñuy fay ngir taxaw.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam li muy yégle te topp ndigalug doxalin bi aju ci loolu.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf083",
@@ -812,7 +1104,11 @@ var PANNEAUX = [
     "nom": "Sortie de zone à stationnement unilatéral à alternance semi-mensuelle et à durée limitée à 1h30 avec contrôle par disque.",
     "signif": "Sortie de zone à stationnement unilatéral à alternance semi-mensuelle et à durée limitée à 1h30 avec contrôle par disque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Génn ci barab bi ñuy taxaw benn wet, di soppi wet bi ci diggante ñaari xaaju weer, te taxaw gi matul 1h30, ñuy saytu ko ak disque.",
+    "woSignif": "Génn ci barab bi ñuy taxaw benn wet, di soppi wet bi ci diggante ñaari xaaju weer, te taxaw gi matul 1h30, ñuy saytu ko ak disque.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam li muy yégle te topp ndigalug doxalin bi aju ci loolu.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf084",
@@ -823,7 +1119,11 @@ var PANNEAUX = [
     "nom": "Sortie de zone à stationnement de durée limitée avec contrôle par disque.",
     "signif": "Sortie de zone à stationnement de durée limitée avec contrôle par disque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Génn ci barab bi taxaw gi am kemtalaay, ñuy saytu ko ak disque.",
+    "woSignif": "Génn ci barab bi taxaw gi am kemtalaay, ñuy saytu ko ak disque.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam li muy yégle te topp ndigalug doxalin bi aju ci loolu.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf085",
@@ -834,7 +1134,11 @@ var PANNEAUX = [
     "nom": "Entrée d’une zone à stationnement de durée limitée avec contrôle par disque (zone bleue).",
     "signif": "Entrée d’une zone à stationnement de durée limitée avec contrôle par disque (zone bleue).",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggu ci gox buñ taxaw oto ci diir buñ ko tëral, te ñu saytu ko ak disque (gox bu xonq).",
+    "woSignif": "Duggu ci gox buñ taxaw oto ci diir buñ ko tëral, te ñu saytu ko ak disque (gox bu xonq).",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam xaalis bi mu yégle, te topp ndigalu doxalin bi ko méngal.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf086",
@@ -845,7 +1149,11 @@ var PANNEAUX = [
     "nom": "Entrée d’une zone à stationnement payant.",
     "signif": "Entrée d’une zone à stationnement payant.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggu ci gox buñ war a fay ngir taxaw oto.",
+    "woSignif": "Duggu ci gox buñ war a fay ngir taxaw oto.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam xaalis bi mu yégle, te topp ndigalu doxalin bi ko méngal.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf087",
@@ -856,7 +1164,11 @@ var PANNEAUX = [
     "nom": "Entrée d’une zone à stationnement de durée limitée à 1h30 avec contrôle par disque (zone bleue).",
     "signif": "Entrée d’une zone à stationnement de durée limitée à 1h30 avec contrôle par disque (zone bleue).",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggu ci gox buñ taxaw oto ci diir buñ ko tëral, muy 1h30, te ñu saytu ko ak disque (gox bu xonq).",
+    "woSignif": "Duggu ci gox buñ taxaw oto ci diir buñ ko tëral, muy 1h30, te ñu saytu ko ak disque (gox bu xonq).",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam xaalis bi mu yégle, te topp ndigalu doxalin bi ko méngal.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf088",
@@ -867,7 +1179,11 @@ var PANNEAUX = [
     "nom": "Sortie de zone à stationnement de durée limitée à 1h30 avec contrôle par disque.",
     "signif": "Sortie de zone à stationnement de durée limitée à 1h30 avec contrôle par disque.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Génn ci gox bu ñu tëral fi ñuy park ba 1h30 rekk, te ñu saytu ko ak disque.",
+    "woSignif": "Génn ci gox bu ñu tëral fi ñuy park ba 1h30 rekk, te ñu saytu ko ak disque.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle te topp ndigal téeyin bi aju ci moom.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf089",
@@ -878,7 +1194,11 @@ var PANNEAUX = [
     "nom": "Entrée d’une zone à stationnement unilatéral à alternance semi-mensuelle.",
     "signif": "Entrée d’une zone à stationnement unilatéral à alternance semi-mensuelle.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Dugg ci gox bu ñuy may park ci benn wet rekk, di soppi wet bi ci diggante weer.",
+    "woSignif": "Dugg ci gox bu ñuy may park ci benn wet rekk, di soppi wet bi ci diggante weer.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle te topp ndigal téeyin bi aju ci moom.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf090",
@@ -889,7 +1209,11 @@ var PANNEAUX = [
     "nom": "Sortie de zone à stationnement interdit.",
     "signif": "Sortie de zone à stationnement interdit.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Génn ci gox bu ñu teree park.",
+    "woSignif": "Génn ci gox bu ñu teree park.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle te topp ndigal téeyin bi aju ci moom.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf091",
@@ -900,7 +1224,11 @@ var PANNEAUX = [
     "nom": "Sortie de zone à stationnement unilatéral à alternance semi-mensuelle.",
     "signif": "Sortie de zone à stationnement unilatéral à alternance semi-mensuelle.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu barab bu ñu taxawalee oto benn wet, te wet wi soppeeku ci diggante ñaari xaaju weer.",
+    "woSignif": "Jeexitalu barab bu ñu taxawalee oto benn wet, te wet wi soppeeku ci diggante ñaari xaaju weer.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li mu yégle, te topp ndigal yi aju ci yoonu dawal.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf092",
@@ -911,7 +1239,11 @@ var PANNEAUX = [
     "nom": "Stationnement interdit du 16 au dernier jour du mois.",
     "signif": "Stationnement interdit du 16 au dernier jour du mois.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ñu tere taxawalu oto diggante 16 ba bés bu mujj ci weer mi.",
+    "woSignif": "Ñu tere taxawalu oto diggante 16 ba bés bu mujj ci weer mi.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li mu yégle, te topp ndigal yi aju ci yoonu dawal.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf093",
@@ -922,7 +1254,11 @@ var PANNEAUX = [
     "nom": "Stationnement interdit du 1er au 15 du mois.",
     "signif": "Stationnement interdit du 1er au 15 du mois.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ñu tere taxawalu oto diggante bés bu njëkk ci weer mi ba 15.",
+    "woSignif": "Ñu tere taxawalu oto diggante bés bu njëkk ci weer mi ba 15.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li mu yégle, te topp ndigal yi aju ci yoonu dawal.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf094",
@@ -933,7 +1269,11 @@ var PANNEAUX = [
     "nom": "Arrêt et stationnement interdits.",
     "signif": "Arrêt et stationnement interdits.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Taxaw ak parkal duñu ko may.",
+    "woSignif": "Taxaw ak parkal duñu ko may.",
+    "woExemple": "Seetal panneau bi ci anam gi mu nekk, xam li muy wax ci xaalad bi te topp ndigal yi ci doxalin ji.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf095",
@@ -944,7 +1284,11 @@ var PANNEAUX = [
     "nom": "Entrée d’une zone à stationnement interdit.",
     "signif": "Entrée d’une zone à stationnement interdit.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggu ci gox buñu teree parkal.",
+    "woSignif": "Duggu ci gox buñu teree parkal.",
+    "woExemple": "Seetal panneau bi ci anam gi mu nekk, xam li muy wax ci xaalad bi te topp ndigal yi ci doxalin ji.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf096",
@@ -955,7 +1299,11 @@ var PANNEAUX = [
     "nom": "Fin de toutes les interdictions précédemment signalées, imposées aux véhicules en mouvement.",
     "signif": "Fin de toutes les interdictions précédemment signalées, imposées aux véhicules en mouvement.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu lépp luñu doon tere woon yeneen panneau yi, ci wàllu oto yi di dox.",
+    "woSignif": "Jeexitalu lépp luñu doon tere woon yeneen panneau yi, ci wàllu oto yi di dox.",
+    "woExemple": "Seetal panneau bi ci anam gi mu nekk, xam li muy wax ci xaalad bi te topp ndigal yi ci doxalin ji.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf097",
@@ -966,7 +1314,11 @@ var PANNEAUX = [
     "nom": "Fin d’interdiction de stationner.",
     "signif": "Fin d’interdiction de stationner.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere bi ci parké jeex na.",
+    "woSignif": "Tere bi ci parké jeex na.",
+    "woExemple": "Xoolal panneau bii ci li mu feeñee, xam xaal bi mu yégle, te topp ndigal yi ci ni ngay doxe.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf098",
@@ -977,7 +1329,11 @@ var PANNEAUX = [
     "nom": "Stationnement interdit.",
     "signif": "Stationnement interdit.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Parké tere na.",
+    "woSignif": "Parké tere na.",
+    "woExemple": "Xoolal panneau bii ci li mu feeñee, xam xaal bi mu yégle, te topp ndigal yi ci ni ngay doxe.",
+    "woComportement": "Topp ndigal yi ci taxaw ak parking; bul taxaw fu ñu tere."
   },
   {
     "id": "pdf099",
@@ -988,7 +1344,11 @@ var PANNEAUX = [
     "nom": "Interdit aux troupeaux",
     "signif": "Interdit aux troupeaux — autre interdiction dont la nature est indiquée par une inscription sur le panneau.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na ñëw ak jur.",
+    "woSignif": "Tere na ñëw ak jur — tere bu beneen la, te li mu tere ñu bind na ko ci panneau bi.",
+    "woExemple": "Xoolal panneau bii ci li mu feeñee, xam xaal bi mu yégle, te topp ndigal yi ci ni ngay doxe.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf100",
@@ -999,7 +1359,11 @@ var PANNEAUX = [
     "nom": "Accèsinterdit aux véhicules transportant des marchandises dangereuses.",
     "signif": "Accèsinterdit aux véhicules transportant des marchandises dangereuses.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na oto yi yóbbu yëf yu nguy reeral.",
+    "woSignif": "Tere na oto yi yóbbu yëf yu nguy reeral.",
+    "woExemple": "Seetal bu baax panneau bii ci li ko wër, xam li muy yëgle te topp ndigal gi war ci woto.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf101",
@@ -1010,7 +1374,11 @@ var PANNEAUX = [
     "nom": "Accèsinterdit aux véhicules transportant des marchandises explosives ou facilement inflammables.",
     "signif": "Accèsinterdit aux véhicules transportant des marchandises explosives ou facilement inflammables.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na oto yi yóbbu yëf yu mën a爆ax walla yu jàpp gaaw.",
+    "woSignif": "Tere na oto yi yóbbu yëf yu mën a爆ax walla yu jàpp gaaw.",
+    "woExemple": "Seetal bu baax panneau bii ci li ko wër, xam li muy yëgle te topp ndigal gi war ci woto.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf102",
@@ -1021,7 +1389,11 @@ var PANNEAUX = [
     "nom": "Accèsinterdit aux véhicules transportant des marchandises susceptibles de polluer les eaux.",
     "signif": "Accèsinterdit aux véhicules transportant des marchandises susceptibles de polluer les eaux.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na oto yi yóbbu yëf yu mën a tilim ndox.",
+    "woSignif": "Tere na oto yi yóbbu yëf yu mën a tilim ndox.",
+    "woExemple": "Seetal bu baax panneau bii ci li ko wër, xam li muy yëgle te topp ndigal gi war ci woto.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf103",
@@ -1032,7 +1404,11 @@ var PANNEAUX = [
     "nom": "Interdiction aux véhicules de circuler sans maintenir entre eux un intervalle au moins égal à 70 mètres.",
     "signif": "Interdiction aux véhicules de circuler sans maintenir entre eux un intervalle au moins égal à 70 mètres.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na oto yi dox te bañ a sàmm diggante bu néewul 70 mètres.",
+    "woSignif": "Tere na oto yi dox te bañ a sàmm diggante bu néewul 70 mètres.",
+    "woExemple": "Xoolal panneau bii ci ni mu nekk, xam xaalis bi muy yëgle te topp ndigal yoonu yoon wi.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf104",
@@ -1043,7 +1419,11 @@ var PANNEAUX = [
     "nom": "Signaux sonores interdits.",
     "signif": "Signaux sonores interdits.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na jëfandikoo klaxon.",
+    "woSignif": "Tere na jëfandikoo klaxon.",
+    "woExemple": "Xoolal panneau bii ci ni mu nekk, xam xaalis bi muy yëgle te topp ndigal yoonu yoon wi.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf105",
@@ -1054,7 +1434,11 @@ var PANNEAUX = [
     "nom": "Cédez le passage à la circulation venant en sens inverse.",
     "signif": "Cédez le passage à la circulation venant en sens inverse.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Joxal yoon oto yi jóge ci sa kanam.",
+    "woSignif": "Joxal yoon oto yi jóge ci sa kanam.",
+    "woExemple": "Xoolal panneau bii ci ni mu nekk, xam xaalis bi muy yëgle te topp ndigal yoonu yoon wi.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf106",
@@ -1065,7 +1449,11 @@ var PANNEAUX = [
     "nom": "Fin d'interdiction de l'usage de l'avertisseur sonore.",
     "signif": "Fin d'interdiction de l'usage de l'avertisseur sonore.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jeexitalu tere jëfandikoo klaxon.",
+    "woSignif": "Jeexitalu tere jëfandikoo klaxon.",
+    "woExemple": "Seetal panneau bi ak li ko wër, xam xaalis bi muy yëgal te topp ndigal jëfandikoo yoon wi aju ci xaalis boobu.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf107",
@@ -1076,7 +1464,11 @@ var PANNEAUX = [
     "nom": "Entrée d’une zone à vitesse limitée à 30 km/h.",
     "signif": "Entrée d’une zone à vitesse limitée à 30 km/h.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Dugg ci barab bu vitesse bi ñu ko tëral ci 30 km/h.",
+    "woSignif": "Dugg ci barab bu vitesse bi ñu ko tëral ci 30 km/h.",
+    "woExemple": "Seetal panneau bi ak li ko wër, xam xaalis bi muy yëgal te topp ndigal jëfandikoo yoon wi aju ci xaalis boobu.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf108",
@@ -1087,7 +1479,11 @@ var PANNEAUX = [
     "nom": "Sortie d’une zone à vitesse limitée à 30 km/h.",
     "signif": "Sortie d’une zone à vitesse limitée à 30 km/h.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Génn ci barab bu vitesse bi ñu ko tëral ci 30 km/h.",
+    "woSignif": "Génn ci barab bu vitesse bi ñu ko tëral ci 30 km/h.",
+    "woExemple": "Seetal panneau bi ak li ko wër, xam xaalis bi muy yëgal te topp ndigal jëfandikoo yoon wi aju ci xaalis boobu.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf109",
@@ -1098,7 +1494,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules pesant plus de 3 tonnes sur un essieu.",
     "signif": "Accès interdit aux véhicules pesant plus de 3 tonnes sur un essieu.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu dugg bi tere na woto yi seen diis ci benn aks ëpp 3 tonnes.",
+    "woSignif": "Yoonu dugg bi tere na woto yi seen diis ci benn aks ëpp 3 tonnes.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam li muy wax, te topp ndigal gi ci yoonu njiit.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf110",
@@ -1109,7 +1509,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules dont la hauteur, chargement compris, est supérieure à 3,5 mètres.",
     "signif": "Accès interdit aux véhicules dont la hauteur, chargement compris, est supérieure à 3,5 mètres.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu dugg bi tere na woto yi seen kawe, boole ci yeb, ëpp 3,5 mètres.",
+    "woSignif": "Yoonu dugg bi tere na woto yi seen kawe, boole ci yeb, ëpp 3,5 mètres.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam li muy wax, te topp ndigal gi ci yoonu njiit.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf111",
@@ -1120,7 +1524,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules dont le poids total autorisé en charge ou le poids total roulant autorisé excède 5,5 tonnes.",
     "signif": "Accès interdit aux véhicules dont le poids total autorisé en charge ou le poids total roulant autorisé excède 5,5 tonnes.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu dugg bi tere na woto yi diis buñu leen mayee ak yeb, walla seen diis buñu leen mayee ñu doxal ak yeneen woto, ëpp 5,5 tonnes.",
+    "woSignif": "Yoonu dugg bi tere na woto yi diis buñu leen mayee ak yeb, walla seen diis buñu leen mayee ñu doxal ak yeneen woto, ëpp 5,5 tonnes.",
+    "woExemple": "Seetal panneau bii ci li ko wër, xam li muy wax, te topp ndigal gi ci yoonu njiit.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf112",
@@ -1131,7 +1539,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules dont la longueur est supérieure à 10 mètres.",
     "signif": "Accès interdit aux véhicules dont la longueur est supérieure à 10 mètres.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ñu tere duggal woto yu gudd weesu 10 mètres.",
+    "woSignif": "Ñu tere duggal woto yu gudd weesu 10 mètres.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaal bi mu yégle, te topp ndigalu yoonu woto yi aju ci xaal boobu.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf113",
@@ -1142,7 +1554,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules dont la largeur, chargement compris, est supérieure à 3,5 mètres.",
     "signif": "Accès interdit aux véhicules dont la largeur, chargement compris, est supérieure à 3,5 mètres.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ñu tere duggal woto yu yaatu weesu 3,5 mètres, boole yeb bi ci.",
+    "woSignif": "Ñu tere duggal woto yu yaatu weesu 3,5 mètres, boole yeb bi ci.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaal bi mu yégle, te topp ndigalu yoonu woto yi aju ci xaal boobu.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf114",
@@ -1153,7 +1569,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux motocyclettes et motocyclettes légères.",
     "signif": "Accès interdit aux motocyclettes et motocyclettes légères.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ñu tere duggal moto ak moto yu ndaw.",
+    "woSignif": "Ñu tere duggal moto ak moto yu ndaw.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaal bi mu yégle, te topp ndigalu yoonu woto yi aju ci xaal boobu.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf115",
@@ -1164,7 +1584,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules tractant une caravane ou une remorque de plus de 250 kg.",
     "signif": "Accès interdit aux véhicules tractant une caravane ou une remorque de plus de 250 kg.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu dugg tere na oto yi yóbbu caravane walla remorque bu diis ëpp 250 kg.",
+    "woSignif": "Yoonu dugg tere na oto yi yóbbu caravane walla remorque bu diis ëpp 250 kg.",
+    "woExemple": "Seetal bu baax ci pano bii ak li ko wër, xam xaalis bi muy wax, te topp ndigal jëfandikoo yoon bi ci dëgg-dëgg.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf116",
@@ -1175,7 +1599,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules de transport en commun de personnes.",
     "signif": "Accès interdit aux véhicules de transport en commun de personnes.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu dugg tere na oto yu yóbbu nit ñu bari.",
+    "woSignif": "Yoonu dugg tere na oto yu yóbbu nit ñu bari.",
+    "woExemple": "Seetal bu baax ci pano bii ak li ko wër, xam xaalis bi muy wax, te topp ndigal jëfandikoo yoon bi ci dëgg-dëgg.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf117",
@@ -1186,7 +1614,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux cyclomoteurs.",
     "signif": "Accès interdit aux cyclomoteurs.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu dugg tere na siklomotoor yi.",
+    "woSignif": "Yoonu dugg tere na siklomotoor yi.",
+    "woExemple": "Seetal bu baax ci pano bii ak li ko wër, xam xaalis bi muy wax, te topp ndigal jëfandikoo yoon bi ci dëgg-dëgg.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf118",
@@ -1197,7 +1629,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux voitures à bras.",
     "signif": "Accès interdit aux voitures à bras.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggalu woto yu nit di wënde tere na.",
+    "woSignif": "Duggalu woto yu nit di wënde tere na.",
+    "woExemple": "Seetal bu baax nataal bii ak li ko wër, xam xaalis bi mu yégle, te topp ndigalal yoon wi aju ci xaalis boobu.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf119",
@@ -1208,7 +1644,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules à traction animale.",
     "signif": "Accès interdit aux véhicules à traction animale.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggalu woto yu mala di wënde tere na.",
+    "woSignif": "Duggalu woto yu mala di wënde tere na.",
+    "woExemple": "Seetal bu baax nataal bii ak li ko wër, xam xaalis bi mu yégle, te topp ndigalal yoon wi aju ci xaalis boobu.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf120",
@@ -1219,7 +1659,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules agricoles à moteur.",
     "signif": "Accès interdit aux véhicules agricoles à moteur.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggalu woto yu tool yu am mootor tere na.",
+    "woSignif": "Duggalu woto yu tool yu am mootor tere na.",
+    "woExemple": "Seetal bu baax nataal bii ak li ko wër, xam xaalis bi mu yégle, te topp ndigalal yoon wi aju ci xaalis boobu.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf121",
@@ -1230,7 +1674,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux cyclistes.",
     "signif": "Accès interdit aux cyclistes.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Dugg ak vélo tere nañu.",
+    "woSignif": "Dugg ak vélo tere nañu.",
+    "woExemple": "Seetal màndarga bii ci anam wi nekk, xam xaal bi muy yégle, te topp ndigalu doxalin wi aju ci.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf122",
@@ -1241,7 +1689,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux piétons.",
     "signif": "Accès interdit aux piétons.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggal ay doxkat tere nañu.",
+    "woSignif": "Duggal ay doxkat tere nañu.",
+    "woExemple": "Seetal màndarga bii ci anam wi nekk, xam xaal bi muy yégle, te topp ndigalu doxalin wi aju ci.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf123",
@@ -1252,7 +1704,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules de transport de marchandises.",
     "signif": "Accès interdit aux véhicules de transport de marchandises.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Duggal ay oto yu yóbbu yëf tere nañu.",
+    "woSignif": "Duggal ay oto yu yóbbu yëf tere nañu.",
+    "woExemple": "Seetal màndarga bii ci anam wi nekk, xam xaal bi muy yégle, te topp ndigalu doxalin wi aju ci.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf124",
@@ -1263,7 +1719,11 @@ var PANNEAUX = [
     "nom": "Limitation de vitesse.",
     "signif": "Limitation de vitesse.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tëralin gaawaayu woteer.",
+    "woSignif": "Tëralin gaawaayu woteer.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bu mu yégle, te topp ndigalu doxalin wi.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf125",
@@ -1274,7 +1734,11 @@ var PANNEAUX = [
     "nom": "Accès interdit à tous les véhicules à moteur.",
     "signif": "Accès interdit à tous les véhicules à moteur.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Dugg bi tere nañu woteer yépp yu moteur.",
+    "woSignif": "Dugg bi tere nañu woteer yépp yu moteur.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bu mu yégle, te topp ndigalu doxalin wi.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf126",
@@ -1285,7 +1749,11 @@ var PANNEAUX = [
     "nom": "Arrêt au poste de péage.",
     "signif": "Arrêt au poste de péage.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Taxaw ci poste de péage.",
+    "woSignif": "Taxaw ci poste de péage.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bu mu yégle, te topp ndigalu doxalin wi.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf127",
@@ -1296,7 +1764,11 @@ var PANNEAUX = [
     "nom": "Accès interdit aux véhicules à moteur à l’exception des cyclomoteurs.",
     "signif": "Accès interdit aux véhicules à moteur à l’exception des cyclomoteurs.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jàll gi tere na gépp araç bu dox ak moteur, lu dul cyclomoteur yi.",
+    "woSignif": "Jàll gi tere na gépp araç bu dox ak moteur, lu dul cyclomoteur yi.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam xaalad bi mu yégle, te topp ndigal yu aju ci ni ngay doxe.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf128",
@@ -1307,7 +1779,11 @@ var PANNEAUX = [
     "nom": "Arrêt au poste de police.",
     "signif": "Arrêt au poste de police.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Taxaw ci poste de police.",
+    "woSignif": "Taxaw ci poste de police.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam xaalad bi mu yégle, te topp ndigal yu aju ci ni ngay doxe.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf129",
@@ -1318,7 +1794,11 @@ var PANNEAUX = [
     "nom": "Arrêt au poste de gendarmerie.",
     "signif": "Arrêt au poste de gendarmerie.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Taxaw ci poste de gendarmerie.",
+    "woSignif": "Taxaw ci poste de gendarmerie.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam xaalad bi mu yégle, te topp ndigal yu aju ci ni ngay doxe.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf130",
@@ -1329,7 +1809,11 @@ var PANNEAUX = [
     "nom": "Fin d’interdiction aux poids lourds de dépasser les véhicules à moteur autres que ceux à deux roues sans side-car.",
     "signif": "Fin d’interdiction aux poids lourds de dépasser les véhicules à moteur autres que ceux à deux roues sans side-car.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere bi ñu tere kamiyoŋ yu rëy jàll gari yu motor, lu dul moto yu ñaari roue te amul side-car, jeex na.",
+    "woSignif": "Tere bi ñu tere kamiyoŋ yu rëy jàll gari yu motor, lu dul moto yu ñaari roue te amul side-car, jeex na.",
+    "woExemple": "Xoolal pano bi ak li ko wër, xam xaalis bi muy yégle, te topp ndigal bu jëm ci doxalin bi.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf131",
@@ -1340,7 +1824,11 @@ var PANNEAUX = [
     "nom": "Interdiction aux poids lourds de dépasser tous les véhicules à moteur autres que ceux à deux roues sans side-car.",
     "signif": "Interdiction aux poids lourds de dépasser tous les véhicules à moteur autres que ceux à deux roues sans side-car.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na kamiyoŋ yu rëy ñu jàll gari yépp yu motor, lu dul moto yu ñaari roue te amul side-car.",
+    "woSignif": "Tere na kamiyoŋ yu rëy ñu jàll gari yépp yu motor, lu dul moto yu ñaari roue te amul side-car.",
+    "woExemple": "Xoolal pano bi ak li ko wër, xam xaalis bi muy yégle, te topp ndigal bu jëm ci doxalin bi.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf132",
@@ -1351,7 +1839,11 @@ var PANNEAUX = [
     "nom": "Fin d’interdiction de dépasser les véhicules à moteur autres que ceux à deux roues sans side-car.",
     "signif": "Fin d’interdiction de dépasser les véhicules à moteur autres que ceux à deux roues sans side-car.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere bi ñu tere jàll gari yu motor, lu dul moto yu ñaari roue te amul side-car, jeex na.",
+    "woSignif": "Tere bi ñu tere jàll gari yu motor, lu dul moto yu ñaari roue te amul side-car, jeex na.",
+    "woExemple": "Xoolal pano bi ak li ko wër, xam xaalis bi muy yégle, te topp ndigal bu jëm ci doxalin bi.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf133",
@@ -1362,7 +1854,11 @@ var PANNEAUX = [
     "nom": "Interdiction de dépasser tous les véhicules à moteur autres que ceux à deux roues sans side-car.",
     "signif": "Interdiction de dépasser tous les véhicules à moteur autres que ceux à deux roues sans side-car.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na romb mboolem wiisël yu am motor, lu dul moto yu ñaar-wéll te amul side-car.",
+    "woSignif": "Tere na romb mboolem wiisël yu am motor, lu dul moto yu ñaar-wéll te amul side-car.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yëgle te topp ndigalug doxalin bi war.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf134",
@@ -1373,7 +1869,11 @@ var PANNEAUX = [
     "nom": "Interdiction de faire demi-tour sur la route suivie jusqu’à la prochaine intersection incluse.",
     "signif": "Interdiction de faire demi-tour sur la route suivie jusqu’à la prochaine intersection incluse.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na def demi-tour ci yoon wi ngay topp, ba ci carrefour bi ci topp, boole ko.",
+    "woSignif": "Tere na def demi-tour ci yoon wi ngay topp, ba ci carrefour bi ci topp, boole ko.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yëgle te topp ndigalug doxalin bi war.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf135",
@@ -1384,7 +1884,11 @@ var PANNEAUX = [
     "nom": "Interdiction de tourner à droite à la prochaine intersection.",
     "signif": "Interdiction de tourner à droite à la prochaine intersection.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere na nga dönn ci ndeyjoor ci carrefour bi ci topp.",
+    "woSignif": "Tere na nga dönn ci ndeyjoor ci carrefour bi ci topp.",
+    "woExemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yëgle te topp ndigalug doxalin bi war.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf136",
@@ -1395,7 +1899,11 @@ var PANNEAUX = [
     "nom": "Interdiction de tourner à gauche à la prochaine intersection.",
     "signif": "Interdiction de tourner à gauche à la prochaine intersection.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ci jàppante yoon bi ci kanam, tere nañu dönn ci càmmooñ.",
+    "woSignif": "Ci jàppante yoon bi ci kanam, tere nañu dönn ci càmmooñ.",
+    "woExemple": "Seetal màndarga bii ak li ko wër, xam xaalis bi muy yégle, te topp ndigalal yoonu doxalin bi mu aju.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf137",
@@ -1406,7 +1914,11 @@ var PANNEAUX = [
     "nom": "Sens interdit à tout véhicule.",
     "signif": "Sens interdit à tout véhicule.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tere nañu bépp woto a jaar ci yoon wi.",
+    "woSignif": "Tere nañu bépp woto a jaar ci yoon wi.",
+    "woExemple": "Seetal màndarga bii ak li ko wër, xam xaalis bi muy yégle, te topp ndigalal yoonu doxalin bi mu aju.",
+    "woComportement": "Bul def li panneau bi tere; topp yoon wu ñu may."
   },
   {
     "id": "pdf138",
@@ -1417,7 +1929,11 @@ var PANNEAUX = [
     "nom": "Autorise un cycliste à franchir le feu pour aller tout droit.",
     "signif": "Autorise un cycliste à franchir le feu pour aller tout droit.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Màndarga bii may na kawalukaay bu ñuy doxal ak pedal (velo) mu jàll ci feu bi, jëmji ba noppi.",
+    "woSignif": "Màndarga bii may na kawalukaay bu ñuy doxal ak pedal (velo) mu jàll ci feu bi, jëmji ba noppi.",
+    "woExemple": "Seetal màndarga bii ak li ko wër, xam xaalis bi muy yégle, te topp ndigalal yoonu doxalin bi mu aju.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf139",
@@ -1428,7 +1944,11 @@ var PANNEAUX = [
     "nom": "Circulation interdite à tout véhicule dans les deux sens.",
     "signif": "Circulation interdite à tout véhicule dans les deux sens.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Mbooloo gu ñépp ñu wara tëj ci ñaari yoon yi.",
+    "woSignif": "Mbooloo gu ñépp ñu wara tëj ci ñaari yoon yi.",
+    "woExemple": "Xoolal taabal bii ak li ko wër, xam li mu yégle te topp ndigalu doxalin wi mu waral.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf140",
@@ -1439,7 +1959,11 @@ var PANNEAUX = [
     "nom": "Carrefour à sens giratoire.",
     "signif": "Carrefour à sens giratoire.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Junction bu ñuy dawloo ci wet gu sew.",
+    "woSignif": "Junction bu ñuy dawloo ci wet gu sew.",
+    "woExemple": "Xoolal taabal bii ak li ko wër, xam li mu yégle te topp ndigalu doxalin wi mu waral.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf141",
@@ -1450,7 +1974,11 @@ var PANNEAUX = [
     "nom": "Autorise un cycliste à franchir le feu pour s’engager à droite.",
     "signif": "Autorise un cycliste à franchir le feu pour s’engager à droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "May na ab véloŋ ñu jaar ci feŋ bu leer ngir jubbanti ci ndeyjoor.",
+    "woSignif": "May na ab véloŋ ñu jaar ci feŋ bu leer ngir jubbanti ci ndeyjoor.",
+    "woExemple": "Xoolal taabal bii ak li ko wër, xam li mu yégle te topp ndigalu doxalin wi mu waral.",
+    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
   },
   {
     "id": "pdf142",
@@ -1461,7 +1989,11 @@ var PANNEAUX = [
     "nom": "Annonce d’un STOP à 150 m.",
     "signif": "Annonce d’un STOP à 150 m.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yégle STOP ci 150 m.",
+    "woSignif": "Yégle STOP ci 150 m.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigalug yoon wi méngook xaal boobu.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf143",
@@ -1472,7 +2004,11 @@ var PANNEAUX = [
     "nom": "Cédez le passage à l’intersection",
     "signif": "Cédez le passage à l’intersection — signal de position.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Joxal yoon ci intersection bi",
+    "woSignif": "Joxal yoon ci intersection bi — màndarga bu wone fu ñu war a def ko.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigalug yoon wi méngook xaal boobu.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf144",
@@ -1483,7 +2019,11 @@ var PANNEAUX = [
     "nom": "Annonce d’un cédez-le-passage à 150 m.",
     "signif": "Annonce d’un cédez-le-passage à 150 m.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yégle joxal yoon ci 150 m.",
+    "woSignif": "Yégle joxal yoon ci 150 m.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigalug yoon wi méngook xaal boobu.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf145",
@@ -1494,7 +2034,11 @@ var PANNEAUX = [
     "nom": "STOP",
     "signif": "STOP — signal de position.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "STOP",
+    "woSignif": "STOP — màndarga taxaw.",
+    "woExemple": "Seetlu màndarga bii ci li ko wër, xam xaal bi muy wone, te topp ndigaléen gu jëm ci doxalin bi.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf146",
@@ -1505,7 +2049,11 @@ var PANNEAUX = [
     "nom": "Indication du caractère prioritaire d’une route.",
     "signif": "Indication du caractère prioritaire d’une route.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Màndargaal ne yoon wi am na priorite.",
+    "woSignif": "Màndargaal ne yoon wi am na priorite.",
+    "woExemple": "Seetlu màndarga bii ci li ko wër, xam xaal bi muy wone, te topp ndigaléen gu jëm ci doxalin bi.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf147",
@@ -1516,7 +2064,11 @@ var PANNEAUX = [
     "nom": "Intersection avec une route dont les usagers doivent me céder le passage.",
     "signif": "Intersection avec une route dont les usagers doivent me céder le passage.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jokkoo ak yoon wu ñi ci kaw war a may ma jaar.",
+    "woSignif": "Jokkoo ak yoon wu ñi ci kaw war a may ma jaar.",
+    "woExemple": "Seetlu màndarga bii ci li ko wër, xam xaal bi muy wone, te topp ndigaléen gu jëm ci doxalin bi.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf148",
@@ -1527,7 +2079,11 @@ var PANNEAUX = [
     "nom": "Fin du caractère prioritaire d’une route.",
     "signif": "Fin du caractère prioritaire d’une route.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Mujjitu yoonu prioritaire.",
+    "woSignif": "Mujjitu yoonu prioritaire.",
+    "woExemple": "Seetal màndargaal mi ak li nekk ci wetam, xam xaalin bi muy yégle, te topp ndigalu yoonu woto bi ci dëppook xaalin boobu.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf149",
@@ -1538,7 +2094,11 @@ var PANNEAUX = [
     "nom": "Signalisation de position d’un passage à niveau à une seule voie sans barrières ni demi-barrières.",
     "signif": "Signalisation de position d’un passage à niveau à une seule voie sans barrières ni demi-barrières.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Màndargaal buy wone fu passage à niveau bu am benn voie rekk te amul barrières walla demi-barrières nekk.",
+    "woSignif": "Màndargaal buy wone fu passage à niveau bu am benn voie rekk te amul barrières walla demi-barrières nekk.",
+    "woExemple": "Seetal màndargaal mi ak li nekk ci wetam, xam xaalin bi muy yégle, te topp ndigalu yoonu woto bi ci dëppook xaalin boobu.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf150",
@@ -1549,7 +2109,11 @@ var PANNEAUX = [
     "nom": "Intersection où je suis tenu de céder le passage aux véhicules venant de droite.",
     "signif": "Intersection où je suis tenu de céder le passage aux véhicules venant de droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Junction bu ma war a may yoon woto yi jóge ci sama ndeyjoor.",
+    "woSignif": "Junction bu ma war a may yoon woto yi jóge ci sama ndeyjoor.",
+    "woExemple": "Seetal màndargaal mi ak li nekk ci wetam, xam xaalin bi muy yégle, te topp ndigalu yoonu woto bi ci dëppook xaalin boobu.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf151",
@@ -1560,7 +2124,11 @@ var PANNEAUX = [
     "nom": "La voie ferrée que je vais traverser sera électrifiée.",
     "signif": "La voie ferrée que je vais traverser sera électrifiée.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu tren bi ma nar a jàll, elektrisite lañu ko defal.",
+    "woSignif": "Yoonu tren bi ma nar a jàll, elektrisite lañu ko defal.",
+    "woExemple": "Xoolal màndarga bii ci li ko wër, xam xaalis bi mu yégle te topp ndigalal yoon wi jëm ci xaalis boobu.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf152",
@@ -1571,7 +2139,11 @@ var PANNEAUX = [
     "nom": "Passage à niveau muni de demi-barrières à fonctionnement automatique lors du passage des trains.",
     "signif": "Passage à niveau muni de demi-barrières à fonctionnement automatique lors du passage des trains.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Bérab bu yoonu oto ak yoonu tren daje, am barrière-générale yu ñuy doxal ci otomatik bu tren yi di jaar.",
+    "woSignif": "Bérab bu yoonu oto ak yoonu tren daje, am barrière-générale yu ñuy doxal ci otomatik bu tren yi di jaar.",
+    "woExemple": "Xoolal màndarga bii ci li ko wër, xam xaalis bi mu yégle te topp ndigalal yoon wi jëm ci xaalis boobu.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf153",
@@ -1582,7 +2154,11 @@ var PANNEAUX = [
     "nom": "Passage à niveau sans barrières ni demi-barrières.",
     "signif": "Passage à niveau sans barrières ni demi-barrières.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Bérab bu yoonu oto ak yoonu tren daje, te amul barrière walla demi-barrière.",
+    "woSignif": "Bérab bu yoonu oto ak yoonu tren daje, te amul barrière walla demi-barrière.",
+    "woExemple": "Xoolal màndarga bii ci li ko wër, xam xaalis bi mu yégle te topp ndigalal yoon wi jëm ci xaalis boobu.",
+    "woComportement": "Jëfandikoo priorité bi ci ndigal, seetal ñeneen ñi te dox ci kaaraange."
   },
   {
     "id": "pdf154",
@@ -1593,7 +2169,11 @@ var PANNEAUX = [
     "nom": "Traversée d’une aire de danger aérien.",
     "signif": "Traversée d’une aire de danger aérien.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jàll ci barab bu am nguyu ayroplan.",
+    "woSignif": "Jàll ci barab bu am nguyu ayroplan.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li mu di yëgle, te jëfe ni nga war a dox ci yoon.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf155",
@@ -1604,7 +2184,11 @@ var PANNEAUX = [
     "nom": "Débouché de cyclistes venant de droite ou de gauche.",
     "signif": "Débouché de cyclistes venant de droite ou de gauche.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ay vélo di génn ci ndeyjoor walla ci càmmooñ.",
+    "woSignif": "Ay vélo di génn ci ndeyjoor walla ci càmmooñ.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li mu di yëgle, te jëfe ni nga war a dox ci yoon.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf156",
@@ -1615,7 +2199,11 @@ var PANNEAUX = [
     "nom": "Passage à niveau muni de barrières à fonctionnement manuel lors du passage des trains.",
     "signif": "Passage à niveau muni de barrières à fonctionnement manuel lors du passage des trains.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jàllukaay bu raay di jaar, te am ay bariyer yu nit di tëj ak ubbi bu raay yi di jaar.",
+    "woSignif": "Jàllukaay bu raay di jaar, te am ay bariyer yu nit di tëj ak ubbi bu raay yi di jaar.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li mu di yëgle, te jëfe ni nga war a dox ci yoon.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf157",
@@ -1626,7 +2214,11 @@ var PANNEAUX = [
     "nom": "Passage d’animaux sauvages.",
     "signif": "Passage d’animaux sauvages.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Mala yu àll di jaar.",
+    "woSignif": "Mala yu àll di jaar.",
+    "woExemple": "Xoolal màndarga bii ci li mu yem, xam xaal bi muy yégle, te topp ndigalu doxalin bi ko méngal.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf158",
@@ -1637,7 +2229,11 @@ var PANNEAUX = [
     "nom": "Passage de cavaliers.",
     "signif": "Passage de cavaliers.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Nit ñi kaw fas di jaar.",
+    "woSignif": "Nit ñi kaw fas di jaar.",
+    "woExemple": "Xoolal màndarga bii ci li mu yem, xam xaal bi muy yégle, te topp ndigalu doxalin bi ko méngal.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf159",
@@ -1648,7 +2244,11 @@ var PANNEAUX = [
     "nom": "Passage d’animaux domestiques.",
     "signif": "Passage d’animaux domestiques.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Mala yu nit ñi yor di jaar.",
+    "woSignif": "Mala yu nit ñi yor di jaar.",
+    "woExemple": "Xoolal màndarga bii ci li mu yem, xam xaal bi muy yégle, te topp ndigalu doxalin bi ko méngal.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf160",
@@ -1659,7 +2259,11 @@ var PANNEAUX = [
     "nom": "Passage pour piétons.",
     "signif": "Passage pour piétons.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jàllukaay nit ñi.",
+    "woSignif": "Jàllukaay nit ñi.",
+    "woExemple": "Seetal màndarga bii ci li mu wër, xam xaalad bi muy yégle, te topp ndigalum yoonu woto bi ci war.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf161",
@@ -1670,7 +2274,11 @@ var PANNEAUX = [
     "nom": "Endroit fréquenté par les enfants.",
     "signif": "Endroit fréquenté par les enfants.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Barab bu xale yi di faral di nekk.",
+    "woSignif": "Barab bu xale yi di faral di nekk.",
+    "woExemple": "Seetal màndarga bii ci li mu wër, xam xaalad bi muy yégle, te topp ndigalum yoonu woto bi ci war.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf162",
@@ -1681,7 +2289,11 @@ var PANNEAUX = [
     "nom": "Passage d’animaux domestiques.",
     "signif": "Passage d’animaux domestiques.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jàllukaayu mala yu ñu yar.",
+    "woSignif": "Jàllukaayu mala yu ñu yar.",
+    "woExemple": "Seetal màndarga bii ci li mu wër, xam xaalad bi muy yégle, te topp ndigalum yoonu woto bi ci war.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf163",
@@ -1692,7 +2304,11 @@ var PANNEAUX = [
     "nom": "Manche à air.",
     "signif": "Manche à air.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Saaku ngelaw.",
+    "woSignif": "Saaku ngelaw.",
+    "woExemple": "Xoolal panno bii ci li ko wër, xàmmee xaal bu muy yégle, te topp ndigalu doxalin bi ko méngal.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf164",
@@ -1703,7 +2319,11 @@ var PANNEAUX = [
     "nom": "Vent latéral.",
     "signif": "Vent latéral.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ngelaw bu jóge ci wet.",
+    "woSignif": "Ngelaw bu jóge ci wet.",
+    "woExemple": "Xoolal panno bii ci li ko wër, xàmmee xaal bu muy yégle, te topp ndigalu doxalin bi ko méngal.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf165",
@@ -1714,7 +2334,11 @@ var PANNEAUX = [
     "nom": "Annonce de feux tricolores.",
     "signif": "Annonce de feux tricolores.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yégle feux tricolores.",
+    "woSignif": "Yégle feux tricolores.",
+    "woExemple": "Xoolal panno bii ci li ko wër, xàmmee xaal bu muy yégle, te topp ndigalu doxalin bi ko méngal.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf166",
@@ -1725,7 +2349,11 @@ var PANNEAUX = [
     "nom": "Pont mobile.",
     "signif": "Pont mobile.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Pont bu man a yëngu.",
+    "woSignif": "Pont bu man a yëngu.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle, te topp ndigalub yoon wi ko waral.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf167",
@@ -1736,7 +2364,11 @@ var PANNEAUX = [
     "nom": "Circulation dans les deux sens.",
     "signif": "Circulation dans les deux sens.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Doxalin ci ñaari jubluwaay.",
+    "woSignif": "Doxalin ci ñaari jubluwaay.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle, te topp ndigalub yoon wi ko waral.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf168",
@@ -1747,7 +2379,11 @@ var PANNEAUX = [
     "nom": "Risque de chute de pierres ou de présence sur la route de pierres tombées.",
     "signif": "Risque de chute de pierres ou de présence sur la route de pierres tombées.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Risku doj yi di daanu walla doj yu daanu ci yoon.",
+    "woSignif": "Risku doj yi di daanu walla doj yu daanu ci yoon.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle, te topp ndigalub yoon wi ko waral.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf169",
@@ -1758,7 +2394,11 @@ var PANNEAUX = [
     "nom": "Descente dangereuse.",
     "signif": "Descente dangereuse.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Wàcc bu metti.",
+    "woSignif": "Wàcc bu metti.",
+    "woExemple": "Xoolal panneau bi ci li ko wër, xam xaalis bi muy yëgle, te topp yoonu doxalin wi méngoo ak moom.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf170",
@@ -1769,7 +2409,11 @@ var PANNEAUX = [
     "nom": "Ralentisseur de type dos-d’âne.",
     "signif": "Ralentisseur de type dos-d’âne.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ralentisseur bu mel ni dos-d’âne.",
+    "woSignif": "Ralentisseur bu mel ni dos-d’âne.",
+    "woExemple": "Xoolal panneau bi ci li ko wër, xam xaalis bi muy yëgle, te topp yoonu doxalin wi méngoo ak moom.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf171",
@@ -1780,7 +2424,11 @@ var PANNEAUX = [
     "nom": "Cassis ou dos-d’âne.",
     "signif": "Cassis ou dos-d’âne.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Cassis walla dos-d’âne.",
+    "woSignif": "Cassis walla dos-d’âne.",
+    "woExemple": "Xoolal panneau bi ci li ko wër, xam xaalis bi muy yëgle, te topp yoonu doxalin wi méngoo ak moom.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf172",
@@ -1791,7 +2439,11 @@ var PANNEAUX = [
     "nom": "Chaussée particulièrement glissante.",
     "signif": "Chaussée particulièrement glissante.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon wi lëng na lool.",
+    "woSignif": "Yoon wi lëng na lool.",
+    "woExemple": "Xoolal màndarga bii ci li ko wër, xam xaalad bi muy yégle, te topp ndigalu doxalin wi ci xaalad boobu.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf173",
@@ -1802,7 +2454,11 @@ var PANNEAUX = [
     "nom": "Débouché sur un quai ou une berge.",
     "signif": "Débouché sur un quai ou une berge.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon wi jëm ci teeru gaal walla wet dex.",
+    "woSignif": "Yoon wi jëm ci teeru gaal walla wet dex.",
+    "woExemple": "Xoolal màndarga bii ci li ko wër, xam xaalad bi muy yégle, te topp ndigalu doxalin wi ci xaalad boobu.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf174",
@@ -1813,7 +2469,11 @@ var PANNEAUX = [
     "nom": "Chaussée rétrécie par la droite.",
     "signif": "Chaussée rétrécie par la droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon wi dafa wàññi ci ndeyjoor.",
+    "woSignif": "Yoon wi dafa wàññi ci ndeyjoor.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle, te topp ndigalu doxalin bi war.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf175",
@@ -1824,7 +2484,11 @@ var PANNEAUX = [
     "nom": "Chaussée rétrécie.",
     "signif": "Chaussée rétrécie.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon wi daj na.",
+    "woSignif": "Yoon wi daj na.",
+    "woExemple": "Seetal bii panneau ci li mu aju, xam li mu yëgle te topp ndigalal yoon bi ci dëkk.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf176",
@@ -1835,7 +2499,11 @@ var PANNEAUX = [
     "nom": "Succession de virages dont le premier est à gauche.",
     "signif": "Succession de virages dont le premier est à gauche.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Tàq-tàq yu bari, bi njëkk di jubbanti ci càmmooñ.",
+    "woSignif": "Tàq-tàq yu bari, bi njëkk di jubbanti ci càmmooñ.",
+    "woExemple": "Seetal bii panneau ci li mu aju, xam li mu yëgle te topp ndigalal yoon bi ci dëkk.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf177",
@@ -1846,7 +2514,11 @@ var PANNEAUX = [
     "nom": "Chaussée rétrécie par la gauche.",
     "signif": "Chaussée rétrécie par la gauche.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoon wi daj na ci càmmooñ.",
+    "woSignif": "Yoon wi daj na ci càmmooñ.",
+    "woExemple": "Seetal bii panneau ci li mu aju, xam li mu yëgle te topp ndigalal yoon bi ci dëkk.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf178",
@@ -1857,7 +2529,11 @@ var PANNEAUX = [
     "nom": "Virage à gauche.",
     "signif": "Virage à gauche.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu wi di wër ci càmmooñ.",
+    "woSignif": "Yoonu wi di wër ci càmmooñ.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaalin bi muy yégle, te topp sàrti doxal gi aju ci moom.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf179",
@@ -1868,7 +2544,11 @@ var PANNEAUX = [
     "nom": "Virage à droite.",
     "signif": "Virage à droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Yoonu wi di wër ci ndeyjoor.",
+    "woSignif": "Yoonu wi di wër ci ndeyjoor.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaalin bi muy yégle, te topp sàrti doxal gi aju ci moom.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf180",
@@ -1879,7 +2559,11 @@ var PANNEAUX = [
     "nom": "Danger non précisé.",
     "signif": "Danger non précisé.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Jafe-jafe bu ñu leerul.",
+    "woSignif": "Jafe-jafe bu ñu leerul.",
+    "woExemple": "Xoolal panneau bii ci li ko wër, xam xaalin bi muy yégle, te topp sàrti doxal gi aju ci moom.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf181",
@@ -1890,7 +2574,11 @@ var PANNEAUX = [
     "nom": "Succession de virages dont le premier est à droite.",
     "signif": "Succession de virages dont le premier est à droite.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
-    "verified": false
+    "verified": false,
+    "woNom": "Ay wëccu-wëccu yu toppante, bu njëkk bi di jàll ci ndijoor.",
+    "woSignif": "Ay wëccu-wëccu yu toppante, bu njëkk bi di jàll ci ndijoor.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, ràññee xaal bi mu yégle, te jëfe ndigalu doxalin bi aju ci xaal boobu.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf182",
@@ -1903,7 +2591,11 @@ var PANNEAUX = [
     "comportement": "S’arrêter avant le passage à niveau et ne pas franchir les demi-barrières lorsque le feu rouge clignote et que la sonnerie fonctionne.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "erreur": "Ne pas franchir les demi-barrières ni s’engager lorsque le feu rouge clignote et que la sonnerie fonctionne.",
-    "verified": false
+    "verified": false,
+    "woNom": "Demi-barrières yi otomatik dañu tëj. Feu rouge bi di tàq-tàq ak soneri bi dañuy dox.",
+    "woSignif": "Demi-barrières yi otomatik dañu tëj. Feu rouge bi di tàq-tàq ak soneri bi dañuy dox.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, ràññee xaal bi mu yégle, te jëfe ndigalu doxalin bi aju ci xaal boobu.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf183",
@@ -1916,7 +2608,11 @@ var PANNEAUX = [
     "comportement": "Ralentir et rester particulièrement attentif à l’approche du passage à niveau annoncé.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "erreur": "Ne pas considérer ces balises comme une autorisation de franchir le passage sans contrôler la situation.",
-    "verified": false
+    "verified": false,
+    "woNom": "Baliz yu yégle bérab bu yoon wi ak raay bi daje.",
+    "woSignif": "Baliz yu yégle bérab bu yoon wi ak raay bi daje.",
+    "woExemple": "Xoolal panneau bii ak li ko wër, ràññee xaal bi mu yégle, te jëfe ndigalu doxalin bi aju ci xaal boobu.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf184",
@@ -1929,7 +2625,11 @@ var PANNEAUX = [
     "comportement": "Ralentir, observer attentivement le passage et vérifier qu’aucun train n’approche sur les différentes voies avant de traverser.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "erreur": "Ne pas regarder une seule voie puis s’engager immédiatement : plusieurs voies peuvent être concernées.",
-    "verified": false
+    "verified": false,
+    "woNom": "Màndargal bérab bi yoonu oto ak yoonu tren yi jaar ci benn taxawaay, amul barrières walla demi-barrières, te yoonu tren yi bari.",
+    "woSignif": "Màndargal bérab bi yoonu oto ak yoonu tren yi jaar ci benn taxawaay, amul barrières walla demi-barrières, te yoonu tren yi bari.",
+    "woExemple": "Xoolal màndarga bii ci ni mu nekk, xam xaal bi mu yégle, te topp ndigal bu aju ci ni ngay dawal.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   },
   {
     "id": "pdf185",
@@ -1942,6 +2642,10 @@ var PANNEAUX = [
     "comportement": "Ralentir, observer la signalisation lumineuse et sonore et ne traverser que lorsque le franchissement est autorisé et sûr.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "erreur": "Ne pas franchir le passage si la signalisation automatique indique un danger ou interdit le passage.",
-    "verified": false
+    "verified": false,
+    "woNom": "Màndargal bérab bi yoonu oto ak benn yoonu tren jaar ci benn taxawaay, amul barrières walla demi-barrières, te am na màndargal automatique bu leer te di jolli baat.",
+    "woSignif": "Màndargal bérab bi yoonu oto ak benn yoonu tren jaar ci benn taxawaay, amul barrières walla demi-barrières, te am na màndargal automatique bu leer te di jolli baat.",
+    "woExemple": "Xoolal màndarga bii ci ni mu nekk, xam xaal bi mu yégle, te topp ndigal bu aju ci ni ngay dawal.",
+    "woComportement": "Wàññi sa gaawte, seetal njàqare bi te waajal a taxaw su ko soxla."
   }
 ];

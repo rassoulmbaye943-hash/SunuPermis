@@ -69,17 +69,21 @@ var SPExam = (function(){
 
   function renderQuestion(){
     var q = state.questions[state.i];
+    var wo = typeof spGetLang==='function' && spGetLang()==='wo';
+    var questionText = wo && q.woQ ? q.woQ : q.q;
+    var answerTexts = wo && q.woRep ? q.woRep : q.rep;
     var chosen = state.answers[state.i];
     var marked = state.marked[state.i];
     var box = document.getElementById('examQuestion');
     box.innerHTML =
       '<div class="quiz-card">'+
       '<div class="quiz-question-head"><span class="badge badge-accent">'+q.theme+'</span><button class="mark-question" id="examMark" type="button">'+(marked?'★ À revoir':'☆ Marquer à revoir')+'</button></div>'+
-      '<h3 class="quiz-title">Question '+(state.i+1)+'. '+q.q+'</h3>'+
+      '<h3 class="quiz-title">Question '+(state.i+1)+'. '+questionText+'</h3>'+
       
       '<ul class="answer-list">'+q.shuffled.map(function(a,i){
         var sel = chosen===a.idx ? ' style="border-color:var(--primary);background:var(--surface-2);"' : '';
-        return '<li><button data-idx="'+a.idx+'"'+sel+'><span class="answer-letter">'+String.fromCharCode(65+i)+'</span><span>'+a.text+'</span></button></li>';
+        var answerText = answerTexts[a.idx] || a.text;
+        return '<li><button data-idx="'+a.idx+'"'+sel+'><span class="answer-letter">'+String.fromCharCode(65+i)+'</span><span>'+answerText+'</span></button></li>';
       }).join('')+'</ul>'+
       '<div class="quiz-nav">'+
         '<button class="btn btn-outline btn-sm" id="examPrev" '+(state.i===0?'disabled':'')+'>← Précédente</button>'+
@@ -146,5 +150,11 @@ var SPExam = (function(){
     });
   }
 
-  return { buildExam: buildExam };
+  function refresh(){
+    if(!state.started || state.finished) return;
+    renderGrid();
+    renderQuestion();
+  }
+  document.addEventListener('sp:language-changed', refresh);
+  return { buildExam: buildExam, refresh: refresh };
 })();

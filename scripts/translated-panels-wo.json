@@ -1,0 +1,1234 @@
+[
+  {
+    "index": 0,
+    "code": "SIG-001",
+    "nom": "Génnukaay ci autoroute.",
+    "signif": "Génnukaay ci autoroute.",
+    "exemple": "Xoolal panneau bii ci xaalatu yoon wi, xam xaalat bi muy yégle te topp ndigalum dawal bi mu aju."
+  },
+  {
+    "index": 1,
+    "code": "SIG-002",
+    "nom": "Duggukaay ci autoroute.",
+    "signif": "Duggukaay ci autoroute.",
+    "exemple": "Xoolal panneau bii ci xaalatu yoon wi, xam xaalat bi muy yégle te topp ndigalum dawal bi mu aju."
+  },
+  {
+    "index": 2,
+    "code": "SIG-003",
+    "nom": "Jeexitalu voie verte.",
+    "signif": "Jeexitalu voie verte.",
+    "exemple": "Xoolal panneau bii ci xaalatu yoon wi, xam xaalat bi muy yégle te topp ndigalum dawal bi mu aju."
+  },
+  {
+    "index": 3,
+    "code": "SIG-004",
+    "nom": "Yoonu vert.",
+    "signif": "Yoonu vert.",
+    "exemple": "Seetal panneau bii ci ni mu tege, xam li mu di yégle te topp ndigalug doxalin gi ko aju."
+  },
+  {
+    "index": 4,
+    "code": "SIG-005",
+    "nom": "MS Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "signif": "MS Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "exemple": "Seetal panneau bii ci ni mu tege, xam li mu di yégle te topp ndigalug doxalin gi ko aju."
+  },
+  {
+    "index": 5,
+    "code": "SIG-006",
+    "nom": "Yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "signif": "Yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "exemple": "Seetal panneau bii ci ni mu tege, xam li mu di yégle te topp ndigalug doxalin gi ko aju."
+  },
+  {
+    "index": 6,
+    "code": "SIG-007",
+    "nom": "KL p Barab bu doxandéem yi rekk.",
+    "signif": "KL p Barab bu doxandéem yi rekk.",
+    "exemple": "Seetal panneau bi ci li ko wër, xam xaalis bi muy yëgle te topp ndigalum yoon wi aju ci moom."
+  },
+  {
+    "index": 7,
+    "code": "SIG-008",
+    "nom": "Jeexitalu barab bu doxandéem yi rekk.",
+    "signif": "Jeexitalu barab bu doxandéem yi rekk.",
+    "exemple": "Seetal panneau bi ci li ko wër, xam xaalis bi muy yëgle te topp ndigalum yoon wi aju ci moom."
+  },
+  {
+    "index": 8,
+    "code": "SIG-009",
+    "nom": "Génnukaayu tunnel.",
+    "signif": "Génnukaayu tunnel.",
+    "exemple": "Seetal panneau bi ci li ko wër, xam xaalis bi muy yëgle te topp ndigalum yoon wi aju ci moom."
+  },
+  {
+    "index": 9,
+    "code": "SIG-010",
+    "nom": "Fu tunel bi di tàmbalee, fa tere na ñu dellu gannaaw, taxaw walla bàyyi oto bi, lu dul ci barab yi ñu jagleel taxawaay bu gaaw. Dañu war itam a taal feux de croisement.",
+    "signif": "Fu tunel bi di tàmbalee, fa tere na ñu dellu gannaaw, taxaw walla bàyyi oto bi, lu dul ci barab yi ñu jagleel taxawaay bu gaaw. Dañu war itam a taal feux de croisement.",
+    "exemple": "Seetal pano bii ak li ko wër, xam li mu di yégle, te jëfe ndigalum doxalin bi mu aju ci."
+  },
+  {
+    "index": 10,
+    "code": "SIG-011",
+    "nom": "Yoon wu dugg ci moom am ay sart.",
+    "signif": "Yoon wu dugg ci moom am ay sart.",
+    "exemple": "Seetal pano bii ak li ko wër, xam li mu di yégle, te jëfe ndigalum doxalin bi mu aju ci."
+  },
+  {
+    "index": 11,
+    "code": "SIG-012",
+    "nom": "v Jeexitalu yoon wu dugg ci moom am ay sart.",
+    "signif": "v Jeexitalu yoon wu dugg ci moom am ay sart.",
+    "exemple": "Seetal pano bii ak li ko wër, xam li mu di yégle, te jëfe ndigalum doxalin bi mu aju ci."
+  },
+  {
+    "index": 12,
+    "code": "SIG-013",
+    "nom": "Fey ci abonemaŋ.",
+    "signif": "Fey ci abonemaŋ.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam xaal bi muy yëgle, te topp ndigalum doxalin bi aju ci."
+  },
+  {
+    "index": 13,
+    "code": "SIG-014",
+    "nom": "Fey bu otomatik ak kart bankeer walla kart accréditive.",
+    "signif": "Fey bu otomatik ak kart bankeer walla kart accréditive.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam xaal bi muy yëgle, te topp ndigalum doxalin bi aju ci."
+  },
+  {
+    "index": 14,
+    "code": "SIG-015",
+    "nom": "Fey bu otomatik ak xaalis yu ndaw ak xaalis yu kawe.",
+    "signif": "Fey bu otomatik ak xaalis yu ndaw ak xaalis yu kawe.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam xaal bi muy yëgle, te topp ndigalum doxalin bi aju ci."
+  },
+  {
+    "index": 15,
+    "code": "SIG-016",
+    "nom": "Feyug péage ci liggéeykat bi.",
+    "signif": "Feyug péage ci liggéeykat bi.",
+    "exemple": "Seetal tegtal bii ci anam wi mu nekk, xam xaal wi mu yégle, te topp ndigalum doxalin bi mu waral."
+  },
+  {
+    "index": 16,
+    "code": "SIG-017",
+    "nom": "Tegtal bu njëkk ci feyug péage.",
+    "signif": "Tegtal bu njëkk ci feyug péage.",
+    "exemple": "Seetal tegtal bii ci anam wi mu nekk, xam xaal wi mu yégle, te topp ndigalum doxalin bi mu waral."
+  },
+  {
+    "index": 17,
+    "code": "SIG-018",
+    "nom": "Yoon wu am péage 1500 m — tegtal bu njëkk ci tambali yoonu péage.",
+    "signif": "Yoon wu am péage 1500 m — tegtal bu njëkk ci tambali yoonu péage.",
+    "exemple": "Seetal tegtal bii ci anam wi mu nekk, xam xaal wi mu yégle, te topp ndigalum doxalin bi mu waral."
+  },
+  {
+    "index": 18,
+    "code": "SIG-019",
+    "nom": "Wàll wu yoon wi am 3 voies yu ñu jagleel.",
+    "signif": "Wàll wu yoon wi am 3 voies yu ñu jagleel.",
+    "exemple": "Seetal panneau bii ci li mu nekke, xam xaalad bi mu yégle, te jëfe ndigalum doxalin bi aju ci moom."
+  },
+  {
+    "index": 19,
+    "code": "SIG-020",
+    "nom": "Jeexitalu voie buñuy jaar ngir rawante, ci yoon wu am ñetti voies yu ñu jagleel.",
+    "signif": "Jeexitalu voie buñuy jaar ngir rawante, ci yoon wu am ñetti voies yu ñu jagleel.",
+    "exemple": "Seetal panneau bii ci li mu nekke, xam xaalad bi mu yégle, te jëfe ndigalum doxalin bi aju ci moom."
+  },
+  {
+    "index": 20,
+    "code": "SIG-021",
+    "nom": "Voie buñuy jaar ngir rawante, ci yoon wu am 3 voies yu ñu jagleel.",
+    "signif": "Voie buñuy jaar ngir rawante, ci yoon wu am 3 voies yu ñu jagleel.",
+    "exemple": "Seetal panneau bii ci li mu nekke, xam xaalad bi mu yégle, te jëfe ndigalum doxalin bi aju ci moom."
+  },
+  {
+    "index": 21,
+    "code": "SIG-022",
+    "nom": "Avèrtisma bu njëkk ci ab yoon wu ñu mën a dépasse walla ci benn wàll bu yoon wi am ay chaussées yu séparate.",
+    "signif": "Avèrtisma bu njëkk ci ab yoon wu ñu mën a dépasse walla ci benn wàll bu yoon wi am ay chaussées yu séparate.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yégle te topp ndigalu doxalin bi aju ci xaalis boobu."
+  },
+  {
+    "index": 22,
+    "code": "SIG-023",
+    "nom": "Wàññi limu yoon yi ci yoon wu am ay chaussées yu séparate.",
+    "signif": "Wàññi limu yoon yi ci yoon wu am ay chaussées yu séparate.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yégle te topp ndigalu doxalin bi aju ci xaalis boobu."
+  },
+  {
+    "index": 23,
+    "code": "SIG-024",
+    "nom": "Faatali limi gaawug dox ci autoroute.",
+    "signif": "Faatali limi gaawug dox ci autoroute.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yégle te topp ndigalu doxalin bi aju ci xaalis boobu."
+  },
+  {
+    "index": 24,
+    "code": "SIG-025",
+    "nom": "Yoonu mucc bi nekk ci ndeyjoor.",
+    "signif": "Yoonu mucc bi nekk ci ndeyjoor.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaalin wi mu yégle, te topp ndigalu doxalin wi méngook xaalin woowu."
+  },
+  {
+    "index": 25,
+    "code": "SIG-026",
+    "nom": "Yoonu ndeyjoor bi jagleel nañu ko jëfandikookat yi bëgg tëb ci ndeyjoor.",
+    "signif": "Yoonu ndeyjoor bi jagleel nañu ko jëfandikookat yi bëgg tëb ci ndeyjoor.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaalin wi mu yégle, te topp ndigalu doxalin wi méngook xaalin woowu."
+  },
+  {
+    "index": 26,
+    "code": "SIG-027",
+    "nom": "Anam yu wuute yu doxalin ci yoon wi walla ci yoonu jàllale bi.",
+    "signif": "Anam yu wuute yu doxalin ci yoon wi walla ci yoonu jàllale bi.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaalin wi mu yégle, te topp ndigalu doxalin wi méngook xaalin woowu."
+  },
+  {
+    "index": 27,
+    "code": "SIG-028",
+    "nom": "Yoonu oto bi yéeg na (ralentisseur).",
+    "signif": "Yoonu oto bi yéeg na (ralentisseur).",
+    "exemple": "Seetal panneau bii ak li ko wër, xam li mu lay yëgal te topp ndigal biy aju ci ni ngay doxal."
+  },
+  {
+    "index": 28,
+    "code": "SIG-029",
+    "nom": "Yoonu jëmmal gi jagleel nañu ko autobus yi.",
+    "signif": "Yoonu jëmmal gi jagleel nañu ko autobus yi.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam li mu lay yëgal te topp ndigal biy aju ci ni ngay doxal."
+  },
+  {
+    "index": 29,
+    "code": "SIG-030",
+    "nom": "K Bérab bi ñu jagleel doxandéem yi ngir jaar.",
+    "signif": "K Bérab bi ñu jagleel doxandéem yi ngir jaar.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam li mu lay yëgal te topp ndigal biy aju ci ni ngay doxal."
+  },
+  {
+    "index": 30,
+    "code": "SIG-031",
+    "nom": "Yégle bu njëkk ci yoonu jeex.",
+    "signif": "Yégle bu njëkk ci yoonu jeex.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaalad bi mu yégle, te topp ndigal jëfandikoo yoon wi njëkk."
+  },
+  {
+    "index": 31,
+    "code": "SIG-032",
+    "nom": "Yoonu jeex bu am bunt génn ñeel doxandéem ak ñi waral vélo.",
+    "signif": "Yoonu jeex bu am bunt génn ñeel doxandéem ak ñi waral vélo.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaalad bi mu yégle, te topp ndigal jëfandikoo yoon wi njëkk."
+  },
+  {
+    "index": 32,
+    "code": "SIG-033",
+    "nom": "Sa am na ngëneel ci kaw ñi jóge ci sa kanam.",
+    "signif": "Sa am na ngëneel ci kaw ñi jóge ci sa kanam.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaalad bi mu yégle, te topp ndigal jëfandikoo yoon wi njëkk."
+  },
+  {
+    "index": 33,
+    "code": "SIG-034",
+    "nom": "Yoonu jaarewul.",
+    "signif": "Yoonu jaarewul.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp sàrtu daan bi méngoo ak moom."
+  },
+  {
+    "index": 34,
+    "code": "SIG-035",
+    "nom": "Yoonu benn wet.",
+    "signif": "Yoonu benn wet.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp sàrtu daan bi méngoo ak moom."
+  },
+  {
+    "index": 35,
+    "code": "SIG-036",
+    "nom": "Yoonu jaarewul, waaye nit ñi dox man nañu génne ci beneen wet.",
+    "signif": "Yoonu jaarewul, waaye nit ñi dox man nañu génne ci beneen wet.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp sàrtu daan bi méngoo ak moom."
+  },
+  {
+    "index": 36,
+    "code": "SIG-037",
+    "nom": "Era, barabu taxawaayu bas.",
+    "signif": "Era, barabu taxawaayu bas.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam xaal bi mu yégle, te jëfe ndigalu yoon wi tollook."
+  },
+  {
+    "index": 37,
+    "code": "SIG-038",
+    "nom": "Barab bu ñu taxawalee bu xaalis amee.",
+    "signif": "Barab bu ñu taxawalee bu xaalis amee.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam xaal bi mu yégle, te jëfe ndigalu yoon wi tollook."
+  },
+  {
+    "index": 38,
+    "code": "SIG-039",
+    "nom": "Jeexitalu gaawaay bi ñu digle.",
+    "signif": "Jeexitalu gaawaay bi ñu digle.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam xaal bi mu yégle, te jëfe ndigalu yoon wi tollook."
+  },
+  {
+    "index": 39,
+    "code": "SIG-040",
+    "nom": "TAXIS Bérabu taxi.",
+    "signif": "TAXIS Bérabu taxi.",
+    "exemple": "Xoolal taabal bii ci li ko wër, xam xaalad bi muy yëgle, te topp ndigalum yoonu woto bi aju ci."
+  },
+  {
+    "index": 40,
+    "code": "SIG-041",
+    "nom": "Gaawaayu ñu digle.",
+    "signif": "Gaawaayu ñu digle.",
+    "exemple": "Xoolal taabal bii ci li ko wër, xam xaalad bi muy yëgle, te topp ndigalum yoonu woto bi aju ci."
+  },
+  {
+    "index": 41,
+    "code": "SIG-042",
+    "nom": "Moytu safara",
+    "signif": "Moytu safara — am na risku taal.",
+    "exemple": "Xoolal taabal bii ci li ko wër, xam xaalad bi muy yëgle, te topp ndigalum yoonu woto bi aju ci."
+  },
+  {
+    "index": 42,
+    "code": "SIG-043",
+    "nom": "Barab bu ñuy fey ngir taxawal oto.",
+    "signif": "Barab bu ñuy fey ngir taxawal oto.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaalis bu mu yégle, te topp ndigalu yoonu nijaay bi ko yelloo."
+  },
+  {
+    "index": 43,
+    "code": "SIG-044",
+    "nom": "Barab bu ñu man a taxawalee oto te amul fey, waaye diir bi yam na, te disque lañuy seetale.",
+    "signif": "Barab bu ñu man a taxawalee oto te amul fey, waaye diir bi yam na, te disque lañuy seetale.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaalis bu mu yégle, te topp ndigalu yoonu nijaay bi ko yelloo."
+  },
+  {
+    "index": 44,
+    "code": "SIG-045",
+    "nom": "Barabu séddoo oto.",
+    "signif": "Barabu séddoo oto.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaalis bu mu yégle, te topp ndigalu yoonu nijaay bi ko yelloo."
+  },
+  {
+    "index": 45,
+    "code": "SIG-046",
+    "nom": "Bérab bu ñu waajal ngir taxawale oto yi te amul fay, ci diir bu mat 1h30, ñu di saytu ko ak disque.",
+    "signif": "Bérab bu ñu waajal ngir taxawale oto yi te amul fay, ci diir bu mat 1h30, ñu di saytu ko ak disque.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigal gu jëm ci doxalin bi."
+  },
+  {
+    "index": 46,
+    "code": "SIG-047",
+    "nom": "Jeexitalu warug tàkkal feux yi.",
+    "signif": "Jeexitalu warug tàkkal feux yi.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigal gu jëm ci doxalin bi."
+  },
+  {
+    "index": 47,
+    "code": "SIG-048",
+    "nom": "War nga tàkkal feux yi.",
+    "signif": "War nga tàkkal feux yi.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigal gu jëm ci doxalin bi."
+  },
+  {
+    "index": 48,
+    "code": "SIG-049",
+    "nom": "Barab bu ñu waajal ngir taxawal oto.",
+    "signif": "Barab bu ñu waajal ngir taxawal oto.",
+    "exemple": "Xoolal tanda bii ci li ko wër, xam li muy yëgle te topp ndigalu yoon bi mu aju ci mbir mi."
+  },
+  {
+    "index": 49,
+    "code": "SIG-050",
+    "nom": "Fur Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis...).",
+    "signif": "Fur Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis...).",
+    "exemple": "Xoolal tanda bii ci li ko wër, xam li muy yëgle te topp ndigalu yoon bi mu aju ci mbir mi."
+  },
+  {
+    "index": 50,
+    "code": "SIG-051",
+    "nom": "Jeexitalu ndigalu gaawanté bu néew lu war.",
+    "signif": "Jeexitalu ndigalu gaawanté bu néew lu war.",
+    "exemple": "Xoolal tanda bii ci li ko wër, xam li muy yëgle te topp ndigalu yoon bi mu aju ci mbir mi."
+  },
+  {
+    "index": 51,
+    "code": "SIG-052",
+    "nom": "Gaawugaan gu néew gi war.",
+    "signif": "Gaawugaan gu néew gi war.",
+    "exemple": "Seetal nataal bii ci li ko wër, xam li muy yégle te topp ndigalal jaarukaay bi ci dëppoo ak moom."
+  },
+  {
+    "index": 52,
+    "code": "SIG-053",
+    "nom": "Jeexitalu yoonu ñeel otoy yóbbu nit ñu bare ci transport régulier (autobus...).",
+    "signif": "Jeexitalu yoonu ñeel otoy yóbbu nit ñu bare ci transport régulier (autobus...).",
+    "exemple": "Seetal nataal bii ci li ko wër, xam li muy yégle te topp ndigalal jaarukaay bi ci dëppoo ak moom."
+  },
+  {
+    "index": 53,
+    "code": "SIG-054",
+    "nom": "Jeexitalu yoonu war ci ñi war fas.",
+    "signif": "Jeexitalu yoonu war ci ñi war fas.",
+    "exemple": "Seetal nataal bii ci li ko wër, xam li muy yégle te topp ndigalal jaarukaay bi ci dëppoo ak moom."
+  },
+  {
+    "index": 54,
+    "code": "SIG-055",
+    "nom": "Yoonu ñi kaw fas yi ñu wara jëfandikoo.",
+    "signif": "Yoonu ñi kaw fas yi ñu wara jëfandikoo.",
+    "exemple": "Seetal panneau bii ci anam bi mu nekk, xam xaalab bi mu yégle, te jëfe ndigal dëkkandoo bi ko waral."
+  },
+  {
+    "index": 55,
+    "code": "SIG-056",
+    "nom": "Yoonu doxkat yi ñu wara jëfandikoo.",
+    "signif": "Yoonu doxkat yi ñu wara jëfandikoo.",
+    "exemple": "Seetal panneau bii ci anam bi mu nekk, xam xaalab bi mu yégle, te jëfe ndigal dëkkandoo bi ko waral."
+  },
+  {
+    "index": 56,
+    "code": "SIG-057",
+    "nom": "Jeexitalu yoonu doxkat yi ñu wara jëfandikoo.",
+    "signif": "Jeexitalu yoonu doxkat yi ñu wara jëfandikoo.",
+    "exemple": "Seetal panneau bii ci anam bi mu nekk, xam xaalab bi mu yégle, te jëfe ndigal dëkkandoo bi ko waral."
+  },
+  {
+    "index": 57,
+    "code": "SIG-058",
+    "nom": "Jeexitalu yoonu walla bëndu yoon bi ñu war a jëfandikoo ngir vélo yi amul side-car walla remorque.",
+    "signif": "Jeexitalu yoonu walla bëndu yoon bi ñu war a jëfandikoo ngir vélo yi amul side-car walla remorque.",
+    "exemple": "Xoolal panneau bi ak li ko wër, xam xaalis bi muy yégle te topp ndigal bi aju ci ni ngay doxale."
+  },
+  {
+    "index": 58,
+    "code": "SIG-059",
+    "nom": "Yoonu walla bëndu yoon bi vélo yi amul side-car walla remorque war a jëfandikoo.",
+    "signif": "Yoonu walla bëndu yoon bi vélo yi amul side-car walla remorque war a jëfandikoo.",
+    "exemple": "Xoolal panneau bi ak li ko wër, xam xaalis bi muy yégle te topp ndigal bi aju ci ni ngay doxale."
+  },
+  {
+    "index": 59,
+    "code": "SIG-060",
+    "nom": "Ci nattukaay bi ñëw, war nga jublu ci ndeyjoor walla càmmooñ.",
+    "signif": "Ci nattukaay bi ñëw, war nga jublu ci ndeyjoor walla càmmooñ.",
+    "exemple": "Xoolal panneau bi ak li ko wër, xam xaalis bi muy yégle te topp ndigal bi aju ci ni ngay doxale."
+  },
+  {
+    "index": 60,
+    "code": "SIG-061",
+    "nom": "Yoon yi war a jële ci jàkkaarlo bi ci topp: jëm kanam walla cammooñ.",
+    "signif": "Yoon yi war a jële ci jàkkaarlo bi ci topp: jëm kanam walla cammooñ.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaalis bi muy yëgal, te topp ndigal li aju ci ni ñuy doxale."
+  },
+  {
+    "index": 61,
+    "code": "SIG-062",
+    "nom": "Yoon yi war a jële ci jàkkaarlo bi ci topp: jëm kanam walla ndijoor.",
+    "signif": "Yoon yi war a jële ci jàkkaarlo bi ci topp: jëm kanam walla ndijoor.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaalis bi muy yëgal, te topp ndigal li aju ci ni ñuy doxale."
+  },
+  {
+    "index": 62,
+    "code": "SIG-063",
+    "nom": "Yoon bi war a jële ci jàkkaarlo bi ci topp: cammooñ.",
+    "signif": "Yoon bi war a jële ci jàkkaarlo bi ci topp: cammooñ.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaalis bi muy yëgal, te topp ndigal li aju ci ni ñuy doxale."
+  },
+  {
+    "index": 63,
+    "code": "SIG-064",
+    "nom": "Waral nga jubbanti ci ndeyjoor ci rond-point bi ci kanam.",
+    "signif": "Waral nga jubbanti ci ndeyjoor ci rond-point bi ci kanam.",
+    "exemple": "Xoolal pano bii ak li ko wër, xam xaalis bi mu yégle, te topp yoonu doxalin wi ko waral."
+  },
+  {
+    "index": 64,
+    "code": "SIG-065",
+    "nom": "Waral nga jëm ci kanam ci rond-point bi ci kanam.",
+    "signif": "Waral nga jëm ci kanam ci rond-point bi ci kanam.",
+    "exemple": "Xoolal pano bii ak li ko wër, xam xaalis bi mu yégle, te topp yoonu doxalin wi ko waral."
+  },
+  {
+    "index": 65,
+    "code": "SIG-066",
+    "nom": "Waral nga jaar ci wetu càmmooñ.",
+    "signif": "Waral nga jaar ci wetu càmmooñ.",
+    "exemple": "Xoolal pano bii ak li ko wër, xam xaalis bi mu yégle, te topp yoonu doxalin wi ko waral."
+  },
+  {
+    "index": 66,
+    "code": "SIG-067",
+    "nom": "War nga wëlbëti ci càmmoñ bala ngay jot ci panneau bi.",
+    "signif": "War nga wëlbëti ci càmmoñ bala ngay jot ci panneau bi.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam li muy yëgle te topp ndigal jëfandikoo yoon bi mu waral."
+  },
+  {
+    "index": 67,
+    "code": "SIG-068",
+    "nom": "War nga wëlbëti ci ndeyjoor bala ngay jot ci panneau bi.",
+    "signif": "War nga wëlbëti ci ndeyjoor bala ngay jot ci panneau bi.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam li muy yëgle te topp ndigal jëfandikoo yoon bi mu waral."
+  },
+  {
+    "index": 68,
+    "code": "SIG-069",
+    "nom": "War nga wër ko ci ndeyjoor.",
+    "signif": "War nga wër ko ci ndeyjoor.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam li muy yëgle te topp ndigal jëfandikoo yoon bi mu waral."
+  },
+  {
+    "index": 69,
+    "code": "SIG-070",
+    "nom": "Dugg ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo, ñuy saytu ko ak disk.",
+    "signif": "Dugg ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo, ñuy saytu ko ak disk.",
+    "exemple": "Seetël màndarga bii ci li ko wër, xam li muy yégle te topp ndigalu jëfandikoo yoon bi aju ci."
+  },
+  {
+    "index": 70,
+    "code": "SIG-071",
+    "nom": "Génn ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo, ñuy saytu ko ak disk.",
+    "signif": "Génn ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo, ñuy saytu ko ak disk.",
+    "exemple": "Seetël màndarga bii ci li ko wër, xam li muy yégle te topp ndigalu jëfandikoo yoon bi aju ci."
+  },
+  {
+    "index": 71,
+    "code": "SIG-072",
+    "nom": "Dugg ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo bu tollook 1h30, ñuy saytu ko ak disk.",
+    "signif": "Dugg ci gox bu taxawalu oto yi yam ci benn wet rekk, te wet wi di soppeeku ñaari yoon ci weer bi, te waxtu wi ñu may taxaw am dayo bu tollook 1h30, ñuy saytu ko ak disk.",
+    "exemple": "Seetël màndarga bii ci li ko wër, xam li muy yégle te topp ndigalu jëfandikoo yoon bi aju ci."
+  },
+  {
+    "index": 72,
+    "code": "SIG-073",
+    "nom": "Génn ci barab bi ñuy fay ngir taxaw.",
+    "signif": "Génn ci barab bi ñuy fay ngir taxaw.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam li muy yégle te topp ndigalug doxalin bi aju ci loolu."
+  },
+  {
+    "index": 73,
+    "code": "SIG-074",
+    "nom": "Génn ci barab bi ñuy taxaw benn wet, di soppi wet bi ci diggante ñaari xaaju weer, te taxaw gi matul 1h30, ñuy saytu ko ak disque.",
+    "signif": "Génn ci barab bi ñuy taxaw benn wet, di soppi wet bi ci diggante ñaari xaaju weer, te taxaw gi matul 1h30, ñuy saytu ko ak disque.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam li muy yégle te topp ndigalug doxalin bi aju ci loolu."
+  },
+  {
+    "index": 74,
+    "code": "SIG-075",
+    "nom": "Génn ci barab bi taxaw gi am kemtalaay, ñuy saytu ko ak disque.",
+    "signif": "Génn ci barab bi taxaw gi am kemtalaay, ñuy saytu ko ak disque.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam li muy yégle te topp ndigalug doxalin bi aju ci loolu."
+  },
+  {
+    "index": 75,
+    "code": "SIG-076",
+    "nom": "Duggu ci gox buñ taxaw oto ci diir buñ ko tëral, te ñu saytu ko ak disque (gox bu xonq).",
+    "signif": "Duggu ci gox buñ taxaw oto ci diir buñ ko tëral, te ñu saytu ko ak disque (gox bu xonq).",
+    "exemple": "Seetal panneau bii ci li ko wër, xam xaalis bi mu yégle, te topp ndigalu doxalin bi ko méngal."
+  },
+  {
+    "index": 76,
+    "code": "SIG-077",
+    "nom": "Duggu ci gox buñ war a fay ngir taxaw oto.",
+    "signif": "Duggu ci gox buñ war a fay ngir taxaw oto.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam xaalis bi mu yégle, te topp ndigalu doxalin bi ko méngal."
+  },
+  {
+    "index": 77,
+    "code": "SIG-078",
+    "nom": "Duggu ci gox buñ taxaw oto ci diir buñ ko tëral, muy 1h30, te ñu saytu ko ak disque (gox bu xonq).",
+    "signif": "Duggu ci gox buñ taxaw oto ci diir buñ ko tëral, muy 1h30, te ñu saytu ko ak disque (gox bu xonq).",
+    "exemple": "Seetal panneau bii ci li ko wër, xam xaalis bi mu yégle, te topp ndigalu doxalin bi ko méngal."
+  },
+  {
+    "index": 78,
+    "code": "SIG-079",
+    "nom": "Génn ci gox bu ñu tëral fi ñuy park ba 1h30 rekk, te ñu saytu ko ak disque.",
+    "signif": "Génn ci gox bu ñu tëral fi ñuy park ba 1h30 rekk, te ñu saytu ko ak disque.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle te topp ndigal téeyin bi aju ci moom."
+  },
+  {
+    "index": 79,
+    "code": "SIG-080",
+    "nom": "Dugg ci gox bu ñuy may park ci benn wet rekk, di soppi wet bi ci diggante weer.",
+    "signif": "Dugg ci gox bu ñuy may park ci benn wet rekk, di soppi wet bi ci diggante weer.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle te topp ndigal téeyin bi aju ci moom."
+  },
+  {
+    "index": 80,
+    "code": "SIG-081",
+    "nom": "Génn ci gox bu ñu teree park.",
+    "signif": "Génn ci gox bu ñu teree park.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle te topp ndigal téeyin bi aju ci moom."
+  },
+  {
+    "index": 81,
+    "code": "SIG-082",
+    "nom": "Jeexitalu barab bu ñu taxawalee oto benn wet, te wet wi soppeeku ci diggante ñaari xaaju weer.",
+    "signif": "Jeexitalu barab bu ñu taxawalee oto benn wet, te wet wi soppeeku ci diggante ñaari xaaju weer.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li mu yégle, te topp ndigal yi aju ci yoonu dawal."
+  },
+  {
+    "index": 82,
+    "code": "SIG-083",
+    "nom": "Ñu tere taxawalu oto diggante 16 ba bés bu mujj ci weer mi.",
+    "signif": "Ñu tere taxawalu oto diggante 16 ba bés bu mujj ci weer mi.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li mu yégle, te topp ndigal yi aju ci yoonu dawal."
+  },
+  {
+    "index": 83,
+    "code": "SIG-084",
+    "nom": "Ñu tere taxawalu oto diggante bés bu njëkk ci weer mi ba 15.",
+    "signif": "Ñu tere taxawalu oto diggante bés bu njëkk ci weer mi ba 15.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li mu yégle, te topp ndigal yi aju ci yoonu dawal."
+  },
+  {
+    "index": 84,
+    "code": "SIG-085",
+    "nom": "Taxaw ak parkal duñu ko may.",
+    "signif": "Taxaw ak parkal duñu ko may.",
+    "exemple": "Seetal panneau bi ci anam gi mu nekk, xam li muy wax ci xaalad bi te topp ndigal yi ci doxalin ji."
+  },
+  {
+    "index": 85,
+    "code": "SIG-086",
+    "nom": "Duggu ci gox buñu teree parkal.",
+    "signif": "Duggu ci gox buñu teree parkal.",
+    "exemple": "Seetal panneau bi ci anam gi mu nekk, xam li muy wax ci xaalad bi te topp ndigal yi ci doxalin ji."
+  },
+  {
+    "index": 86,
+    "code": "SIG-087",
+    "nom": "Jeexitalu lépp luñu doon tere woon yeneen panneau yi, ci wàllu oto yi di dox.",
+    "signif": "Jeexitalu lépp luñu doon tere woon yeneen panneau yi, ci wàllu oto yi di dox.",
+    "exemple": "Seetal panneau bi ci anam gi mu nekk, xam li muy wax ci xaalad bi te topp ndigal yi ci doxalin ji."
+  },
+  {
+    "index": 87,
+    "code": "SIG-088",
+    "nom": "Tere bi ci parké jeex na.",
+    "signif": "Tere bi ci parké jeex na.",
+    "exemple": "Xoolal panneau bii ci li mu feeñee, xam xaal bi mu yégle, te topp ndigal yi ci ni ngay doxe."
+  },
+  {
+    "index": 88,
+    "code": "SIG-089",
+    "nom": "Parké tere na.",
+    "signif": "Parké tere na.",
+    "exemple": "Xoolal panneau bii ci li mu feeñee, xam xaal bi mu yégle, te topp ndigal yi ci ni ngay doxe."
+  },
+  {
+    "index": 89,
+    "code": "SIG-090",
+    "nom": "Tere na ñëw ak jur.",
+    "signif": "Tere na ñëw ak jur — tere bu beneen la, te li mu tere ñu bind na ko ci panneau bi.",
+    "exemple": "Xoolal panneau bii ci li mu feeñee, xam xaal bi mu yégle, te topp ndigal yi ci ni ngay doxe."
+  },
+  {
+    "index": 90,
+    "code": "SIG-091",
+    "nom": "Tere na oto yi yóbbu yëf yu nguy reeral.",
+    "signif": "Tere na oto yi yóbbu yëf yu nguy reeral.",
+    "exemple": "Seetal bu baax panneau bii ci li ko wër, xam li muy yëgle te topp ndigal gi war ci woto."
+  },
+  {
+    "index": 91,
+    "code": "SIG-092",
+    "nom": "Tere na oto yi yóbbu yëf yu mën a爆ax walla yu jàpp gaaw.",
+    "signif": "Tere na oto yi yóbbu yëf yu mën a爆ax walla yu jàpp gaaw.",
+    "exemple": "Seetal bu baax panneau bii ci li ko wër, xam li muy yëgle te topp ndigal gi war ci woto."
+  },
+  {
+    "index": 92,
+    "code": "SIG-093",
+    "nom": "Tere na oto yi yóbbu yëf yu mën a tilim ndox.",
+    "signif": "Tere na oto yi yóbbu yëf yu mën a tilim ndox.",
+    "exemple": "Seetal bu baax panneau bii ci li ko wër, xam li muy yëgle te topp ndigal gi war ci woto."
+  },
+  {
+    "index": 93,
+    "code": "SIG-094",
+    "nom": "Tere na oto yi dox te bañ a sàmm diggante bu néewul 70 mètres.",
+    "signif": "Tere na oto yi dox te bañ a sàmm diggante bu néewul 70 mètres.",
+    "exemple": "Xoolal panneau bii ci ni mu nekk, xam xaalis bi muy yëgle te topp ndigal yoonu yoon wi."
+  },
+  {
+    "index": 94,
+    "code": "SIG-095",
+    "nom": "Tere na jëfandikoo klaxon.",
+    "signif": "Tere na jëfandikoo klaxon.",
+    "exemple": "Xoolal panneau bii ci ni mu nekk, xam xaalis bi muy yëgle te topp ndigal yoonu yoon wi."
+  },
+  {
+    "index": 95,
+    "code": "SIG-096",
+    "nom": "Joxal yoon oto yi jóge ci sa kanam.",
+    "signif": "Joxal yoon oto yi jóge ci sa kanam.",
+    "exemple": "Xoolal panneau bii ci ni mu nekk, xam xaalis bi muy yëgle te topp ndigal yoonu yoon wi."
+  },
+  {
+    "index": 96,
+    "code": "SIG-097",
+    "nom": "Jeexitalu tere jëfandikoo klaxon.",
+    "signif": "Jeexitalu tere jëfandikoo klaxon.",
+    "exemple": "Seetal panneau bi ak li ko wër, xam xaalis bi muy yëgal te topp ndigal jëfandikoo yoon wi aju ci xaalis boobu."
+  },
+  {
+    "index": 97,
+    "code": "SIG-098",
+    "nom": "Dugg ci barab bu vitesse bi ñu ko tëral ci 30 km/h.",
+    "signif": "Dugg ci barab bu vitesse bi ñu ko tëral ci 30 km/h.",
+    "exemple": "Seetal panneau bi ak li ko wër, xam xaalis bi muy yëgal te topp ndigal jëfandikoo yoon wi aju ci xaalis boobu."
+  },
+  {
+    "index": 98,
+    "code": "SIG-099",
+    "nom": "Génn ci barab bu vitesse bi ñu ko tëral ci 30 km/h.",
+    "signif": "Génn ci barab bu vitesse bi ñu ko tëral ci 30 km/h.",
+    "exemple": "Seetal panneau bi ak li ko wër, xam xaalis bi muy yëgal te topp ndigal jëfandikoo yoon wi aju ci xaalis boobu."
+  },
+  {
+    "index": 99,
+    "code": "SIG-100",
+    "nom": "Yoonu dugg bi tere na woto yi seen diis ci benn aks ëpp 3 tonnes.",
+    "signif": "Yoonu dugg bi tere na woto yi seen diis ci benn aks ëpp 3 tonnes.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam li muy wax, te topp ndigal gi ci yoonu njiit."
+  },
+  {
+    "index": 100,
+    "code": "SIG-101",
+    "nom": "Yoonu dugg bi tere na woto yi seen kawe, boole ci yeb, ëpp 3,5 mètres.",
+    "signif": "Yoonu dugg bi tere na woto yi seen kawe, boole ci yeb, ëpp 3,5 mètres.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam li muy wax, te topp ndigal gi ci yoonu njiit."
+  },
+  {
+    "index": 101,
+    "code": "SIG-102",
+    "nom": "Yoonu dugg bi tere na woto yi diis buñu leen mayee ak yeb, walla seen diis buñu leen mayee ñu doxal ak yeneen woto, ëpp 5,5 tonnes.",
+    "signif": "Yoonu dugg bi tere na woto yi diis buñu leen mayee ak yeb, walla seen diis buñu leen mayee ñu doxal ak yeneen woto, ëpp 5,5 tonnes.",
+    "exemple": "Seetal panneau bii ci li ko wër, xam li muy wax, te topp ndigal gi ci yoonu njiit."
+  },
+  {
+    "index": 102,
+    "code": "SIG-103",
+    "nom": "Ñu tere duggal woto yu gudd weesu 10 mètres.",
+    "signif": "Ñu tere duggal woto yu gudd weesu 10 mètres.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaal bi mu yégle, te topp ndigalu yoonu woto yi aju ci xaal boobu."
+  },
+  {
+    "index": 103,
+    "code": "SIG-104",
+    "nom": "Ñu tere duggal woto yu yaatu weesu 3,5 mètres, boole yeb bi ci.",
+    "signif": "Ñu tere duggal woto yu yaatu weesu 3,5 mètres, boole yeb bi ci.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaal bi mu yégle, te topp ndigalu yoonu woto yi aju ci xaal boobu."
+  },
+  {
+    "index": 104,
+    "code": "SIG-105",
+    "nom": "Ñu tere duggal moto ak moto yu ndaw.",
+    "signif": "Ñu tere duggal moto ak moto yu ndaw.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaal bi mu yégle, te topp ndigalu yoonu woto yi aju ci xaal boobu."
+  },
+  {
+    "index": 105,
+    "code": "SIG-106",
+    "nom": "Yoonu dugg tere na oto yi yóbbu caravane walla remorque bu diis ëpp 250 kg.",
+    "signif": "Yoonu dugg tere na oto yi yóbbu caravane walla remorque bu diis ëpp 250 kg.",
+    "exemple": "Seetal bu baax ci pano bii ak li ko wër, xam xaalis bi muy wax, te topp ndigal jëfandikoo yoon bi ci dëgg-dëgg."
+  },
+  {
+    "index": 106,
+    "code": "SIG-107",
+    "nom": "Yoonu dugg tere na oto yu yóbbu nit ñu bari.",
+    "signif": "Yoonu dugg tere na oto yu yóbbu nit ñu bari.",
+    "exemple": "Seetal bu baax ci pano bii ak li ko wër, xam xaalis bi muy wax, te topp ndigal jëfandikoo yoon bi ci dëgg-dëgg."
+  },
+  {
+    "index": 107,
+    "code": "SIG-108",
+    "nom": "Yoonu dugg tere na siklomotoor yi.",
+    "signif": "Yoonu dugg tere na siklomotoor yi.",
+    "exemple": "Seetal bu baax ci pano bii ak li ko wër, xam xaalis bi muy wax, te topp ndigal jëfandikoo yoon bi ci dëgg-dëgg."
+  },
+  {
+    "index": 108,
+    "code": "SIG-109",
+    "nom": "Duggalu woto yu nit di wënde tere na.",
+    "signif": "Duggalu woto yu nit di wënde tere na.",
+    "exemple": "Seetal bu baax nataal bii ak li ko wër, xam xaalis bi mu yégle, te topp ndigalal yoon wi aju ci xaalis boobu."
+  },
+  {
+    "index": 109,
+    "code": "SIG-110",
+    "nom": "Duggalu woto yu mala di wënde tere na.",
+    "signif": "Duggalu woto yu mala di wënde tere na.",
+    "exemple": "Seetal bu baax nataal bii ak li ko wër, xam xaalis bi mu yégle, te topp ndigalal yoon wi aju ci xaalis boobu."
+  },
+  {
+    "index": 110,
+    "code": "SIG-111",
+    "nom": "Duggalu woto yu tool yu am mootor tere na.",
+    "signif": "Duggalu woto yu tool yu am mootor tere na.",
+    "exemple": "Seetal bu baax nataal bii ak li ko wër, xam xaalis bi mu yégle, te topp ndigalal yoon wi aju ci xaalis boobu."
+  },
+  {
+    "index": 111,
+    "code": "SIG-112",
+    "nom": "Dugg ak vélo tere nañu.",
+    "signif": "Dugg ak vélo tere nañu.",
+    "exemple": "Seetal màndarga bii ci anam wi nekk, xam xaal bi muy yégle, te topp ndigalu doxalin wi aju ci."
+  },
+  {
+    "index": 112,
+    "code": "SIG-113",
+    "nom": "Duggal ay doxkat tere nañu.",
+    "signif": "Duggal ay doxkat tere nañu.",
+    "exemple": "Seetal màndarga bii ci anam wi nekk, xam xaal bi muy yégle, te topp ndigalu doxalin wi aju ci."
+  },
+  {
+    "index": 113,
+    "code": "SIG-114",
+    "nom": "Duggal ay oto yu yóbbu yëf tere nañu.",
+    "signif": "Duggal ay oto yu yóbbu yëf tere nañu.",
+    "exemple": "Seetal màndarga bii ci anam wi nekk, xam xaal bi muy yégle, te topp ndigalu doxalin wi aju ci."
+  },
+  {
+    "index": 114,
+    "code": "SIG-115",
+    "nom": "Tëralin gaawaayu woteer.",
+    "signif": "Tëralin gaawaayu woteer.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bu mu yégle, te topp ndigalu doxalin wi."
+  },
+  {
+    "index": 115,
+    "code": "SIG-116",
+    "nom": "Dugg bi tere nañu woteer yépp yu moteur.",
+    "signif": "Dugg bi tere nañu woteer yépp yu moteur.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bu mu yégle, te topp ndigalu doxalin wi."
+  },
+  {
+    "index": 116,
+    "code": "SIG-117",
+    "nom": "Taxaw ci poste de péage.",
+    "signif": "Taxaw ci poste de péage.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bu mu yégle, te topp ndigalu doxalin wi."
+  },
+  {
+    "index": 117,
+    "code": "SIG-118",
+    "nom": "Jàll gi tere na gépp araç bu dox ak moteur, lu dul cyclomoteur yi.",
+    "signif": "Jàll gi tere na gépp araç bu dox ak moteur, lu dul cyclomoteur yi.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam xaalad bi mu yégle, te topp ndigal yu aju ci ni ngay doxe."
+  },
+  {
+    "index": 118,
+    "code": "SIG-119",
+    "nom": "Taxaw ci poste de police.",
+    "signif": "Taxaw ci poste de police.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam xaalad bi mu yégle, te topp ndigal yu aju ci ni ngay doxe."
+  },
+  {
+    "index": 119,
+    "code": "SIG-120",
+    "nom": "Taxaw ci poste de gendarmerie.",
+    "signif": "Taxaw ci poste de gendarmerie.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam xaalad bi mu yégle, te topp ndigal yu aju ci ni ngay doxe."
+  },
+  {
+    "index": 120,
+    "code": "SIG-121",
+    "nom": "Tere bi ñu tere kamiyoŋ yu rëy jàll gari yu motor, lu dul moto yu ñaari roue te amul side-car, jeex na.",
+    "signif": "Tere bi ñu tere kamiyoŋ yu rëy jàll gari yu motor, lu dul moto yu ñaari roue te amul side-car, jeex na.",
+    "exemple": "Xoolal pano bi ak li ko wër, xam xaalis bi muy yégle, te topp ndigal bu jëm ci doxalin bi."
+  },
+  {
+    "index": 121,
+    "code": "SIG-122",
+    "nom": "Tere na kamiyoŋ yu rëy ñu jàll gari yépp yu motor, lu dul moto yu ñaari roue te amul side-car.",
+    "signif": "Tere na kamiyoŋ yu rëy ñu jàll gari yépp yu motor, lu dul moto yu ñaari roue te amul side-car.",
+    "exemple": "Xoolal pano bi ak li ko wër, xam xaalis bi muy yégle, te topp ndigal bu jëm ci doxalin bi."
+  },
+  {
+    "index": 122,
+    "code": "SIG-123",
+    "nom": "Tere bi ñu tere jàll gari yu motor, lu dul moto yu ñaari roue te amul side-car, jeex na.",
+    "signif": "Tere bi ñu tere jàll gari yu motor, lu dul moto yu ñaari roue te amul side-car, jeex na.",
+    "exemple": "Xoolal pano bi ak li ko wër, xam xaalis bi muy yégle, te topp ndigal bu jëm ci doxalin bi."
+  },
+  {
+    "index": 123,
+    "code": "SIG-124",
+    "nom": "Tere na romb mboolem wiisël yu am motor, lu dul moto yu ñaar-wéll te amul side-car.",
+    "signif": "Tere na romb mboolem wiisël yu am motor, lu dul moto yu ñaar-wéll te amul side-car.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yëgle te topp ndigalug doxalin bi war."
+  },
+  {
+    "index": 124,
+    "code": "SIG-125",
+    "nom": "Tere na def demi-tour ci yoon wi ngay topp, ba ci carrefour bi ci topp, boole ko.",
+    "signif": "Tere na def demi-tour ci yoon wi ngay topp, ba ci carrefour bi ci topp, boole ko.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yëgle te topp ndigalug doxalin bi war."
+  },
+  {
+    "index": 125,
+    "code": "SIG-126",
+    "nom": "Tere na nga dönn ci ndeyjoor ci carrefour bi ci topp.",
+    "signif": "Tere na nga dönn ci ndeyjoor ci carrefour bi ci topp.",
+    "exemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yëgle te topp ndigalug doxalin bi war."
+  },
+  {
+    "index": 126,
+    "code": "SIG-127",
+    "nom": "Ci jàppante yoon bi ci kanam, tere nañu dönn ci càmmooñ.",
+    "signif": "Ci jàppante yoon bi ci kanam, tere nañu dönn ci càmmooñ.",
+    "exemple": "Seetal màndarga bii ak li ko wër, xam xaalis bi muy yégle, te topp ndigalal yoonu doxalin bi mu aju."
+  },
+  {
+    "index": 127,
+    "code": "SIG-128",
+    "nom": "Tere nañu bépp woto a jaar ci yoon wi.",
+    "signif": "Tere nañu bépp woto a jaar ci yoon wi.",
+    "exemple": "Seetal màndarga bii ak li ko wër, xam xaalis bi muy yégle, te topp ndigalal yoonu doxalin bi mu aju."
+  },
+  {
+    "index": 128,
+    "code": "SIG-129",
+    "nom": "Màndarga bii may na kawalukaay bu ñuy doxal ak pedal (velo) mu jàll ci feu bi, jëmji ba noppi.",
+    "signif": "Màndarga bii may na kawalukaay bu ñuy doxal ak pedal (velo) mu jàll ci feu bi, jëmji ba noppi.",
+    "exemple": "Seetal màndarga bii ak li ko wër, xam xaalis bi muy yégle, te topp ndigalal yoonu doxalin bi mu aju."
+  },
+  {
+    "index": 129,
+    "code": "SIG-130",
+    "nom": "Mbooloo gu ñépp ñu wara tëj ci ñaari yoon yi.",
+    "signif": "Mbooloo gu ñépp ñu wara tëj ci ñaari yoon yi.",
+    "exemple": "Xoolal taabal bii ak li ko wër, xam li mu yégle te topp ndigalu doxalin wi mu waral."
+  },
+  {
+    "index": 130,
+    "code": "SIG-131",
+    "nom": "Junction bu ñuy dawloo ci wet gu sew.",
+    "signif": "Junction bu ñuy dawloo ci wet gu sew.",
+    "exemple": "Xoolal taabal bii ak li ko wër, xam li mu yégle te topp ndigalu doxalin wi mu waral."
+  },
+  {
+    "index": 131,
+    "code": "SIG-132",
+    "nom": "May na ab véloŋ ñu jaar ci feŋ bu leer ngir jubbanti ci ndeyjoor.",
+    "signif": "May na ab véloŋ ñu jaar ci feŋ bu leer ngir jubbanti ci ndeyjoor.",
+    "exemple": "Xoolal taabal bii ak li ko wër, xam li mu yégle te topp ndigalu doxalin wi mu waral."
+  },
+  {
+    "index": 132,
+    "code": "SIG-133",
+    "nom": "Yégle STOP ci 150 m.",
+    "signif": "Yégle STOP ci 150 m.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigalug yoon wi méngook xaal boobu."
+  },
+  {
+    "index": 133,
+    "code": "SIG-134",
+    "nom": "Joxal yoon ci intersection bi",
+    "signif": "Joxal yoon ci intersection bi — màndarga bu wone fu ñu war a def ko.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigalug yoon wi méngook xaal boobu."
+  },
+  {
+    "index": 134,
+    "code": "SIG-135",
+    "nom": "Yégle joxal yoon ci 150 m.",
+    "signif": "Yégle joxal yoon ci 150 m.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam xaal bi muy yégle, te topp ndigalug yoon wi méngook xaal boobu."
+  },
+  {
+    "index": 135,
+    "code": "SIG-136",
+    "nom": "STOP",
+    "signif": "STOP — màndarga taxaw.",
+    "exemple": "Seetlu màndarga bii ci li ko wër, xam xaal bi muy wone, te topp ndigaléen gu jëm ci doxalin bi."
+  },
+  {
+    "index": 136,
+    "code": "SIG-137",
+    "nom": "Màndargaal ne yoon wi am na priorite.",
+    "signif": "Màndargaal ne yoon wi am na priorite.",
+    "exemple": "Seetlu màndarga bii ci li ko wër, xam xaal bi muy wone, te topp ndigaléen gu jëm ci doxalin bi."
+  },
+  {
+    "index": 137,
+    "code": "SIG-138",
+    "nom": "Jokkoo ak yoon wu ñi ci kaw war a may ma jaar.",
+    "signif": "Jokkoo ak yoon wu ñi ci kaw war a may ma jaar.",
+    "exemple": "Seetlu màndarga bii ci li ko wër, xam xaal bi muy wone, te topp ndigaléen gu jëm ci doxalin bi."
+  },
+  {
+    "index": 138,
+    "code": "SIG-139",
+    "nom": "Mujjitu yoonu prioritaire.",
+    "signif": "Mujjitu yoonu prioritaire.",
+    "exemple": "Seetal màndargaal mi ak li nekk ci wetam, xam xaalin bi muy yégle, te topp ndigalu yoonu woto bi ci dëppook xaalin boobu."
+  },
+  {
+    "index": 139,
+    "code": "SIG-140",
+    "nom": "Màndargaal buy wone fu passage à niveau bu am benn voie rekk te amul barrières walla demi-barrières nekk.",
+    "signif": "Màndargaal buy wone fu passage à niveau bu am benn voie rekk te amul barrières walla demi-barrières nekk.",
+    "exemple": "Seetal màndargaal mi ak li nekk ci wetam, xam xaalin bi muy yégle, te topp ndigalu yoonu woto bi ci dëppook xaalin boobu."
+  },
+  {
+    "index": 140,
+    "code": "SIG-141",
+    "nom": "Junction bu ma war a may yoon woto yi jóge ci sama ndeyjoor.",
+    "signif": "Junction bu ma war a may yoon woto yi jóge ci sama ndeyjoor.",
+    "exemple": "Seetal màndargaal mi ak li nekk ci wetam, xam xaalin bi muy yégle, te topp ndigalu yoonu woto bi ci dëppook xaalin boobu."
+  },
+  {
+    "index": 141,
+    "code": "SIG-142",
+    "nom": "Yoonu tren bi ma nar a jàll, elektrisite lañu ko defal.",
+    "signif": "Yoonu tren bi ma nar a jàll, elektrisite lañu ko defal.",
+    "exemple": "Xoolal màndarga bii ci li ko wër, xam xaalis bi mu yégle te topp ndigalal yoon wi jëm ci xaalis boobu."
+  },
+  {
+    "index": 142,
+    "code": "SIG-143",
+    "nom": "Bérab bu yoonu oto ak yoonu tren daje, am barrière-générale yu ñuy doxal ci otomatik bu tren yi di jaar.",
+    "signif": "Bérab bu yoonu oto ak yoonu tren daje, am barrière-générale yu ñuy doxal ci otomatik bu tren yi di jaar.",
+    "exemple": "Xoolal màndarga bii ci li ko wër, xam xaalis bi mu yégle te topp ndigalal yoon wi jëm ci xaalis boobu."
+  },
+  {
+    "index": 143,
+    "code": "SIG-144",
+    "nom": "Bérab bu yoonu oto ak yoonu tren daje, te amul barrière walla demi-barrière.",
+    "signif": "Bérab bu yoonu oto ak yoonu tren daje, te amul barrière walla demi-barrière.",
+    "exemple": "Xoolal màndarga bii ci li ko wër, xam xaalis bi mu yégle te topp ndigalal yoon wi jëm ci xaalis boobu."
+  },
+  {
+    "index": 144,
+    "code": "SIG-145",
+    "nom": "Jàll ci barab bu am nguyu ayroplan.",
+    "signif": "Jàll ci barab bu am nguyu ayroplan.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li mu di yëgle, te jëfe ni nga war a dox ci yoon."
+  },
+  {
+    "index": 145,
+    "code": "SIG-146",
+    "nom": "Ay vélo di génn ci ndeyjoor walla ci càmmooñ.",
+    "signif": "Ay vélo di génn ci ndeyjoor walla ci càmmooñ.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li mu di yëgle, te jëfe ni nga war a dox ci yoon."
+  },
+  {
+    "index": 146,
+    "code": "SIG-147",
+    "nom": "Jàllukaay bu raay di jaar, te am ay bariyer yu nit di tëj ak ubbi bu raay yi di jaar.",
+    "signif": "Jàllukaay bu raay di jaar, te am ay bariyer yu nit di tëj ak ubbi bu raay yi di jaar.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li mu di yëgle, te jëfe ni nga war a dox ci yoon."
+  },
+  {
+    "index": 147,
+    "code": "SIG-148",
+    "nom": "Mala yu àll di jaar.",
+    "signif": "Mala yu àll di jaar.",
+    "exemple": "Xoolal màndarga bii ci li mu yem, xam xaal bi muy yégle, te topp ndigalu doxalin bi ko méngal."
+  },
+  {
+    "index": 148,
+    "code": "SIG-149",
+    "nom": "Nit ñi kaw fas di jaar.",
+    "signif": "Nit ñi kaw fas di jaar.",
+    "exemple": "Xoolal màndarga bii ci li mu yem, xam xaal bi muy yégle, te topp ndigalu doxalin bi ko méngal."
+  },
+  {
+    "index": 149,
+    "code": "SIG-150",
+    "nom": "Mala yu nit ñi yor di jaar.",
+    "signif": "Mala yu nit ñi yor di jaar.",
+    "exemple": "Xoolal màndarga bii ci li mu yem, xam xaal bi muy yégle, te topp ndigalu doxalin bi ko méngal."
+  },
+  {
+    "index": 150,
+    "code": "SIG-151",
+    "nom": "Jàllukaay nit ñi.",
+    "signif": "Jàllukaay nit ñi.",
+    "exemple": "Seetal màndarga bii ci li mu wër, xam xaalad bi muy yégle, te topp ndigalum yoonu woto bi ci war."
+  },
+  {
+    "index": 151,
+    "code": "SIG-152",
+    "nom": "Barab bu xale yi di faral di nekk.",
+    "signif": "Barab bu xale yi di faral di nekk.",
+    "exemple": "Seetal màndarga bii ci li mu wër, xam xaalad bi muy yégle, te topp ndigalum yoonu woto bi ci war."
+  },
+  {
+    "index": 152,
+    "code": "SIG-153",
+    "nom": "Jàllukaayu mala yu ñu yar.",
+    "signif": "Jàllukaayu mala yu ñu yar.",
+    "exemple": "Seetal màndarga bii ci li mu wër, xam xaalad bi muy yégle, te topp ndigalum yoonu woto bi ci war."
+  },
+  {
+    "index": 153,
+    "code": "SIG-154",
+    "nom": "Saaku ngelaw.",
+    "signif": "Saaku ngelaw.",
+    "exemple": "Xoolal panno bii ci li ko wër, xàmmee xaal bu muy yégle, te topp ndigalu doxalin bi ko méngal."
+  },
+  {
+    "index": 154,
+    "code": "SIG-155",
+    "nom": "Ngelaw bu jóge ci wet.",
+    "signif": "Ngelaw bu jóge ci wet.",
+    "exemple": "Xoolal panno bii ci li ko wër, xàmmee xaal bu muy yégle, te topp ndigalu doxalin bi ko méngal."
+  },
+  {
+    "index": 155,
+    "code": "SIG-156",
+    "nom": "Yégle feux tricolores.",
+    "signif": "Yégle feux tricolores.",
+    "exemple": "Xoolal panno bii ci li ko wër, xàmmee xaal bu muy yégle, te topp ndigalu doxalin bi ko méngal."
+  },
+  {
+    "index": 156,
+    "code": "SIG-157",
+    "nom": "Pont bu man a yëngu.",
+    "signif": "Pont bu man a yëngu.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle, te topp ndigalub yoon wi ko waral."
+  },
+  {
+    "index": 157,
+    "code": "SIG-158",
+    "nom": "Doxalin ci ñaari jubluwaay.",
+    "signif": "Doxalin ci ñaari jubluwaay.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle, te topp ndigalub yoon wi ko waral."
+  },
+  {
+    "index": 158,
+    "code": "SIG-159",
+    "nom": "Risku doj yi di daanu walla doj yu daanu ci yoon.",
+    "signif": "Risku doj yi di daanu walla doj yu daanu ci yoon.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle, te topp ndigalub yoon wi ko waral."
+  },
+  {
+    "index": 159,
+    "code": "SIG-160",
+    "nom": "Wàcc bu metti.",
+    "signif": "Wàcc bu metti.",
+    "exemple": "Xoolal panneau bi ci li ko wër, xam xaalis bi muy yëgle, te topp yoonu doxalin wi méngoo ak moom."
+  },
+  {
+    "index": 160,
+    "code": "SIG-161",
+    "nom": "Ralentisseur bu mel ni dos-d’âne.",
+    "signif": "Ralentisseur bu mel ni dos-d’âne.",
+    "exemple": "Xoolal panneau bi ci li ko wër, xam xaalis bi muy yëgle, te topp yoonu doxalin wi méngoo ak moom."
+  },
+  {
+    "index": 161,
+    "code": "SIG-162",
+    "nom": "Cassis walla dos-d’âne.",
+    "signif": "Cassis walla dos-d’âne.",
+    "exemple": "Xoolal panneau bi ci li ko wër, xam xaalis bi muy yëgle, te topp yoonu doxalin wi méngoo ak moom."
+  },
+  {
+    "index": 162,
+    "code": "SIG-163",
+    "nom": "Yoon wi lëng na lool.",
+    "signif": "Yoon wi lëng na lool.",
+    "exemple": "Xoolal màndarga bii ci li ko wër, xam xaalad bi muy yégle, te topp ndigalu doxalin wi ci xaalad boobu."
+  },
+  {
+    "index": 163,
+    "code": "SIG-164",
+    "nom": "Yoon wi jëm ci teeru gaal walla wet dex.",
+    "signif": "Yoon wi jëm ci teeru gaal walla wet dex.",
+    "exemple": "Xoolal màndarga bii ci li ko wër, xam xaalad bi muy yégle, te topp ndigalu doxalin wi ci xaalad boobu."
+  },
+  {
+    "index": 164,
+    "code": "SIG-165",
+    "nom": "Yoon wi dafa wàññi ci ndeyjoor.",
+    "signif": "Yoon wi dafa wàññi ci ndeyjoor.",
+    "exemple": "Xoolal panneau bii ak li ko wër, xam li muy yégle, te topp ndigalu doxalin bi war."
+  },
+  {
+    "index": 165,
+    "code": "SIG-166",
+    "nom": "Yoon wi daj na.",
+    "signif": "Yoon wi daj na.",
+    "exemple": "Seetal bii panneau ci li mu aju, xam li mu yëgle te topp ndigalal yoon bi ci dëkk."
+  },
+  {
+    "index": 166,
+    "code": "SIG-167",
+    "nom": "Tàq-tàq yu bari, bi njëkk di jubbanti ci càmmooñ.",
+    "signif": "Tàq-tàq yu bari, bi njëkk di jubbanti ci càmmooñ.",
+    "exemple": "Seetal bii panneau ci li mu aju, xam li mu yëgle te topp ndigalal yoon bi ci dëkk."
+  },
+  {
+    "index": 167,
+    "code": "SIG-168",
+    "nom": "Yoon wi daj na ci càmmooñ.",
+    "signif": "Yoon wi daj na ci càmmooñ.",
+    "exemple": "Seetal bii panneau ci li mu aju, xam li mu yëgle te topp ndigalal yoon bi ci dëkk."
+  },
+  {
+    "index": 168,
+    "code": "SIG-169",
+    "nom": "Yoonu wi di wër ci càmmooñ.",
+    "signif": "Yoonu wi di wër ci càmmooñ.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaalin bi muy yégle, te topp sàrti doxal gi aju ci moom."
+  },
+  {
+    "index": 169,
+    "code": "SIG-170",
+    "nom": "Yoonu wi di wër ci ndeyjoor.",
+    "signif": "Yoonu wi di wër ci ndeyjoor.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaalin bi muy yégle, te topp sàrti doxal gi aju ci moom."
+  },
+  {
+    "index": 170,
+    "code": "SIG-171",
+    "nom": "Jafe-jafe bu ñu leerul.",
+    "signif": "Jafe-jafe bu ñu leerul.",
+    "exemple": "Xoolal panneau bii ci li ko wër, xam xaalin bi muy yégle, te topp sàrti doxal gi aju ci moom."
+  },
+  {
+    "index": 171,
+    "code": "SIG-172",
+    "nom": "Ay wëccu-wëccu yu toppante, bu njëkk bi di jàll ci ndijoor.",
+    "signif": "Ay wëccu-wëccu yu toppante, bu njëkk bi di jàll ci ndijoor.",
+    "exemple": "Xoolal panneau bii ak li ko wër, ràññee xaal bi mu yégle, te jëfe ndigalu doxalin bi aju ci xaal boobu."
+  },
+  {
+    "index": 172,
+    "code": "SIG-173",
+    "nom": "Demi-barrières yi otomatik dañu tëj. Feu rouge bi di tàq-tàq ak soneri bi dañuy dox.",
+    "signif": "Demi-barrières yi otomatik dañu tëj. Feu rouge bi di tàq-tàq ak soneri bi dañuy dox.",
+    "exemple": "Xoolal panneau bii ak li ko wër, ràññee xaal bi mu yégle, te jëfe ndigalu doxalin bi aju ci xaal boobu."
+  },
+  {
+    "index": 173,
+    "code": "SIG-174",
+    "nom": "Baliz yu yégle bérab bu yoon wi ak raay bi daje.",
+    "signif": "Baliz yu yégle bérab bu yoon wi ak raay bi daje.",
+    "exemple": "Xoolal panneau bii ak li ko wër, ràññee xaal bi mu yégle, te jëfe ndigalu doxalin bi aju ci xaal boobu."
+  },
+  {
+    "index": 174,
+    "code": "SIG-175",
+    "nom": "Màndargal bérab bi yoonu oto ak yoonu tren yi jaar ci benn taxawaay, amul barrières walla demi-barrières, te yoonu tren yi bari.",
+    "signif": "Màndargal bérab bi yoonu oto ak yoonu tren yi jaar ci benn taxawaay, amul barrières walla demi-barrières, te yoonu tren yi bari.",
+    "exemple": "Xoolal màndarga bii ci ni mu nekk, xam xaal bi mu yégle, te topp ndigal bu aju ci ni ngay dawal."
+  },
+  {
+    "index": 175,
+    "code": "SIG-176",
+    "nom": "Màndargal bérab bi yoonu oto ak benn yoonu tren jaar ci benn taxawaay, amul barrières walla demi-barrières, te am na màndargal automatique bu leer te di jolli baat.",
+    "signif": "Màndargal bérab bi yoonu oto ak benn yoonu tren jaar ci benn taxawaay, amul barrières walla demi-barrières, te am na màndargal automatique bu leer te di jolli baat.",
+    "exemple": "Xoolal màndarga bii ci ni mu nekk, xam xaal bi mu yégle, te topp ndigal bu aju ci ni ngay dawal."
+  }
+]

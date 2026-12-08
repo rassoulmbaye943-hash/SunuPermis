@@ -2,8 +2,9 @@
 function spSignSVG(p, size) {
   size = size || 64;
   var src = p.image || "assets/panneaux/pdf-001.png";
+  var localizedName = typeof spGetLang === "function" && spGetLang() === "wo" && p.woNom ? p.woNom : p.nom;
   var label =
-    (p.nom || "Panneau") +
+    (localizedName || "Panneau") +
     (p.code ? " — code " + p.code : "") +
     "";
   var cropStyle = "";

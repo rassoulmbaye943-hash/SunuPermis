@@ -122,6 +122,7 @@ var currentCat = 'tous';
 var currentQuery = '';
 var lastFocusedTile = null;
 function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function localizedSign(p, field){ var key='wo'+field.charAt(0).toUpperCase()+field.slice(1); return (typeof spGetLang==='function' && spGetLang()==='wo' && p[key]) ? p[key] : p[field]; }
 function updateSignStats(){
   var counts={danger:0,interdiction:0,obligation:0,priorite:0,indication:0,stationnement:0};
   PANNEAUX.forEach(function(p){if(counts[p.cat]!=null) counts[p.cat]++;});
@@ -135,6 +136,7 @@ function updateSignStats(){
 }
 function stationDetails(p){ return ''; }
 function signBehavior(p){
+  if(typeof spGetLang==='function' && spGetLang()==='wo' && p.woComportement) return p.woComportement;
   if(p.comportement) return p.comportement;
   var n=(p.nom||'').toLowerCase(), s=(p.signif||'').toLowerCase();
   if(/stop/.test(n)) return "Immobilise complètement le véhicule à la ligne d’arrêt ou, à défaut, juste avant l’intersection. Contrôle les deux côtés, cède le passage aux usagers prioritaires, puis repars seulement lorsque la voie est libre.";
@@ -174,18 +176,18 @@ function signBehavior(p){
   if(p.cat==="interdiction") return "Ne réalise pas la manœuvre ou n’emprunte pas la voie interdite par ce panneau; poursuis par un itinéraire autorisé.";
   return "Lis l’information indiquée, vérifie qu’elle concerne ta direction et ton véhicule, puis suis l’itinéraire ou le service annoncé sans manœuvre brusque.";
 }
-function signExample(p){ var text=p.exemple||''; if(!text || /^(Panneau extrait directement|Observe ce panneau dans son contexte|Imagine que tu rencontres ce panneau)/i.test(text)) return ''; return text; }
+function signExample(p){ var text=localizedSign(p,'exemple')||''; if(!text || /^(Panneau extrait directement|Observe ce panneau dans son contexte|Imagine que tu rencontres ce panneau)/i.test(text)) return ''; return text; }
 function signSanctions(p){ return p.sanctions || p.sanction || ''; }
 function renderSigns(cat, query){
   var grid = document.getElementById('signGrid');
   currentCat = cat || currentCat; currentQuery = (query==null?currentQuery:query).trim().toLowerCase();
   var list = currentCat === 'tous' ? PANNEAUX.slice() : PANNEAUX.filter(function(p){ return p.cat === currentCat; });
-  if(currentQuery) list = list.filter(function(p){ return [p.nom,p.code,p.cat,p.signif].join(' ').toLowerCase().indexOf(currentQuery)!==-1; });
+  if(currentQuery) list = list.filter(function(p){ return [localizedSign(p,'nom'),p.code,p.cat,localizedSign(p,'signif')].join(' ').toLowerCase().indexOf(currentQuery)!==-1; });
   document.getElementById('signCount').textContent = list.length+' panneau'+(list.length>1?'x':'')+' affiché'+(list.length>1?'s':'');
   if(!list.length){ grid.innerHTML='<div class="empty-state">Aucun panneau ne correspond à cette recherche.</div>'; return; }
   grid.innerHTML = list.map(function(p){
-    return '<div class="sign-tile" data-id="'+esc(p.id)+'" tabindex="0" role="button" aria-label="Ouvrir la fiche : '+esc(p.nom)+'">'+
-      '<div class="sign-image-wrap">'+spSignSVG(p,92)+'</div>'+'<div class="sign-code">'+esc(p.code||'')+'</div><div class="sign-name">'+esc(p.nom)+'</div>' +
+    return '<div class="sign-tile" data-id="'+esc(p.id)+'" tabindex="0" role="button" aria-label="Ouvrir la fiche : '+esc(localizedSign(p,'nom'))+'">'+
+      '<div class="sign-image-wrap">'+spSignSVG(p,92)+'</div>'+'<div class="sign-code">'+esc(p.code||'')+'</div><div class="sign-name">'+esc(localizedSign(p,'nom'))+'</div>' +
       stationDetails(p) +
     '</div>';
   }).join('');
@@ -203,6 +205,9 @@ document.getElementById('catTabs').addEventListener('click', function(e){
 updateSignStats();
 renderSigns('tous');
 document.getElementById('signSearch').addEventListener('input', function(e){ renderSigns(currentCat,e.target.value); });
+document.addEventListener('sp:language-changed', function(){
+  renderSigns(currentCat, currentQuery);
+});
 
 function openSign(id){
   var p = PANNEAUX.filter(function(x){return x.id===id;})[0];
@@ -210,12 +215,12 @@ function openSign(id){
   document.getElementById('signModalContent').innerHTML =
     '<button type="button" class="modal-close" id="closeSign" aria-label="Fermer la fiche du panneau">×</button>'+
       '<div class="center" style="margin-bottom:10px;">'+spSignSVG(p,140)+'</div>'+stationDetails(p)+
-    '<h3 class="center" id="signModalTitle">'+esc(p.nom)+'</h3>'+
-    (p.signif && p.signif.trim().toLowerCase() !== (p.nom||'').trim().toLowerCase() ? '<div class="sign-detail-block"><strong>Précision</strong><p>'+esc(p.signif)+'</p></div>' : '')+
+    '<h3 class="center" id="signModalTitle">'+esc(localizedSign(p,'nom'))+'</h3>'+
+    (localizedSign(p,'signif') && localizedSign(p,'signif').trim().toLowerCase() !== (localizedSign(p,'nom')||'').trim().toLowerCase() ? '<div class="sign-detail-block"><strong>Précision</strong><p>'+esc(localizedSign(p,'signif'))+'</p></div>' : '')+
     '<div class="sign-detail-block sign-action-block"><strong>🚗 Comportement attendu</strong><p>'+esc(signBehavior(p))+'</p></div>'+
     (signExample(p) ? '<div class="sign-detail-block"><strong>🧭 Exemple concret</strong><p>'+esc(signExample(p))+'</p></div>' : '')+
     (signSanctions(p) ? '<div class="sign-detail-block"><strong>⚠️ Sanctions abordées dans la leçon</strong><p>'+esc(signSanctions(p))+'</p></div>' : '')+
-    '<div class="sign-detail-block sign-memory-block"><strong>🧠 À retenir pour apprendre</strong><div class="sign-memory-grid"><div><span>1 · Reconnaître</span><p>'+esc(p.reconnaissance || p.nom || p.signif || 'Observer la forme, la couleur et le pictogramme du panneau.')+'</p></div><div><span>2 · Agir</span><p>'+esc(signBehavior(p))+'</p></div><div><span>3 · Mémoriser</span><p>'+esc(p.retenir || p.signif)+'</p></div></div></div>'+
+    '<div class="sign-detail-block sign-memory-block"><strong>🧠 À retenir pour apprendre</strong><div class="sign-memory-grid"><div><span>1 · Reconnaître</span><p>'+esc(localizedSign(p,'nom') || localizedSign(p,'signif') || 'Observer la forme, la couleur et le pictogramme du panneau.')+'</p></div><div><span>2 · Agir</span><p>'+esc(signBehavior(p))+'</p></div><div><span>3 · Mémoriser</span><p>'+esc(localizedSign(p,'signif'))+'</p></div></div></div>'+
     '';
   document.dispatchEvent(new CustomEvent('sp:sign-modal-opened'));
   document.getElementById('signModal').classList.add('open');

@@ -76,7 +76,7 @@ function spHeader(active) {
       .join("");
   return (
     "" +
-    '<a class="skip-link" href="#main-content">Aller au contenu principal</a>' +
+    '<a class="skip-link" href="#main-content" data-i18n="skip_main">Aller au contenu principal</a>' +
     '<header class="site-header">' +
     '<div class="container">' +
     '<a href="index.html" class="brand">' +
@@ -87,7 +87,7 @@ function spHeader(active) {
     nav +
     "</nav>" +
     '<div class="header-actions">' +
-    '<button type="button" class="icon-btn" id="langToggle" aria-label="Changer de langue (démonstration Wolof)" title="Wolof (démonstration)" style="font-size:.72rem;font-weight:700;">WO</button>' +
+    '<button type="button" class="icon-btn" id="langToggle" aria-label="Changer de langue" title="Wolof" style="font-size:.72rem;font-weight:700;">WO</button>' +
     '<button type="button" class="icon-btn" id="themeToggle" aria-label="Changer de thème"></button>' +
     '<span class="sr-only" id="navStatus" aria-live="polite"></span>' +
     '<a href="compte.html" class="btn btn-light btn-sm" style="display:none" id="headerProfileBtn"><svg class="hdr-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="hdr-label">Mon compte</span></a>' +
@@ -113,34 +113,34 @@ function spFooter() {
     "</div>" +
     '<p style="max-width:34ch;" data-i18n="footer_tagline">Apprends le code. Maîtrise la conduite. Décroche ton permis — une préparation pensée pour les réalités sénégalaises de la route.</p>' +
     '<div class="footer-cta">' +
-    "<p>Commence aujourd'hui, depuis ton téléphone.</p>" +
-    '<a href="permis.html" class="btn btn-primary btn-sm">Choisir mon permis</a>' +
+    '<p data-i18n="footer_start">Commence aujourd’hui, depuis ton téléphone.</p>' +
+    '<a href="permis.html" class="btn btn-primary btn-sm" data-i18n="footer_choose">Choisir mon permis</a>' +
     "</div>" +
     "</div>" +
-    "<div><h4>Apprendre</h4>" +
-    '<a href="code-route.html">Code de la route</a>' +
-    '<a href="conduire.html">Apprendre à conduire</a>' +
-    '<a href="manoeuvres.html">Manœuvres</a>' +
-    '<a href="videotheque.html">Vidéothèque</a>' +
+    '<div><h4 data-i18n="footer_learn">Apprendre</h4>' +
+    '<a href="code-route.html" data-i18n="nav_code">Code de la route</a>' +
+    '<a href="conduire.html" data-i18n="nav_conduire">Apprendre à conduire</a>' +
+    '<a href="manoeuvres.html" data-i18n="nav_manoeuvres">Manœuvres</a>' +
+    '<a href="videotheque.html" data-i18n="footer_videos">Vidéothèque</a>' +
     "</div>" +
-    "<div><h4>S'évaluer</h4>" +
-    '<a href="quiz.html">Quiz thématiques</a>' +
-    '<a href="examen.html">Examen blanc</a>' +
-    '<a href="progression.html">Ma progression</a>' +
-    '<a href="conseils-examen.html">Conseils pour l\'examen</a>' +
+    '<div><h4 data-i18n="footer_evaluate">S’évaluer</h4>' +
+    '<a href="quiz.html" data-i18n="footer_quizzes">Quiz thématiques</a>' +
+    '<a href="examen.html" data-i18n="nav_examen">Examen blanc</a>' +
+    '<a href="progression.html" data-i18n="nav_progression">Ma progression</a>' +
+    '<a href="conseils-examen.html" data-i18n="footer_advice">Conseils pour l’examen</a>' +
     "</div>" +
-    "<div><h4>Ressources</h4>" +
-    '<a href="glossaire.html">Glossaire</a>' +
-    '<a href="carte-senegal.html">Carte du Sénégal</a>' +
-    '<a href="espace-auto-ecole.html">Espace auto-école</a>' +
-    '<a href="offres.html">Offres auto-école</a>' +
-    '<a href="admin.html">Espace administrateur</a>' +
-    '<a href="permis.html">Choisir mon permis</a>' +
+    '<div><h4 data-i18n="footer_resources">Ressources</h4>' +
+    '<a href="glossaire.html" data-i18n="nav_glossaire">Glossaire</a>' +
+    '<a href="carte-senegal.html" data-i18n="nav_carte">Carte du Sénégal</a>' +
+    '<a href="espace-auto-ecole.html" data-i18n="nav_espace_auto_ecole">Espace auto-école</a>' +
+    '<a href="offres.html" data-i18n="nav_offres">Offres auto-école</a>' +
+    '<a href="admin.html" data-i18n="footer_admin">Espace administrateur</a>' +
+    '<a href="permis.html" data-i18n="footer_choose">Choisir mon permis</a>' +
     "</div>" +
     "</div>" +
     '<div class="footer-bottom">' +
-    "<span>© 2026 SunuPermis — prototype pédagogique, indépendant de l'administration sénégalaise.</span>" +
-    "<span>Les règles doivent être confirmées auprès de l'ANASER ou d'une auto-école agréée.</span>" +
+    '<span data-i18n="footer_disclaimer">© 2026 SunuPermis — prototype pédagogique, indépendant de l’administration sénégalaise.</span>' +
+    '<span data-i18n="footer_note">Les règles doivent être confirmées auprès de l’ANASER ou d’une auto-école agréée.</span>' +
     "</div>" +
     "</div>" +
     "</footer>" +
@@ -156,6 +156,7 @@ function injectHeader(active) {
     if (window.__SP_API && typeof window.__SP_API.applyHeader === "function") {
       window.__SP_API.applyHeader();
     }
+    if (typeof spApplyLang === "function") spApplyLang();
   }
 }
 
@@ -164,6 +165,7 @@ function injectFooter() {
   if (placeholder) {
     placeholder.outerHTML = spFooter();
   }
+  if (typeof spApplyLang === "function") spApplyLang();
   // Add main.js after footer injection
   var script = document.createElement("script");
   script.src = "js/main.js";

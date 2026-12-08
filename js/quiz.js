@@ -1,6 +1,10 @@
 /* SunuPermis — moteur de quiz thématique */
 var SPQuiz = (function(){
   var state = { list: [], i: 0, score: 0, theme: 'tous', answered:false, best:0 };
+  function isWo(){return typeof spGetLang==='function' && spGetLang()==='wo';}
+  function qText(q){return isWo() && q.woQ ? q.woQ : q.q;}
+  function qAnswers(q){return isWo() && q.woRep ? q.woRep : q.rep;}
+  function qExplanation(q){return isWo() && q.woExp ? q.woExp : q.exp;}
   function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function start(theme,count){
     state.theme=theme; var pool=theme==='tous'?QUIZ_BANK:QUIZ_BANK.filter(function(q){return q.theme===theme;});
@@ -10,10 +14,10 @@ var SPQuiz = (function(){
   }
   function render(){
     var shell=document.getElementById('quizArea'); if(state.i>=state.list.length){renderResult();return;}
-    var q=state.list[state.i], answers=shuffle(q.rep.map(function(r,idx){return {text:r,idx:idx};}));
+    var q=state.list[state.i], answers=shuffle(qAnswers(q).map(function(r,idx){return {text:r,idx:idx};}));
     shell.innerHTML='<div class="quiz-progress"><div><strong>Question '+(state.i+1)+' / '+state.list.length+'</strong><span class="quiz-progress-label"> · '+state.score+' bonne'+(state.score>1?'s':'')+' réponse'+(state.score>1?'s':'')+'</span></div><span class="badge badge-accent">'+q.theme+'</span></div>'+
       '<div class="quiz-progress-line"><span style="width:'+Math.round(state.i/state.list.length*100)+'%"></span></div>'+
-      '<div class="quiz-card">'+mediaFor(q)+'<div class="quiz-question-head"><span class="badge">Défi '+(state.i+1)+'</span><span class="quiz-status">Une seule réponse</span></div><h3 class="quiz-title">'+q.q+'</h3>'+
+      '<div class="quiz-card">'+mediaFor(q)+'<div class="quiz-question-head"><span class="badge">Défi '+(state.i+1)+'</span><span class="quiz-status">Une seule réponse</span></div><h3 class="quiz-title">'+qText(q)+'</h3>'+
       '<ul class="answer-list">'+answers.map(function(a,i){return '<li><button data-idx="'+a.idx+'"><span class="answer-letter">'+String.fromCharCode(65+i)+'</span><span>'+a.text+'</span></button></li>';}).join('')+'</ul>'+
       '<div class="quiz-explain" id="quizExplain" aria-live="polite"></div>'+
       '<div class="quiz-nav"><button class="btn btn-outline btn-sm" id="quizQuit">Quitter</button><button class="btn btn-primary btn-sm" id="quizNext" style="display:none;">'+(state.i===state.list.length-1?'Voir le résultat':'Question suivante →')+'</button></div></div>';
@@ -30,7 +34,7 @@ var SPQuiz = (function(){
     if(state.answered)return; state.answered=true; var q=state.list[state.i],shell=document.getElementById('quizArea');
     shell.querySelectorAll('.answer-list button').forEach(function(b){b.disabled=true;if(+b.dataset.idx===q.correct)b.classList.add('correct');else if(+b.dataset.idx===idx)b.classList.add('incorrect');});
     if(idx===q.correct)state.score++;
-    var exp=document.getElementById('quizExplain');exp.innerHTML='<strong>'+ (idx===q.correct?'Bonne réponse.':'Réponse à revoir.')+'</strong> '+q.exp+(q.verified?' <span class="badge badge-verified">Vérifié</span>':' <span class="badge badge-accent">À confirmer</span>');exp.classList.add('show');
+    var exp=document.getElementById('quizExplain');exp.innerHTML='<strong>'+ (idx===q.correct?'Bonne réponse.':'Réponse à revoir.')+'</strong> '+qExplanation(q)+(q.verified?' <span class="badge badge-verified">Vérifié</span>':' <span class="badge badge-accent">À confirmer</span>');exp.classList.add('show');
     var next=document.getElementById('quizNext');next.style.display='inline-flex';next.onclick=function(){state.i++;state.answered=false;render();};
   }
   function renderResult(){
@@ -41,5 +45,7 @@ var SPQuiz = (function(){
     if(window.spAnimateScoreRing)spAnimateScoreRing(shell);
     document.getElementById('quizRestart').addEventListener('click',function(){start(state.theme,state.list.length);});
   }
-  return {start:start};
+  function refresh(){ if(state.list.length) render(); }
+  document.addEventListener('sp:language-changed', refresh);
+  return {start:start, refresh:refresh};
 })();
