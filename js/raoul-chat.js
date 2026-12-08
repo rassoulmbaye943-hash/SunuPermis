@@ -202,7 +202,7 @@
       }
 
       if (i + 1 < lignes.length && ligne.indexOf('|') !== -1 && estSeparateurTableau(lignes[i + 1])) {
-        i = ajouterTableau(i + 1) - 1;
+        i = ajouterTableau(i);
         continue;
       }
 
