@@ -21,9 +21,12 @@ Configure ensuite les variables dans `.env` :
 - `GROQ_API_KEY` : facultative, nécessaire à l’assistant Raoul. Garde-la dans `.env` en local ou dans les variables d’environnement du serveur (par exemple Vercel), jamais dans le navigateur.
 - `GROQ_MODEL` : modèle Groq de Raoul; par défaut `openai/gpt-oss-20b`.
 - `GROQ_TIMEOUT` : délai maximal de l’appel Groq en millisecondes (20 000 par défaut).
+- `SOYNADE_API_KEY` : facultative pour le chat écrit, nécessaire à la reconnaissance vocale et à la voix naturelle française/wolof de Raoul. À configurer uniquement côté serveur/Vercel.
 - `CORS_ORIGINS` : domaines autorisés, séparés par des virgules.
 
 Ne publie jamais `.env`, une clé API ou les données contenues dans `server/data/`.
+
+Pour la conversation orale, Raoul utilise Soynade (reconnaissance vocale française/wolof et synthèse vocale Oolel Voices v2). Ajoute `SOYNADE_API_KEY` dans les variables d’environnement du serveur ou de Vercel. La clé n’est jamais envoyée au navigateur. Sans cette clé, le chat écrit reste utilisable, mais les fonctions vocales ne le sont pas.
 
 Raoul utilise l’API Groq compatible OpenAI `https://api.groq.com/openai/v1/chat/completions`. Configure `GROQ_API_KEY` côté serveur avant de l’utiliser; le modèle par défaut est `openai/gpt-oss-20b`. Aucun appel externe n’est requis pour lancer les tests.
 Les anciennes variables `NVIDIA_API_KEY`, `NVIDIA_MODEL` et `GEMINI_API_KEY` ne sont plus utilisées par le serveur.
