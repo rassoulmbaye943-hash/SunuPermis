@@ -276,14 +276,15 @@ var PANNEAUX = [
     "image": "assets/panneaux/pdf-028.png",
     "cat": "indication",
     "forme": "image",
-    "nom": "Section de route à 3 voies affectées.",
-    "signif": "Section de route à 3 voies affectées.",
+    "nom": "Section de route à trois voies affectées (une voie dans un sens et deux voies dans l’autre).",
+    "signif": "Ce panneau indique une section de chaussée comportant trois voies : une seule voie est affectée à un sens de circulation et deux voies à l’autre sens. Il ne donne pas, à lui seul, une priorité.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "Wàll wu yoon wi am 3 voies yu ñu jagleel.",
-    "woSignif": "Wàll wu yoon wi am 3 voies yu ñu jagleel.",
+    "woNom": "Wàllu yoon wu am ñetti voie: benn ci benn jubluwaay, ñaari ci jubluwaay wi ko dëpp.",
+    "woSignif": "Yoon wi am na ñetti voie: benn voie rekk ci benn jubluwaay, ñaari voie ci jubluwaay wi ko dëpp. Panneau bii kenn du ko jëfandikoo ngir xam ku am njëkkal.",
     "woExemple": "Seetal panneau bii ci li mu nekke, xam xaalad bi mu yégle, te jëfe ndigalum doxalin bi aju ci moom.",
-    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
+    "woComportement": "Xoolal jubluwaay yi flèche yi wone te des ci voie bi ñu jagleel sa jubluwaay. Toppal rëdd yi ci suuf te bul dugg mukk ci voie bi ñu jagleel jubluwaay wi ko dëpp. Panneau bii dafay leeral séddale voie yi; du la jox njëkkal.",
+    "comportement": "Repère le sens de circulation indiqué par les flèches et reste dans la voie affectée à ton sens. Respecte les lignes au sol et ne t’engage jamais dans une voie réservée au sens opposé. Ce panneau décrit la répartition des voies : il ne t’accorde pas une priorité."
   },
   {
     "id": "pdf029",
@@ -291,14 +292,15 @@ var PANNEAUX = [
     "image": "assets/panneaux/pdf-029.png",
     "cat": "indication",
     "forme": "image",
-    "nom": "Fin d'un créneau de dépassement à trois voies affectées.",
-    "signif": "Fin d'un créneau de dépassement à trois voies affectées.",
+    "nom": "Fin d’un créneau de dépassement à trois voies affectées.",
+    "signif": "Ce panneau annonce la fin d’un créneau où ton sens de circulation disposait de deux voies, dont une permettait le dépassement. La voie supplémentaire se termine et la circulation doit se rabattre sur une seule voie dans ton sens.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "Jeexitalu voie buñuy jaar ngir rawante, ci yoon wu am ñetti voies yu ñu jagleel.",
-    "woSignif": "Jeexitalu voie buñuy jaar ngir rawante, ci yoon wu am ñetti voies yu ñu jagleel.",
+    "woNom": "Jeexitalu créneau bu rawante ci yoon wu am ñetti voie yu ñu jagleel.",
+    "woSignif": "Panneau bii dafay yégle ne créneau bu rawante bi jeex na. Ci sa jubluwaay, ñaari voie yi dañuy dellu benn voie.",
     "woExemple": "Seetal panneau bii ci li mu nekke, xam xaalad bi mu yégle, te jëfe ndigalum doxalin bi aju ci moom.",
-    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
+    "woComportement": "Waajal dellu ci voie bi di kontine. Seetal rétroviseur yi ak angle mort, yëgle sa rabattement te dugg ci voie bi te bul forcee beneen oto mu frein. Bul rawati bu rëdd yi walla panneau yi mayatul.",
+    "comportement": "Prépare-toi à rejoindre la voie qui continue. Vérifie les rétroviseurs et l’angle mort, signale ton rabattement et insère-toi sans obliger un autre conducteur à freiner. Ne dépasse plus lorsque le marquage ou la signalisation ne l’autorise plus."
   },
   {
     "id": "pdf030",
@@ -306,14 +308,15 @@ var PANNEAUX = [
     "image": "assets/panneaux/pdf-030.png",
     "cat": "indication",
     "forme": "image",
-    "nom": "Créneau de dépassement à 3 voies affectées.",
-    "signif": "Créneau de dépassement à 3 voies affectées.",
+    "nom": "Créneau de dépassement à trois voies affectées (deux voies dans un sens et une voie dans l’autre).",
+    "signif": "Ce panneau indique le début d’un créneau de dépassement à trois voies : deux voies sont affectées à ton sens de circulation et une seule à celui des véhicules venant en sens inverse.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "Voie buñuy jaar ngir rawante, ci yoon wu am 3 voies yu ñu jagleel.",
-    "woSignif": "Voie buñuy jaar ngir rawante, ci yoon wu am 3 voies yu ñu jagleel.",
+    "woNom": "Tàmbaliku créneau bu rawante ci ñetti voie: ñaari voie ci sa jubluwaay, benn ci jubluwaay wi jóge kanam.",
+    "woSignif": "Panneau bii dafay wone tàmbaliku benn créneau bu rawante. Ñaari voie dañu jagleel sa jubluwaay, benn voie rekk ñi jóge kanam.",
     "woExemple": "Seetal panneau bii ci li mu nekke, xam xaalad bi mu yégle, te jëfe ndigalum doxalin bi aju ci moom.",
-    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
+    "woComportement": "Jëfandikool voie bi yokk ngir rawante rekk bu rëdd yi mayee te gis-gis bi ak diggante bi amee kaaraange. Seetal oto yi jóge kanam te dellu ci sa voie bala créneau bi jeex. Bul jàpp voie boobu ni voie bu benn jubluwaay rekk la.",
+    "comportement": "Utilise la voie supplémentaire pour dépasser uniquement si le marquage au sol l’autorise et si la visibilité, la distance et l’absence de danger le permettent. Surveille les véhicules venant en sens inverse et rabats-toi avant la fin du créneau. Ne considère pas cette voie comme une voie à sens unique."
   },
   {
     "id": "pdf031",
@@ -321,14 +324,15 @@ var PANNEAUX = [
     "image": "assets/panneaux/pdf-031.png",
     "cat": "indication",
     "forme": "image",
-    "nom": "Présignalisation d'un créneau de dépassement ou d'une section de route à chaussées séparées.",
-    "signif": "Présignalisation d'un créneau de dépassement ou d'une section de route à chaussées séparées.",
+    "nom": "Présignalisation d’un créneau de dépassement ou d’une section de route à chaussées séparées.",
+    "signif": "Ce panneau annonce à l’avance l’approche soit d’un créneau de dépassement à trois voies, soit d’une section où les chaussées des deux sens sont séparées. Il informe sur la configuration à venir ; il ne signifie pas que tu peux dépasser immédiatement.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "Avèrtisma bu njëkk ci ab yoon wu ñu mën a dépasse walla ci benn wàll bu yoon wi am ay chaussées yu séparate.",
-    "woSignif": "Avèrtisma bu njëkk ci ab yoon wu ñu mën a dépasse walla ci benn wàll bu yoon wi am ay chaussées yu séparate.",
+    "woNom": "Yégle bu njëkk ci créneau bu rawante walla ci wàll wu ñaari chaussée yi séparé.",
+    "woSignif": "Panneau bii dafay yégle lu jiitu ne ngay jege créneau bu rawante ci ñetti voie, walla yoon wu chaussée yi ñaari jubluwaay séparé. Du tekki ne mën nga rawante léegi.",
     "woExemple": "Seetal panneau bii ak li ko wër, xam xaalis bi muy yégle te topp ndigalu doxalin bi aju ci xaalis boobu.",
-    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
+    "woComportement": "Waajal soppi nekkinu yoon wi, dëppale sa gaawaay te seetal panneau yi ak rëdd yi ci suuf. Des ci sa voie ba rëdd yi ak panneau yi mayee beneen manœuvre ci leer. Panneau bii yégle la rekk; du joxe njëkkal.",
+    "comportement": "Anticipe le changement de configuration, adapte ton allure et observe les panneaux complémentaires ainsi que le marquage au sol. Garde ta voie jusqu’à ce que les lignes et la signalisation autorisent clairement une autre manœuvre. Ce panneau de présignalisation ne donne aucune priorité."
   },
   {
     "id": "pdf032",
