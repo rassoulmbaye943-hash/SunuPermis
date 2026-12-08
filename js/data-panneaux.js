@@ -6,14 +6,14 @@ var PANNEAUX = [
     "image": "assets/panneaux/pdf-001.png",
     "cat": "indication",
     "forme": "image",
-    "nom": "Sortie d'autoroute.",
-    "signif": "Sortie d'autoroute.",
+    "nom": "Présignalisation d’un créneau de dépassement ou d’une section de route à chaussées séparées.",
+    "signif": "Ce panneau annonce à l’avance l’approche soit d’un créneau de dépassement à trois voies, soit d’une section où les chaussées des deux sens sont séparées. Il informe sur la configuration à venir ; il ne signifie pas que tu peux dépasser immédiatement.",
     "exemple": "Observe ce panneau dans son contexte, identifie la situation annoncée et applique la règle de conduite correspondante.",
     "verified": false,
-    "woNom": "Génnukaay ci autoroute.",
-    "woSignif": "Génnukaay ci autoroute.",
+    "woNom": "Yégle bu njëkk ci créneau bu rawante walla ci wàll wu ñaari chaussée yi séparé.",
+    "woSignif": "Panneau bii dafay yégle lu jiitu ne ngay jege créneau bu rawante ci ñetti voie, walla yoon wu chaussée yi ñaari jubluwaay séparé. Du tekki ne mën nga rawante léegi.",
     "woExemple": "Xoolal panneau bii ci xaalatu yoon wi, xam xaalat bi muy yégle te topp ndigalum dawal bi mu aju.",
-    "woComportement": "Xool xibaar bi te topp yoon wi ak xel mu dal."
+    "woComportement": "Waajal soppi nekkinu yoon wi, dëppale sa gaawaay te seetal panneau yi ak rëdd yi ci suuf. Des ci sa voie ba rëdd yi ak panneau yi mayee beneen manœuvre ci leer. Panneau bii yégle la rekk; du joxe njëkkal."
   },
   {
     "id": "pdf005",
