@@ -110,11 +110,10 @@ function createRoutes(repo) {
 
   function detecterLangue(message) {
     const texte = String(message || '').toLocaleLowerCase('fr');
-    const motsWolof = /\b(?:nanga|nga|mangi|maangi|waaw|deedeet|déedéet|jamm|jàmm|rekk|rek|ci|ak|bu|bëgg|begg|xam|xamuma|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|sa|seen|lii|loolu|mooy|yow|nit|yoon|jëfandikoo|jefandikoo|na|la|leen|bokk|jëkk|jamm)\b/gi;
+    const motsWolof = /\\b(?:naka|nanga|nga|mangi|maangi|waaw|deedeet|déedéet|jamm|jàmm|rekk|rek|bëgg|begg|xam|xamuma|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|seen|lii|loolu|mooy|yow|nit|yoon|jëfandikoo|jefandikoo|def|bokk|jëkk)\\b/gi;
     const correspondances = texte.match(motsWolof) || [];
-    return correspondances.length >= 2 || /^(?:waaw|déedéet|deedeet|jamm|jàmm|nanga def)\b/i.test(texte.trim()) ? 'wo' : 'fr';
+    return correspondances.length >= 2 || /^(?:waaw|déedéet|deedeet|jamm|jàmm|nanga def|naka nga def)\\b/i.test(texte.trim()) ? 'wo' : 'fr';
   }
-
   /**
    * Transcription vocale et synthèse vocale Wolof/Français.
    * La clé Soynade reste exclusivement côté serveur.
