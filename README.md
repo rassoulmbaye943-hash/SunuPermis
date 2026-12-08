@@ -21,12 +21,11 @@ Configure ensuite les variables dans `.env` :
 - `GROQ_API_KEY` : facultative, nécessaire à l’assistant Raoul. Garde-la dans `.env` en local ou dans les variables d’environnement du serveur (par exemple Vercel), jamais dans le navigateur.
 - `GROQ_MODEL` : modèle Groq de Raoul; par défaut `openai/gpt-oss-20b`.
 - `GROQ_TIMEOUT` : délai maximal de l’appel Groq en millisecondes (20 000 par défaut).
-- `VOICE_SERVICE_URL` et `VOICE_SERVICE_TOKEN` : nécessaires pour relier l'API Vercel au microservice vocal open source décrit dans `voice-service/README.md`. Les secrets restent côté serveur.
 - `CORS_ORIGINS` : domaines autorisés, séparés par des virgules.
 
 Ne publie jamais `.env`, une clé API ou les données contenues dans `server/data/`.
 
-Pour la conversation orale, Raoul utilise un microservice Python séparé : M-Kiriku ASR pour le wolof, Whisper Small pour la transcription française et ADIA TTS pour la voix wolof. La voix française utilise la synthèse vocale native du navigateur. Les modèles ne sont pas chargés dans les fonctions Vercel : consulte `voice-service/README.md` pour l'installation, l'hébergement et les limites. Le code et les modèles sont open source, mais l'hébergement permanent des modèles peut avoir un coût.
+Les fonctions vocales avancées sont temporairement en pause, dans l’attente d’un financement et du choix d’une solution d’hébergement adaptée. Le chat écrit de Raoul reste disponible. La lecture des réponses en français peut utiliser la voix native du navigateur lorsqu’elle est prise en charge.
 
 Raoul utilise l’API Groq compatible OpenAI `https://api.groq.com/openai/v1/chat/completions`. Configure `GROQ_API_KEY` côté serveur avant de l’utiliser; le modèle par défaut est `openai/gpt-oss-20b`. Aucun appel externe n’est requis pour lancer les tests.
 Les anciennes variables `NVIDIA_API_KEY`, `NVIDIA_MODEL` et `GEMINI_API_KEY` ne sont plus utilisées par le serveur.
