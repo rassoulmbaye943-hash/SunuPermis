@@ -120,92 +120,18 @@ function createRoutes(repo) {
       /^(?:waaw|déedéet|deedeet|déet|jamm|jàmm|nanga def|naka nga def|jërejëf)\b/i.test(texte.trim())
       ? 'wo' : 'fr';
   }
-  /**
-   * Passerelle vocale vers le microservice open source M-Kiriku ASR / ADIA TTS.
-   * Les modèles lourds ne sont pas chargés dans les fonctions serverless Vercel.
-   */
-  function voiceServiceConfig() {
-    const baseUrl = String(process.env.VOICE_SERVICE_URL || '').trim().replace(/\\/$/, '');
-    const token = String(process.env.VOICE_SERVICE_TOKEN || '').trim();
-    return { baseUrl, token };
-  }
-
-  router.post('/voice/transcribe', express.raw({ type: 'audio/*', limit: '15mb' }), async (req, res) => {
-    try {
-      const { baseUrl, token } = voiceServiceConfig();
-      if (!baseUrl || !token) {
-        return res.status(503).json({ erreur: 'Le service vocal open source n’est pas encore configuré.' });
-      }
-      if (!Buffer.isBuffer(req.body) || req.body.length < 100) {
-        return res.status(400).json({ erreur: 'Aucun enregistrement audio exploitable n’a été reçu.' });
-      }
-      const language = req.query.language === 'wo' ? 'wo' : 'fr';
-      const response = await fetch(baseUrl + '/transcribe?language=' + language, {
-        method: 'POST',
-        headers: {
-          Authorization: 'Bearer ' + token,
-          'Content-Type': req.get('content-type') || 'audio/wav'
-        },
-        body: req.body,
-        signal: AbortSignal.timeout(120000)
-      });
-      if (!response.ok) {
-        const detail = await response.text().catch(() => '');
-        console.error('Service vocal transcription HTTP', response.status, detail.slice(0, 300));
-        return res.status(response.status === 401 ? 503 : 502).json({
-          erreur: 'La transcription vocale est momentanément indisponible. Réessaie.'
-        });
-      }
-      const data = await response.json();
-      const texte = typeof data.texte === 'string' ? data.texte.trim() : '';
-      if (!texte) return res.status(422).json({ erreur: 'Je n’ai pas réussi à comprendre cet enregistrement. Réessaie plus lentement.' });
-      return res.json({ texte, langue: language });
-    } catch (error) {
-      console.error('Erreur transcription Raoul :', error.name || 'Erreur inconnue');
-      return res.status(502).json({ erreur: 'Le service de transcription ne répond pas actuellement.' });
-    }
+  // Les services vocaux avancés sont volontairement désactivés en attendant
+  // un financement et le choix d'un hébergement adapté.
+  router.post('/voice/transcribe', express.raw({ type: 'audio/*', limit: '15mb' }), (req, res) => {
+    return res.status(503).json({
+      erreur: 'La reconnaissance vocale est temporairement indisponible. Tu peux toujours discuter avec Raoul par écrit.'
+    });
   });
 
-  router.post('/voice/speak', async (req, res) => {
-    try {
-      const { baseUrl, token } = voiceServiceConfig();
-      if (!baseUrl || !token) {
-        return res.status(503).json({ erreur: 'Le service vocal open source n’est pas encore configuré.' });
-      }
-      const texte = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
-      const language = req.body?.language === 'wo' ? 'wo' : 'fr';
-      if (!texte) return res.status(400).json({ erreur: 'Aucun texte à lire.' });
-      if (language !== 'wo') return res.status(400).json({ erreur: 'La synthèse serveur est réservée au wolof. Le français utilise la voix du navigateur.' });
-      if (texte.length > 200) return res.status(413).json({ erreur: 'Le passage à lire doit contenir 200 caractères maximum.' });
-      const response = await fetch(baseUrl + '/speak', {
-        method: 'POST',
-        headers: {
-          Authorization: 'Bearer ' + token,
-          'Content-Type': 'application/json',
-          Accept: 'audio/wav'
-        },
-        body: JSON.stringify({ text: texte }),
-        signal: AbortSignal.timeout(120000)
-      });
-      if (!response.ok) {
-        const detail = await response.text().catch(() => '');
-        console.error('Service vocal synthèse HTTP', response.status, detail.slice(0, 300));
-        return res.status(response.status === 401 ? 503 : 502).json({
-          erreur: 'La voix wolof de Raoul est momentanément indisponible.'
-        });
-      }
-      const audio = Buffer.from(await response.arrayBuffer());
-      res.set({
-        'Content-Type': response.headers.get('content-type') || 'audio/wav',
-        'Content-Length': String(audio.length),
-        'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff'
-      });
-      return res.send(audio);
-    } catch (error) {
-      console.error('Erreur synthèse Raoul :', error.name || 'Erreur inconnue');
-      return res.status(502).json({ erreur: 'Le service de synthèse wolof ne répond pas actuellement.' });
-    }
+  router.post('/voice/speak', (req, res) => {
+    return res.status(503).json({
+      erreur: 'La voix wolof de Raoul sera réactivée lorsqu’un service vocal adapté sera financé.'
+    });
   });
 
   /**
