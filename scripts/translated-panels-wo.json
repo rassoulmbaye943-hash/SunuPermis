@@ -30,8 +30,8 @@
   {
     "index": 4,
     "code": "SIG-005",
-    "nom": "MS Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
-    "signif": "MS Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "nom": "Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
+    "signif": "Jeexitalu yoonu vélo walla bant bu ñu digal te jagleel vélo yu am ñaari walla ñetti roue.",
     "exemple": "Seetal panneau bii ci ni mu tege, xam li mu di yégle te topp ndigalug doxalin gi ko aju."
   },
   {
@@ -44,8 +44,8 @@
   {
     "index": 6,
     "code": "SIG-007",
-    "nom": "KL p Barab bu doxandéem yi rekk.",
-    "signif": "KL p Barab bu doxandéem yi rekk.",
+    "nom": "Barab bu doxandéem yi rekk.",
+    "signif": "Barab bu doxandéem yi rekk.",
     "exemple": "Seetal panneau bi ci li ko wër, xam xaalis bi muy yëgle te topp ndigalum yoon wi aju ci moom."
   },
   {
@@ -79,8 +79,8 @@
   {
     "index": 11,
     "code": "SIG-012",
-    "nom": "v Jeexitalu yoon wu dugg ci moom am ay sart.",
-    "signif": "v Jeexitalu yoon wu dugg ci moom am ay sart.",
+    "nom": "Jeexitalu yoon wu am ay sart ci dugg.",
+    "signif": "Jeexitalu yoon wu am ay sart ci dugg.",
     "exemple": "Seetal pano bii ak li ko wër, xam li mu di yégle, te jëfe ndigalum doxalin bi mu aju ci."
   },
   {
@@ -205,8 +205,8 @@
   {
     "index": 29,
     "code": "SIG-030",
-    "nom": "K Bérab bi ñu jagleel doxandéem yi ngir jaar.",
-    "signif": "K Bérab bi ñu jagleel doxandéem yi ngir jaar.",
+    "nom": "Bérab bi ñu jagleel doxandéem yi ngir jaar.",
+    "signif": "Bérab bi ñu jagleel doxandéem yi ngir jaar.",
     "exemple": "Seetal panneau bii ak li ko wër, xam li mu lay yëgal te topp ndigal biy aju ci ni ngay doxal."
   },
   {
@@ -275,8 +275,8 @@
   {
     "index": 39,
     "code": "SIG-040",
-    "nom": "TAXIS Bérabu taxi.",
-    "signif": "TAXIS Bérabu taxi.",
+    "nom": "Bérabu taxi.",
+    "signif": "Bérabu taxi.",
     "exemple": "Xoolal taabal bii ci li ko wër, xam xaalad bi muy yëgle, te topp ndigalum yoonu woto bi aju ci."
   },
   {
@@ -345,8 +345,8 @@
   {
     "index": 49,
     "code": "SIG-050",
-    "nom": "Fur Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis...).",
-    "signif": "Fur Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis...).",
+    "nom": "Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis).",
+    "signif": "Yoonu oto yu jagleel otoy sarwiis yu yóbbu nit ñu bari (otobis).",
     "exemple": "Xoolal tanda bii ci li ko wër, xam li muy yëgle te topp ndigalu yoon bi mu aju ci mbir mi."
   },
   {
