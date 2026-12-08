@@ -151,8 +151,6 @@
         regionId: document.getElementById("schoolRegion").value,
         ville: document.getElementById("schoolCity").value,
         mapsUrl: document.getElementById("schoolMaps").value,
-        latitude: document.getElementById("schoolLatitude").value,
-        longitude: document.getElementById("schoolLongitude").value,
         tarif: document.getElementById("schoolTariff").value,
         dureeFormation: document.getElementById("schoolDuration").value,
         documentsNecessaires: document.getElementById("schoolStudentDocs").value,
