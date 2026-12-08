@@ -1054,7 +1054,6 @@
         schoolField("Adresse", school.adresse),
         schoolField("Région / ville", [school.regionNom, school.ville].filter(Boolean).join(" · ")),
         schoolField("Google Maps", school.mapsUrl),
-        schoolField("Coordonnées", school.latitude + ", " + school.longitude),
         schoolField("Tarif déclaré", school.tarif),
         schoolField("Durée de formation", school.dureeFormation),
         schoolField("Documents pour les apprenants", school.documentsNecessaires),
