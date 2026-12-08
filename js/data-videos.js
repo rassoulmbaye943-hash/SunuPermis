@@ -10,7 +10,8 @@ var VIDEOS = [
   {id:'v8',cat:'Confiance au volant', titre:'Sept astuces pour avoir confiance au volant', duree:'4:31', niveau:'Débutant', desc:'Conseils pratiques pour réduire le stress et progresser avec davantage d’assurance.', youtube:'aMiGb-j0Fbg', chaine:'La Navette'},
   {id:'v9',cat:'Marche arrière', titre:'Réussir sa marche arrière', duree:'0:40', niveau:'Débutant', desc:'Rappel des contrôles et de la progression lente lors d’une marche arrière.', youtube:'cF3Jopfuank', chaine:'La Navette'},
   {id:'v10',cat:'Priorités', titre:'Priorité à droite : ce qui est attendu à l’examen', duree:'13:04', niveau:'Intermédiaire', desc:'Explications et situations pratiques pour mieux anticiper les priorités.', youtube:'pLOrgSMJbNA', chaine:'Alex Permis'},
-  {id:'v11',cat:'Vérifications', titre:'Les vérifications du véhicule au permis', duree:'13:37', niveau:'Débutant', desc:'Les contrôles du véhicule et les questions fréquemment posées à l’examen.', youtube:'oIRb2rpppnw', chaine:'La Navette'}
+  {id:'v11',cat:'Vérifications', titre:'Les vérifications du véhicule au permis', duree:'13:37', niveau:'Débutant', desc:'Les contrôles du véhicule et les questions fréquemment posées à l’examen.', youtube:'oIRb2rpppnw', chaine:'La Navette'},
+  {id:'v12',cat:'Panneaux', titre:'Le créneau de dépassement', duree:'', niveau:'Intermédiaire', desc:'Vidéo explicative pour mieux comprendre le créneau de dépassement et la circulation sur les sections de route à trois voies.', youtube:'_rEjtFfjdRU', chaine:'Vidéo YouTube'}
 ];
 
 /* -------------------- MANŒUVRES -------------------- */
