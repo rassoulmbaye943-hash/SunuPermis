@@ -109,10 +109,16 @@ function createRoutes(repo) {
   }
 
   function detecterLangue(message) {
-    const texte = String(message || '').toLocaleLowerCase('fr');
-    const motsWolof = /\b(?:naka|nanga|nga|mangi|maangi|waaw|deedeet|déedéet|jamm|jàmm|rekk|rek|bëgg|begg|xam|xamuma|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|seen|lii|loolu|mooy|yow|nit|yoon|jëfandikoo|jefandikoo|def|bokk|jëkk)\b/gi;
-    const correspondances = texte.match(motsWolof) || [];
-    return correspondances.length >= 2 || /^(?:waaw|déedéet|deedeet|jamm|jàmm|nanga def|naka nga def)\b/i.test(texte.trim()) ? 'wo' : 'fr';
+    const texte = String(message || '').toLocaleLowerCase('fr')
+      .normalize('NFC')
+      .replace(/[’']/g, ' ');
+    // Détection indicative pour choisir la langue de la voix, pas pour
+    // décider si le modèle doit comprendre le message.
+    const marqueursWolof = /\b(?:naka|nanga|nga|mangi|maangi|maa ngi|waaw|wa|deedeet|déedéet|déet|jamm|jàmm|rekk|reka|bëgg|begg|xam|xamuma|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|sa|seen|lii|loolu|mooy|yow|nit|yoon|jëfandikoo|jefandikoo|def|bokk|jëkk|lan|lu|ci|ak|wala|am|amul|dafa|dem|ñëw|baal|jërejëf|suba|démb|tay|waxtu|jëf|ndank|jot|nekk|rekk|ndaxte|xanaa|bëgguma|xamuma|man naa|mën naa)\b/gi;
+    const correspondances = texte.match(marqueursWolof) || [];
+    return correspondances.length >= 2 ||
+      /^(?:waaw|déedéet|deedeet|déet|jamm|jàmm|nanga def|naka nga def|jërejëf)\b/i.test(texte.trim())
+      ? 'wo' : 'fr';
   }
   /**
    * Transcription vocale et synthèse vocale Wolof/Français.
@@ -283,8 +289,11 @@ PERTINENCE ET PÉDAGOGIE
 - Adapter la longueur au besoin : ni réponse expéditive quand une explication est demandée, ni long discours pour une question simple.
 - Expliquer les termes difficiles avec des mots accessibles et donner un exemple concret seulement s'il améliore la compréhension.
 - Si la demande est ambiguë et que cela change réellement la réponse, poser une seule question précise. Sinon, annoncer brièvement l'hypothèse et répondre.
-- Réponds dans la langue utilisée par l'utilisateur. Si le message est en wolof, réponds en wolof naturel du Sénégal, avec une formulation simple et correcte. Si le message mélange wolof et français, privilégie la langue dominante et conserve les termes techniques français utiles.
-- Ne bascule pas en français après une question en wolof. Si tu ne comprends pas une expression wolof, demande une précision en wolof plutôt que d'inventer une traduction.
+- Comprends d'abord l'intention du message, même si l'utilisateur écrit en wolof oral, en orthographe variable, sans accents, avec des abréviations ou en mélangeant wolof et français.
+- Pour un message principalement en wolof, réponds en wolof naturel du Sénégal, simple et correct. Pour un message mixte, réponds dans la langue dominante et conserve les termes techniques français utiles.
+- Ne traite pas le wolof comme une simple demande de traduction : réponds directement à la question ou à la demande exprimée.
+- Ne bascule pas en français après une question en wolof. Si une expression ou l'intention reste réellement incertaine, demande une précision courte en wolof au lieu de deviner.
+- La détection automatique de langue peut se tromper : ne t'appuie pas uniquement sur elle pour comprendre ou choisir la langue de réponse. Le contenu du message et le contexte priment.
 - Pour les questions sur le code de la route, explique les termes techniques en wolof et garde entre parenthèses le terme français lorsqu'il aide à apprendre.
 
 FIABILITÉ
