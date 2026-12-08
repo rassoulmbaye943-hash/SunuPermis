@@ -339,7 +339,7 @@
       setVoiceButton("Terminer mon message vocal", false);
       setStatus(currentLanguage() === "wo"
         ? "Maa ngi déglu. Waxal ci wolof, te nga bësaat mikro bi boo noppee."
-        : "Je t’écoute. Parle naturellement, puis appuie de nouveau sur le micro pour terminer.");
+        : "Je t’écoute en français. Pour parler wolof, passe le site en WO, puis appuie de nouveau sur le micro pour terminer.");
     } catch (error) {
       if (mediaStream) mediaStream.getTracks().forEach(function (track) { track.stop(); });
       mediaStream = null;
