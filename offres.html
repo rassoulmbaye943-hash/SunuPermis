@@ -118,7 +118,6 @@
     addFact("Paiement en plusieurs fois", school.paiementEchelonne ? "Possible — à confirmer avec l’établissement" : "Non indiqué comme disponible");
     addFact("Adresse physique", school.adresse);
     addFact("Responsable", school.nomResponsable);
-    addFact("Coordonnées", Number(school.latitude).toFixed(5) + ", " + Number(school.longitude).toFixed(5));
     var links = document.getElementById("offerContactLinks");
     if (school.telephone) {
       var phone = document.createElement("a");
