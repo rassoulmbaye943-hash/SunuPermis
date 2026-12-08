@@ -249,8 +249,6 @@ function publicSchool(school) {
     nom: school.nom,
     telephone: school.telephone,
     mapsUrl: school.mapsUrl,
-    latitude: school.latitude,
-    longitude: school.longitude,
     tarif: school.tarif,
     documentsNecessaires: school.documentsNecessaires,
     dureeFormation: school.dureeFormation,
