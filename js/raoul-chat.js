@@ -271,7 +271,7 @@
       var texteReponse = donnees.reponse || donnees.erreur || "Je n'ai pas pu répondre. Réessaie.";
       ajouterMessage('raoul', texteReponse);
       window.dispatchEvent(new CustomEvent('sp:raoul-response', {
-        detail: { text: texteReponse }
+        detail: { text: texteReponse, langue: donnees.langue || 'fr' }
       }));
     } catch (e) {
       ajouterMessage('raoul', "Raoul est momentanément indisponible. Vérifie ta connexion ou réessaie dans un instant.");
