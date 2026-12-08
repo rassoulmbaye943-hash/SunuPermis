@@ -118,7 +118,7 @@ function createRoutes(repo) {
    * Transcription vocale et synthèse vocale Wolof/Français.
    * La clé Soynade reste exclusivement côté serveur.
    */
-  router.post('/voice/transcribe', require('express').raw({ type: 'audio/*', limit: '15mb' }), async (req, res) => {
+  router.post('/voice/transcribe', express.raw({ type: 'audio/*', limit: '15mb' }), async (req, res) => {
     try {
       const apiKey = String(process.env.SOYNADE_API_KEY || '').trim();
       if (!apiKey) return res.status(503).json({ erreur: 'La fonction vocale Wolof nécessite la configuration de SOYNADE_API_KEY côté serveur.' });
