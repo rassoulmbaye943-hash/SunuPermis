@@ -8,7 +8,7 @@ Microservice Python séparé de l'API Vercel. Il utilise :
 
 ## Important : hébergement et gratuité
 
-Les poids des modèles ne sont pas hébergés sur Vercel. Le service doit tourner sur une machine ou un hébergeur compatible Python/PyTorch. Le code et les modèles sont open source, mais cela ne signifie pas qu'un hébergement GPU permanent est gratuit. ADIA TTS pèse environ 1,88 Go et recommande environ 3,9 Go de RAM. Pour une utilisation réelle, prévoir une machine avec au moins 8 Go de RAM (GPU conseillé) et tester les performances.
+Les poids des modèles ne sont pas hébergés sur Vercel. Le service doit tourner sur une machine ou un hébergeur compatible Python/PyTorch. Le code et les modèles sont open source, mais cela ne signifie pas qu'un hébergement GPU permanent est gratuit. ADIA TTS pèse environ 1,88 Go et recommande environ 3,9 Go de RAM. Pour charger les trois modèles dans le même processus, prévoir plutôt 16 Go de RAM ou davantage ; 8 Go risquent d'être insuffisants. Un GPU compatible est fortement conseillé pour réduire les délais. Sur une machine de 16 Go sans GPU, les performances peuvent être lentes et la mémoire limitée.
 
 M-Kiriku ASR demande d'accepter les conditions d'accès sur Hugging Face avant de télécharger ses fichiers. Créer ensuite un jeton Hugging Face et le fournir comme `HF_TOKEN`.
 
