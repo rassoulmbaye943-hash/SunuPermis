@@ -2,7 +2,7 @@
 
 ## Parcours auto-école
 
-La page `espace-auto-ecole.html` propose la création d'un compte et la connexion. Le dépôt comprend les informations commerciales et pédagogiques, le tarif communiqué par l'établissement, ses coordonnées géographiques, ses modes de paiement et les justificatifs.
+La page `espace-auto-ecole.html` propose la création d'un compte et la connexion. Le dépôt comprend les informations commerciales et pédagogiques, le tarif communiqué par l'établissement, le lien Google Maps de son emplacement, ses modes de paiement et les justificatifs.
 
 ### Justificatifs du dossier
 
@@ -11,7 +11,7 @@ La page `espace-auto-ecole.html` propose la création d'un compte et la connexio
 - La **copie de l'agrément** est téléversée en PDF, JPG ou PNG (maximum 2 Mo). Elle et le NINEA sont demandés pour l'identification et la vérification administrative; l'administrateur conserve la décision de validation.
 - Le logo est facultatif (PNG, JPG ou WebP, maximum 512 Ko). Il ne paraît publiquement qu'une fois la fiche vérifiée.
 
-Le formulaire demande aussi le nom de l'auto-école, le téléphone, l'adresse e-mail et un mot de passe, le nom du responsable, l'adresse physique, la région, la ville/commune, le lien Google Maps et les coordonnées latitude/longitude, le tarif, la durée de formation, les documents nécessaires aux apprenants, les catégories de permis, les horaires, les modes de paiement (Espèces, Wave, Orange Money) et la possibilité de paiement échelonné.
+Le formulaire demande aussi le nom de l'auto-école, le téléphone, l'adresse e-mail et un mot de passe, le nom du responsable, l'adresse physique, la région, la ville/commune, le lien Google Maps, le tarif, la durée de formation, les documents nécessaires aux apprenants, les catégories de permis, les horaires, les modes de paiement (Espèces, Wave, Orange Money) et la possibilité de paiement échelonné.
 
 1. **Inscription :** l'établissement dépose les renseignements et justificatifs, puis reçoit une référence de dossier et peut se reconnecter à son compte.
 2. **Vérification :** l'administrateur SunuPermis examine les informations et consulte les justificatifs privés depuis l'administration.
@@ -27,7 +27,7 @@ Le formulaire demande aussi le nom de l'auto-école, le téléphone, l'adresse e
 
 ## Carte et page des offres
 
-`carte-senegal.html` charge le catalogue public, permet de choisir une région et affiche les écoles vérifiées qui y sont disponibles. La fiche présente les coordonnées, le lien Google Maps, le tarif et les renseignements que l'établissement a déclarés.
+`carte-senegal.html` charge le catalogue public, permet de choisir une région et affiche les écoles vérifiées qui y sont disponibles. La fiche présente l’adresse, le lien Google Maps et le tarif et les renseignements que l'établissement a déclarés.
 
 La sélection d'une auto-école enregistrée dans le navigateur conduit à `offres.html`; cette page recharge le catalogue et vérifie que cette sélection existe encore avant d'afficher le tarif déclaré et les informations de l'établissement. Sans sélection valide, elle propose de retourner à la carte. Il s'agit d'un contrôle de parcours côté interface, pas d'une autorisation de sécurité ou d'un paiement en ligne.
 
