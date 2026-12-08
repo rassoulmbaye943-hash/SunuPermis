@@ -183,7 +183,7 @@ function injectFooter() {
   };
   if (!window.SunuPermisRaoulLoaded && !document.querySelector('script[src$="js/raoul-chat.js"]')) {
     var raoul = document.createElement("script");
-    raoul.src = "js/raoul-chat.js?v=3";
+    raoul.src = "js/raoul-chat.js?v=4";
     raoul.onload = chargerVocal;
     document.body.appendChild(raoul);
   } else {
