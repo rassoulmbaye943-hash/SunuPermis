@@ -326,7 +326,7 @@ ${contexteTexte || '\nAucun passage pertinent trouvé.'}
         throw new Error('Reponse vide de l IA.');
       }
 
-      return res.json({ reponse, references, langue: detecterLangue(message) });
+      return res.json({ reponse, references, langue: detecterLangue(reponse) === 'wo' || detecterLangue(message) === 'wo' ? 'wo' : 'fr' });
     } catch (err) {
       console.error('Erreur POST /api/raoul :', err.name || 'Erreur inconnue');
       return res.status(502).json({
