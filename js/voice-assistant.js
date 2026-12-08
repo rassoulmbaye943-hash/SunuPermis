@@ -84,6 +84,7 @@
   function stopPlayback() {
     speechToken += 1;
     speaking = false;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     if (currentAudio) {
       currentAudio.pause();
       currentAudio.src = "";
@@ -96,6 +97,27 @@
   }
 
   function playSpeechChunk(chunk, language, token) {
+    if (language !== "wo" && "speechSynthesis" in window && window.SpeechSynthesisUtterance) {
+      return new Promise(function (resolve, reject) {
+        var utterance = new SpeechSynthesisUtterance(chunk);
+        utterance.lang = "fr-FR";
+        utterance.rate = 0.96;
+        var voices = window.speechSynthesis.getVoices();
+        var frenchVoice = voices.find(function (voice) {
+          return /^fr(-|_)/i.test(voice.lang || "");
+        });
+        if (frenchVoice) utterance.voice = frenchVoice;
+        utterance.onend = resolve;
+        utterance.onerror = function (event) {
+          reject(new Error(event.error === "canceled" ? "Lecture interrompue." : "La voix française du navigateur est indisponible."));
+        };
+        if (token !== speechToken) return resolve();
+        window.speechSynthesis.speak(utterance);
+      });
+    }
+    if (language !== "wo") {
+      return Promise.reject(new Error("La synthèse vocale française n'est pas prise en charge par ce navigateur."));
+    }
     return fetch("/api/raoul/voice/speak", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -124,7 +146,7 @@
 
   async function speakText(text, label, language) {
     var lang = language === "wo" ? "wo" : language === "fr" ? "fr" : currentLanguage();
-    var chunks = splitText(text, 290);
+    var chunks = splitText(text, lang === "wo" ? 180 : 290);
     if (!chunks.length) return;
     stopPlayback();
     var token = speechToken;
