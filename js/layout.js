@@ -175,7 +175,7 @@ function injectFooter() {
   // Le charger ici garantit aussi sa présence dans l'espace administrateur et
   // permet au module vocal de partager exactement la même conversation.
   var chargerVocal = function () {
-    if (document.querySelector('script[src$="js/voice-assistant.js"]')) return;
+    if (document.querySelector('script[src*="js/voice-assistant.js"]')) return;
     var vocal = document.createElement("script");
     vocal.src = "js/voice-assistant.js?v=5";
     vocal.defer = true;
