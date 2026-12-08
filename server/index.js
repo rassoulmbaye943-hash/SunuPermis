@@ -213,7 +213,7 @@ app.use("/api/questions", createQuestionsRoutes(repo));
 app.use("/api/panneaux", createPanneauxRoutes(repo));
 app.use("/api/videos", createVideosRoutes(repo));
 app.use("/api/auto-ecoles", createAutoEcoleRoutes(repo, authLimiter));
-app.use("/api/raoul", rateLimit({ max: 15 }), createRaoulRoutes(repo));
+app.use("/api/raoul", rateLimit({ max: 45 }), createRaoulRoutes(repo));
 app.use(
   "/api/inscriptions",
   rateLimit({ max: 10 }),
