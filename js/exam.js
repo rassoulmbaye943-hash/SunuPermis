@@ -8,9 +8,10 @@ var SPExam = (function(){
     return a;
   }
 
-  function buildExam(examId, size){
+  function buildExam(examId, size, questionPool){
     state.examId = examId;
-    state.questions = shuffle(QUIZ_BANK).slice(0, size || 20).map(function(q){
+    var sourceQuestions = Array.isArray(questionPool) ? questionPool : QUIZ_BANK;
+    state.questions = shuffle(sourceQuestions).slice(0, size || 20).map(function(q){
       var answers = q.rep.map(function(r,idx){return {text:r,idx:idx};});
       return Object.assign({}, q, {shuffled: shuffle(answers)});
     });
@@ -125,6 +126,7 @@ var SPExam = (function(){
     var strong = Object.keys(byTheme).filter(function(t){ return byTheme[t].ok/byTheme[t].total >= 0.8; });
     if(window.SPProgress) SPProgress.addExamResult(state.examId, score, state.questions.length, weak);
     var pct = Math.round(score/state.questions.length*100);
+    var wrongQuestions = state.questions.filter(function(q, idx){ return state.answers[idx] !== q.correct; });
     var root = document.getElementById('examRoot');
     root.innerHTML =
       '<div class="quiz-shell"><div class="quiz-card center">'+
@@ -136,10 +138,16 @@ var SPExam = (function(){
         '<div class="card"><h4>Thèmes à renforcer</h4>'+(weak.length? '<ul>'+weak.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>' : '<p>Aucun point faible marqué, bravo !</p>')+'</div>'+
         '<div class="card"><h4>Thèmes bien maîtrisés</h4>'+(strong.length? '<ul>'+strong.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>' : '<p>Continue à t’entraîner pour consolider tes acquis.</p>')+'</div>'+
       '</div>'+
+      (wrongQuestions.length ? '<section class="exam-corrections" style="text-align:left;margin-top:24px;"><h3>Correction de tes erreurs</h3><p>Prends le temps de comprendre chaque réponse avant de refaire un examen.</p>'+wrongQuestions.map(function(q){var idx=state.questions.indexOf(q);var given=state.answers[idx];return '<article class="card" style="margin:12px 0;"><h4>'+q.q+'</h4><p><strong>Ta réponse :</strong> '+(given===null?'Aucune réponse':q.rep[given])+'</p><p><strong>Bonne réponse :</strong> '+q.rep[q.correct]+'</p><p><strong>Explication :</strong> '+(q.exp||'Relis la leçon associée à cette question.')+'</p></article>';}).join('')+'</section>' : '<div class="card" style="margin-top:22px;text-align:left;"><h3>Excellent !</h3><p>Tu as répondu correctement à toutes les questions de cet examen.</p></div>')+
       '<p class="source-note" style="text-align:left;">Ce simulateur est un outil d’entraînement. Le nombre de questions, la durée et le seuil du véritable examen doivent être confirmés auprès de l’auto-école ou du centre d’examen.</p>'+
-      '<div class="hero-ctas center" style="justify-content:center;"><button class="btn btn-primary" id="examRestart">Refaire un examen</button><a href="quiz.html" class="btn btn-outline">Revoir par thème</a></div>'+
+      '<div class="hero-ctas center" style="justify-content:center;">'+(wrongQuestions.length?'<button class="btn btn-outline" id="examRetryWrong">Refaire mes erreurs ('+wrongQuestions.length+')</button>':'')+'<button class="btn btn-primary" id="examRestart">Refaire un examen</button><a href="quiz.html" class="btn btn-outline">Revoir par thème</a></div>'+
       '</div></div>';
     if(window.spAnimateScoreRing) spAnimateScoreRing(root);
+    var retryWrong = document.getElementById('examRetryWrong');
+    if(retryWrong) retryWrong.addEventListener('click', function(){
+      buildExam('Révision des erreurs', wrongQuestions.length, wrongQuestions);
+      window.scrollTo({top: document.getElementById('examRoot').offsetTop - 90, behavior:'smooth'});
+    });
     document.getElementById('examRestart').addEventListener('click', function(){
       state.started = false;
       state.finished = false;
