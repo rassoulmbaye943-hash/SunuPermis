@@ -18,6 +18,7 @@
   var currentAudioUrl = null;
   var speechToken = 0;
   var OUTPUT_RATE = 16000;
+  var AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
 
   function byId(id) { return document.getElementById(id); }
 
@@ -300,14 +301,15 @@
         window.SunuPermisRaoul.send(transcript);
       }
     }).catch(function (error) {
+      conversationActive = false;
+      setVoiceButton("Parler à Raoul", false);
       setStatus(error.message || "La transcription vocale a échoué.");
-      if (conversationActive) window.setTimeout(beginRecording, 1300);
     });
   }
 
   async function beginRecording() {
     if (!conversationActive || recording || speaking) return;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.AudioContext) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !AudioContextConstructor) {
       setStatus("La conversation vocale nécessite un navigateur récent et l’autorisation du microphone.");
       conversationActive = false;
       return;
@@ -316,7 +318,7 @@
       mediaStream = await navigator.mediaDevices.getUserMedia({
         audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
       });
-      audioContext = new AudioContext({ sampleRate: OUTPUT_RATE });
+      audioContext = new AudioContextConstructor({ sampleRate: OUTPUT_RATE });
       await audioContext.resume();
       var source = audioContext.createMediaStreamSource(mediaStream);
       processor = audioContext.createScriptProcessor(4096, 1, 1);
@@ -382,8 +384,8 @@
     stop: stopPlayback,
     readPanel: function () { readPanelAloud(byId("signModalContent")); },
     listenToRaoul: startVoiceConversation,
-    supported: Boolean(window.AudioContext && navigator.mediaDevices),
-    speechRecognitionSupported: Boolean(window.AudioContext && navigator.mediaDevices)
+    supported: Boolean(AudioContextConstructor && navigator.mediaDevices),
+    speechRecognitionSupported: Boolean(AudioContextConstructor && navigator.mediaDevices)
   };
 
   if (document.readyState === "loading") {
