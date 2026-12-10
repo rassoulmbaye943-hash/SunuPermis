@@ -6,13 +6,14 @@ var SPQuiz = (function(){
   function qAnswers(q){return isWo() && q.woRep ? q.woRep : q.rep;}
   function qExplanation(q){return isWo() && q.woExp ? q.woExp : q.exp;}
   function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function scrollToQuiz(){var target=document.querySelector('#quizArea .quiz-card, #quizArea .quiz-progress');if(!target)return;var top=target.getBoundingClientRect().top+window.pageYOffset-105;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});}
   function start(theme,count){
     state.theme=theme; var pool=theme==='tous'?QUIZ_BANK:QUIZ_BANK.filter(function(q){return q.theme===theme;});
     state.list=shuffle(pool).slice(0,count||pool.length); state.i=0; state.score=0; state.answered=false;
     if(!state.list.length){document.getElementById('quizArea').innerHTML='<div class="quiz-card center"><h3>Aucune question disponible</h3><p>Cette catégorie ne contient pas encore de questions.</p></div>';return;}
-    render();
+    render(true);
   }
-  function render(){
+  function render(shouldScroll){
     var shell=document.getElementById('quizArea'); if(state.i>=state.list.length){renderResult();return;}
     var q=state.list[state.i], answers=shuffle(qAnswers(q).map(function(r,idx){return {text:r,idx:idx};}));
     shell.innerHTML='<div class="quiz-progress"><div><strong>Question '+(state.i+1)+' / '+state.list.length+'</strong><span class="quiz-progress-label"> · '+state.score+' bonne'+(state.score>1?'s':'')+' réponse'+(state.score>1?'s':'')+'</span></div><span class="badge badge-accent">'+q.theme+'</span></div>'+
@@ -22,6 +23,9 @@ var SPQuiz = (function(){
       '<div class="quiz-explain" id="quizExplain" aria-live="polite"></div>'+
       '<div class="quiz-nav"><button class="btn btn-outline btn-sm" id="quizQuit">Quitter</button><button class="btn btn-primary btn-sm" id="quizNext" style="display:none;">'+(state.i===state.list.length-1?'Voir le résultat':'Question suivante →')+'</button></div></div>';
     document.getElementById('quizQuit').addEventListener('click',function(){shell.innerHTML='<div class="quiz-card center"><h3>Quiz interrompu</h3><p>Tu peux reprendre un nouveau quiz en choisissant un thème.</p></div>';});
+    shell.querySelectorAll('.answer-list button').forEach(function(button){button.addEventListener('click',function(){if(!button.disabled)answer(Number(button.dataset.idx));});});
+    document.getElementById('quizNext').addEventListener('click',function(){if(!state.answered)return;state.i++;state.answered=false;render(true);});
+    if(shouldScroll)requestAnimationFrame(function(){setTimeout(scrollToQuiz,40);});
   }
   function mediaFor(q){
     if(q.image)return '<figure class="quiz-media"><img src="'+q.image+'" alt="'+(q.imageAlt||'Panneau de signalisation à identifier')+'" loading="lazy"><figcaption>'+(isWo()?'Màndarga bii la war a ràññee.':'Observe le panneau et choisis son nom exact.')+'</figcaption></figure>';
@@ -54,16 +58,9 @@ var SPQuiz = (function(){
       var options=shuffle([p].concat(others));
       return {theme:'panneaux',q:'Quel est le nom de ce panneau ?',woQ:'Lan mooy turu màndarga bii?',image:p.image,imageAlt:'Panneau '+p.code,rep:options.map(function(x){return x.nom;}),correct:options.findIndex(function(x){return x.id===p.id;}),exp:'Ce panneau porte le nom : '+p.nom,woExp:'Turu màndarga bii mooy: '+(p.woNom||p.nom),verified:!!p.verified,source:'pdf-signaux-routiers'};
     });
-    state.theme='panneaux';state.list=questions;state.i=0;state.score=0;state.answered=false;render();
+    state.theme='panneaux';state.list=questions;state.i=0;state.score=0;state.answered=false;render(true);
   }
-  function refresh(){ if(state.list.length) render(); }
+  function refresh(){ if(state.list.length) render(false); }
   document.addEventListener('sp:language-changed', refresh);
-  document.addEventListener('click',function(e){
-    var shell=document.getElementById('quizArea');if(!shell||!shell.contains(e.target))return;
-    var answerButton=e.target.closest('.answer-list button');
-    if(answerButton&&!answerButton.disabled){e.preventDefault();answer(Number(answerButton.dataset.idx));return;}
-    var nextButton=e.target.closest('#quizNext');
-    if(nextButton&&state.answered){e.preventDefault();state.i++;state.answered=false;render();}
-  });
   return {start:start, startSignQuiz:startSignQuiz, refresh:refresh};
 })();
