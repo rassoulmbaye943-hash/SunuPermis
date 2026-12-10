@@ -459,11 +459,15 @@ function spApplyLang(){
     var key = el.getAttribute('data-i18n');
     if(!dict[key]) return; // Les clés absentes restent éligibles à SP_PAGE_WO.
     var chev = el.querySelector('.chev');
-    if(chev){ el.firstChild.textContent = dict[key] + ' '; }
-    else { el.textContent = dict[key]; }
+    if(chev){
+      if(el.firstChild && el.firstChild.textContent !== dict[key] + ' ') el.firstChild.textContent = dict[key] + ' ';
+    } else if(el.textContent !== dict[key]) {
+      el.textContent = dict[key];
+    }
   });
   var badge = document.getElementById('langToggle');
-  if(badge) badge.textContent = lang === 'wo' ? 'FR' : 'WO';
+  var badgeText = lang === 'wo' ? 'FR' : 'WO';
+  if(badge && badge.textContent !== badgeText) badge.textContent = badgeText;
   spTranslatePageText(lang);
   var title = document.title;
   if(!document.documentElement.hasAttribute('data-sp-original-title')) document.documentElement.setAttribute('data-sp-original-title', title);
