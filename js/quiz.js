@@ -60,7 +60,17 @@ var SPQuiz = (function(){
     });
     state.theme='panneaux';state.list=questions;state.i=0;state.score=0;state.answered=false;render(true);
   }
-  function refresh(){ if(state.list.length) render(false); }
+  var lastRenderedLang = isWo() ? 'wo' : 'fr';
+  function refresh(){
+    var currentLang = isWo() ? 'wo' : 'fr';
+    // L'observateur i18n déclenche aussi cet événement après de simples
+    // changements du DOM (clic, classes, explication). Ne reconstruire le
+    // quiz que si la langue a réellement changé, sinon les réponses se
+    // mélangent à nouveau et l'utilisateur perd son clic.
+    if(currentLang === lastRenderedLang) return;
+    lastRenderedLang = currentLang;
+    if(state.list.length) render(false);
+  }
   document.addEventListener('sp:language-changed', refresh);
   return {start:start, startSignQuiz:startSignQuiz, refresh:refresh};
 })();
