@@ -2,6 +2,8 @@
 var SPExam = (function(){
   var state = { questions: [], answers: [], marked: [], i: 0, seconds: 0, timerId: null, examId: null, started:false, finished:false };
 
+  function scrollToExamQuestion(){var target=document.getElementById('examQuestion')||document.getElementById('examRoot');if(!target)return;var top=target.getBoundingClientRect().top+window.pageYOffset-105;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});}
+
   function shuffle(arr){
     var a = arr.slice();
     for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
@@ -25,6 +27,7 @@ var SPExam = (function(){
     renderShell();
     updateAnswered();
     renderQuestion();
+    requestAnimationFrame(function(){setTimeout(scrollToExamQuestion,40);});
   }
 
   function startTimer(){
@@ -64,7 +67,7 @@ var SPExam = (function(){
       return '<button class="'+cls+'" aria-label="Question '+(idx+1)+(state.marked[idx]?' à revoir':'')+'" data-i="'+idx+'">'+(idx+1)+(state.marked[idx]?'<span aria-hidden="true">★</span>':'')+'</button>';
     }).join('');
     grid.querySelectorAll('button').forEach(function(b){
-      b.addEventListener('click', function(){ state.i = +b.dataset.i; renderGrid(); renderQuestion(); });
+      b.addEventListener('click', function(){ state.i = +b.dataset.i; renderGrid(); renderQuestion(); requestAnimationFrame(function(){setTimeout(scrollToExamQuestion,20);}); });
     });
   }
 
@@ -95,13 +98,13 @@ var SPExam = (function(){
     box.querySelectorAll('.answer-list button').forEach(function(btn){
       btn.addEventListener('click', function(){
         state.answers[state.i] = +btn.dataset.idx;
-        updateAnswered(); renderGrid(); renderQuestion();
+        updateAnswered(); renderGrid(); renderQuestion(); requestAnimationFrame(function(){setTimeout(scrollToExamQuestion,20);});
       });
     });
     var prev = document.getElementById('examPrev');
-    if(prev) prev.addEventListener('click', function(){ if(state.i>0){state.i--; renderGrid(); renderQuestion();} });
+    if(prev) prev.addEventListener('click', function(){ if(state.i>0){state.i--; renderGrid(); renderQuestion(); requestAnimationFrame(function(){setTimeout(scrollToExamQuestion,20);});} });
     var next = document.getElementById('examNext');
-    if(next) next.addEventListener('click', function(){ state.i++; renderGrid(); renderQuestion(); });
+    if(next) next.addEventListener('click', function(){ state.i++; renderGrid(); renderQuestion(); requestAnimationFrame(function(){setTimeout(scrollToExamQuestion,20);}); });
     var fin = document.getElementById('examFinish');
     if(fin) fin.addEventListener('click', finish);
     var mark = document.getElementById('examMark');
