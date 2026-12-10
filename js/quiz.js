@@ -18,10 +18,9 @@ var SPQuiz = (function(){
     shell.innerHTML='<div class="quiz-progress"><div><strong>Question '+(state.i+1)+' / '+state.list.length+'</strong><span class="quiz-progress-label"> · '+state.score+' bonne'+(state.score>1?'s':'')+' réponse'+(state.score>1?'s':'')+'</span></div><span class="badge badge-accent">'+q.theme+'</span></div>'+
       '<div class="quiz-progress-line"><span style="width:'+Math.round(state.i/state.list.length*100)+'%"></span></div>'+
       '<div class="quiz-card">'+mediaFor(q)+'<div class="quiz-question-head"><span class="badge">Défi '+(state.i+1)+'</span><span class="quiz-status">Une seule réponse</span></div><h3 class="quiz-title">'+qText(q)+'</h3>'+
-      '<ul class="answer-list">'+answers.map(function(a,i){return '<li><button data-idx="'+a.idx+'"><span class="answer-letter">'+String.fromCharCode(65+i)+'</span><span>'+a.text+'</span></button></li>';}).join('')+'</ul>'+
+      '<ul class="answer-list">'+answers.map(function(a,i){return '<li><button type="button" data-idx="'+a.idx+'"><span class="answer-letter">'+String.fromCharCode(65+i)+'</span><span>'+a.text+'</span></button></li>';}).join('')+'</ul>'+
       '<div class="quiz-explain" id="quizExplain" aria-live="polite"></div>'+
       '<div class="quiz-nav"><button class="btn btn-outline btn-sm" id="quizQuit">Quitter</button><button class="btn btn-primary btn-sm" id="quizNext" style="display:none;">'+(state.i===state.list.length-1?'Voir le résultat':'Question suivante →')+'</button></div></div>';
-    shell.querySelectorAll('.answer-list button').forEach(function(btn){btn.addEventListener('click',function(){answer(+btn.dataset.idx);});});
     document.getElementById('quizQuit').addEventListener('click',function(){shell.innerHTML='<div class="quiz-card center"><h3>Quiz interrompu</h3><p>Tu peux reprendre un nouveau quiz en choisissant un thème.</p></div>';});
   }
   function mediaFor(q){
@@ -36,7 +35,7 @@ var SPQuiz = (function(){
     shell.querySelectorAll('.answer-list button').forEach(function(b){b.disabled=true;if(+b.dataset.idx===q.correct)b.classList.add('correct');else if(+b.dataset.idx===idx)b.classList.add('incorrect');});
     if(idx===q.correct)state.score++;
     var exp=document.getElementById('quizExplain');exp.innerHTML='<strong>'+ (idx===q.correct?'Bonne réponse.':'Réponse à revoir.')+'</strong> '+qExplanation(q)+(q.verified?' <span class="badge badge-verified">Vérifié</span>':' <span class="badge badge-accent">À confirmer</span>');exp.classList.add('show');
-    var next=document.getElementById('quizNext');next.style.display='inline-flex';next.onclick=function(){state.i++;state.answered=false;render();};
+    var next=document.getElementById('quizNext');next.style.display='inline-flex';
   }
   function renderResult(){
     var shell=document.getElementById('quizArea'),total=state.list.length,pct=total?Math.round(state.score/total*100):0;
@@ -59,5 +58,12 @@ var SPQuiz = (function(){
   }
   function refresh(){ if(state.list.length) render(); }
   document.addEventListener('sp:language-changed', refresh);
+  document.addEventListener('click',function(e){
+    var shell=document.getElementById('quizArea');if(!shell||!shell.contains(e.target))return;
+    var answerButton=e.target.closest('.answer-list button');
+    if(answerButton&&!answerButton.disabled){e.preventDefault();answer(Number(answerButton.dataset.idx));return;}
+    var nextButton=e.target.closest('#quizNext');
+    if(nextButton&&state.answered){e.preventDefault();state.i++;state.answered=false;render();}
+  });
   return {start:start, startSignQuiz:startSignQuiz, refresh:refresh};
 })();
