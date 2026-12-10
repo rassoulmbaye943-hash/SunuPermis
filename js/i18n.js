@@ -446,7 +446,7 @@ function spTranslatePageText(lang){
       if(!el.hasAttribute(marker)) el.setAttribute(marker, el.getAttribute(attr));
       var original = el.getAttribute(marker), value = original;
       if(lang === 'wo') Object.keys(SP_PAGE_WO).forEach(function(fr){ if(value.indexOf(fr)!==-1) value=value.split(fr).join(SP_PAGE_WO[fr]); });
-      el.setAttribute(attr, value);
+      if(el.getAttribute(attr) !== value) el.setAttribute(attr, value);
     });
   });
 }
