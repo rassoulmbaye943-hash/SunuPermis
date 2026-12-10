@@ -25,6 +25,7 @@ var SPQuiz = (function(){
     document.getElementById('quizQuit').addEventListener('click',function(){shell.innerHTML='<div class="quiz-card center"><h3>Quiz interrompu</h3><p>Tu peux reprendre un nouveau quiz en choisissant un thème.</p></div>';});
   }
   function mediaFor(q){
+    if(q.image)return '<figure class="quiz-media"><img src="'+q.image+'" alt="'+(q.imageAlt||'Panneau de signalisation à identifier')+'" loading="lazy"><figcaption>'+(isWo()?'Màndarga bii la war a ràññee.':'Observe le panneau et choisis son nom exact.')+'</figcaption></figure>';
     var text=(q.q||'').toLowerCase(),image='';
     if(q.theme==='panneaux'){if(text.indexOf('stop')!==-1)image='assets/panneaux/pdf-145.png';else if(text.indexOf('cédez')!==-1)image='assets/panneaux/pdf-143.png';else if(text.indexOf('losange')!==-1)image='assets/panneaux/pdf-146.png';else if(text.indexOf('chaussée glissante')!==-1)image='assets/panneaux/pdf-172.png';}
     if(image)return '<figure class="quiz-media"><img src="'+image+'" alt="Illustration du panneau associé à la question" loading="lazy"><figcaption>Illustration issue de la banque de panneaux du PDF fourni.</figcaption></figure>';
@@ -45,7 +46,18 @@ var SPQuiz = (function(){
     if(window.spAnimateScoreRing)spAnimateScoreRing(shell);
     document.getElementById('quizRestart').addEventListener('click',function(){start(state.theme,state.list.length);});
   }
+  function startSignQuiz(count){
+    if(typeof PANNEAUX==='undefined'||!PANNEAUX.length){start('panneaux',count||10);return;}
+    var bank=PANNEAUX.filter(function(p){return p.image&&p.nom&&p.nom.trim();});
+    var chosen=shuffle(bank).slice(0,Math.min(count||10,bank.length));
+    var questions=chosen.map(function(p){
+      var others=shuffle(bank.filter(function(x){return x.id!==p.id&&x.nom!==p.nom;})).slice(0,3);
+      var options=shuffle([p].concat(others));
+      return {theme:'panneaux',q:'Quel est le nom de ce panneau ?',woQ:'Lan mooy turu màndarga bii?',image:p.image,imageAlt:'Panneau '+p.code,rep:options.map(function(x){return x.nom;}),correct:options.findIndex(function(x){return x.id===p.id;}),exp:'Ce panneau porte le nom : '+p.nom,woExp:'Turu màndarga bii mooy: '+(p.woNom||p.nom),verified:!!p.verified,source:'pdf-signaux-routiers'};
+    });
+    state.theme='panneaux';state.list=questions;state.i=0;state.score=0;state.answered=false;render();
+  }
   function refresh(){ if(state.list.length) render(); }
   document.addEventListener('sp:language-changed', refresh);
-  return {start:start, refresh:refresh};
+  return {start:start, startSignQuiz:startSignQuiz, refresh:refresh};
 })();
