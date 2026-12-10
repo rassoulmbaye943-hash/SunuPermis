@@ -28,7 +28,7 @@
     <h1>Quiz par thème</h1>
     <p>Entraîne-toi par thème avec des explications, des panneaux issus de ta banque et des supports visuels. Ton meilleur score est conservé sur cet appareil.</p>
     <div class="learning-stats" id="quizStats" aria-live="polite"></div>
-    <a href="examen.html" class="btn btn-primary btn-sm">Démarrer le mode examen chronométré</a>
+    <div class="hero-ctas"><button type="button" class="btn btn-primary btn-sm" id="quizSignNames">Identifier les panneaux en images</button><a href="examen.html" class="btn btn-outline btn-sm">Démarrer le mode examen chronométré</a></div>
   </div>
 </section>
 
@@ -39,6 +39,7 @@
   </div>
 </section>
 
+<script src="js/data-panneaux.js"></script>
 <script src="js/data-quiz.js"></script>
 <script src="js/progress.js"></script>
 <script src="js/progress-sync.js"></script>
@@ -70,6 +71,10 @@ document.getElementById('themeTabs').addEventListener('keydown', function(e){
   else if (e.key === 'Home') next = buttons[0];
   else if (e.key === 'End') next = buttons[buttons.length - 1];
   if (next) { e.preventDefault(); next.focus(); next.click(); }
+});
+document.getElementById('quizSignNames').addEventListener('click', function(){
+  document.querySelectorAll('#themeTabs .tab-btn').forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false');x.tabIndex=-1;});
+  SPQuiz.startSignQuiz(10);
 });
 SPQuiz.start('tous', 10);
 if(window.SPProgress){var q=SPProgress.load();if(q&&q.quizScores.length){var last=q.quizScores[q.quizScores.length-1];document.getElementById('quizStats').innerHTML='<span class="badge badge-verified">Dernier score : '+last.score+'/'+last.total+'</span><span class="badge">'+q.quizScores.length+' quiz réalisés</span>';}}
