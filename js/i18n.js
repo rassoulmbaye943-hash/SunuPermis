@@ -428,7 +428,10 @@ function spTranslatePageText(lang){
   while(walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(function(node){
     var parent = node.parentElement;
-    if(!parent || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(parent.tagName) || parent.hasAttribute('data-i18n')) return;
+    if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE)$/.test(parent.tagName)) return;
+    // Les libellés disposant d'une clé dédiée sont gérés par SP_I18N.
+    var keyed = parent.closest('[data-i18n]');
+    if(keyed && (SP_I18N[lang] || SP_I18N.fr)[keyed.getAttribute('data-i18n')]) return;
     if(node.__spOriginal == null) node.__spOriginal = node.nodeValue;
     var original = node.__spOriginal;
     if(lang !== 'wo'){ node.nodeValue = original; return; }
@@ -454,7 +457,7 @@ function spApplyLang(){
   document.documentElement.setAttribute('lang', lang === 'wo' ? 'wo' : 'fr');
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var key = el.getAttribute('data-i18n');
-    if(!dict[key]) return;
+    if(!dict[key]) return; // Les clés absentes restent éligibles à SP_PAGE_WO.
     var chev = el.querySelector('.chev');
     if(chev){ el.firstChild.textContent = dict[key] + ' '; }
     else { el.textContent = dict[key]; }
@@ -470,10 +473,32 @@ function spApplyLang(){
   document.title = title;
   document.dispatchEvent(new CustomEvent('sp:language-changed', { detail: { lang: lang } }));
 }
-document.addEventListener('DOMContentLoaded', spApplyLang);
+function spStartTranslationObserver(){
+  if(!document.body || window.__spTranslationObserver) return;
+  var scheduled = false;
+  var observer = new MutationObserver(function(){
+    if(window.__spTranslating || scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(function(){
+      scheduled = false;
+      window.__spTranslating = true;
+      // Rejoue les traductions après l'injection des menus, cartes, quiz,
+      // résultats API et autres contenus créés après le chargement initial.
+      spApplyLang();
+      observer.takeRecords();
+      window.__spTranslating = false;
+    });
+  });
+  observer.observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['placeholder','aria-label','title']});
+  window.__spTranslationObserver = observer;
+}
 document.addEventListener('DOMContentLoaded', function(){
-  var observer = new MutationObserver(function(){ if(!window.__spTranslating){ window.__spTranslating=true; spTranslatePageText(spGetLang()); window.__spTranslating=false; } });
-  if(document.body) observer.observe(document.body, {childList:true, subtree:true});
+  spApplyLang();
+  spStartTranslationObserver();
+});
+window.addEventListener('load', function(){
+  spApplyLang();
+  spStartTranslationObserver();
 });
 document.addEventListener('click', function(e){
   if(e.target.closest('#langToggle')){
