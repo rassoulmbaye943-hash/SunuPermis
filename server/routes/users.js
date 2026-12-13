@@ -35,6 +35,70 @@ function createRoutes(repo, authLimiter) {
   } = authService;
   const requireAuth = authUser(repo);
 
+  const DEVICE_COOKIE = "__Host-sp_trusted_device";
+  const digest = (value) => crypto.createHash("sha256").update(String(value)).digest("hex");
+  function readCookie(req, name) {
+    const part = String(req.headers.cookie || "").split(";").map(x => x.trim()).find(x => x.startsWith(name + "="));
+    return part ? decodeURIComponent(part.slice(name.length + 1)) : "";
+  }
+  function writeDeviceCookie(res, value, clear) {
+    const secure = process.env.NODE_ENV === "production" || process.env.VERCEL === "1";
+    res.setHeader("Set-Cookie", DEVICE_COOKIE + "=" + (clear ? "" : encodeURIComponent(value)) +
+      "; Path=/; HttpOnly; SameSite=Lax; Max-Age=" + (clear ? "0" : "15552000") + (secure ? "; Secure" : ""));
+  }
+  async function trusted(req, userId) {
+    if (!repo.pool) return false;
+    const value = readCookie(req, DEVICE_COOKIE);
+    if (!value) return false;
+    const r = await repo.pool.query("SELECT 1 FROM sp_trusted_devices WHERE user_id=$1 AND token_hash=$2 AND expires_at>now() LIMIT 1", [userId, digest(value)]);
+    return r.rowCount > 0;
+  }
+  async function trustDevice(res, userId) {
+    const value = crypto.randomBytes(32).toString("base64url");
+    await repo.pool.query("INSERT INTO sp_trusted_devices(user_id,token_hash,expires_at) VALUES($1,$2,now()+interval '180 days')", [userId, digest(value)]);
+    writeDeviceCookie(res, value, false);
+  }
+  async function sendCode(email, code, purpose) {
+    if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) throw new Error("La configuration d’envoi des e-mails est incomplète (RESEND_API_KEY et EMAIL_FROM).");
+    const deletion = purpose === "delete";
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [email],
+        subject: deletion ? "Confirmation de suppression — SunuPermis" : "Code de connexion — SunuPermis",
+        text: "Ton code de vérification SunuPermis : " + code + "\\n\\n" +
+          (deletion ? "Ce code confirme la suppression définitive de ton compte." : "Ce code permet de valider la connexion depuis ce nouvel appareil.") +
+          "\\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message."
+      })
+    });
+    if (!response.ok) throw new Error("L’envoi du code par e-mail a échoué. Réessaie plus tard.");
+  }
+  async function createChallenge(user, purpose) {
+    if (!repo.pool) throw new Error("La vérification par e-mail nécessite la base PostgreSQL de production.");
+    const id = crypto.randomUUID();
+    const code = String(crypto.randomInt(0, 1000000)).padStart(6, "0");
+    await repo.pool.query("UPDATE sp_email_otp_challenges SET consumed_at=now() WHERE user_id=$1 AND purpose=$2 AND consumed_at IS NULL", [user.id, purpose]);
+    await repo.pool.query("INSERT INTO sp_email_otp_challenges(id,user_id,purpose,code_hash,expires_at) VALUES($1,$2,$3,$4,now()+interval '10 minutes')", [id,user.id,purpose,digest(id+":"+code)]);
+    try { await sendCode(user.email, code, purpose); }
+    catch (error) { await repo.pool.query("DELETE FROM sp_email_otp_challenges WHERE id=$1",[id]); throw error; }
+    return id;
+  }
+  async function checkChallenge(id, userId, purpose, code) {
+    if (!/^\\d{6}$/.test(String(code || ""))) return false;
+    const client = await repo.pool.connect();
+    try {
+      await client.query("BEGIN");
+      const found = await client.query("SELECT * FROM sp_email_otp_challenges WHERE id=$1 AND user_id=$2 AND purpose=$3 AND consumed_at IS NULL FOR UPDATE", [id,userId,purpose]);
+      const row = found.rows[0];
+      if (!row || new Date(row.expires_at).getTime() <= Date.now() || row.attempts >= 5) { await client.query("COMMIT"); return false; }
+      const valid = digest(id+":"+code) === row.code_hash;
+      await client.query("UPDATE sp_email_otp_challenges SET attempts=attempts+1, consumed_at=CASE WHEN $2 OR attempts+1>=5 THEN now() ELSE consumed_at END WHERE id=$1", [id,valid]);
+      await client.query("COMMIT");
+      return valid;
+    } catch (error) { await client.query("ROLLBACK").catch(()=>{}); throw error; }
+    finally { client.release(); }
+  }
+
   class InvalidAuthInputError extends Error {}
 
   // Journalise la vraie cause d'un 503 d'authentification (jamais le mot de passe ni le secret).
@@ -232,11 +296,13 @@ function createRoutes(repo, authLimiter) {
       }
 
       const tokenUser = Object.assign({}, user, { role: user.role || "user" });
-      return res.status(200).json({
-        token: issueToken(tokenUser, jwtSecret),
-        user: publicUser(tokenUser),
-        message: "Connexion réussie.",
-      });
+      if (!(await trusted(req, user.id))) {
+        const challengeId = await createChallenge(tokenUser, "login");
+        return res.status(200).json({ requiresOtp: true, challengeId,
+          maskedEmail: email.replace(/^(.).+(@.+)$/, "$1••••$2"),
+          message: "Un code de vérification a été envoyé à ton adresse e-mail." });
+      }
+      return res.status(200).json({ token: issueToken(tokenUser, jwtSecret), user: publicUser(tokenUser), message: "Connexion réussie sur cet appareil reconnu." });
     } catch (err) {
       if (err instanceof InvalidAuthInputError) {
         return res
@@ -246,6 +312,21 @@ function createRoutes(repo, authLimiter) {
       logAuthFailure("connexion", err);
       return authUnavailable(res);
     }
+  });
+
+
+  router.post("/users/login/verify", authLimiter, requireBody, async (req,res) => {
+    try {
+      const id = String(req.body.challengeId || "");
+      const found = await repo.pool.query("SELECT user_id FROM sp_email_otp_challenges WHERE id=$1 AND purpose='login' AND consumed_at IS NULL", [id]);
+      const userId = found.rows[0] && found.rows[0].user_id;
+      if (!userId || !(await checkChallenge(id,userId,"login",String(req.body.code || "")))) return res.status(400).json({erreur:"Code incorrect ou expiré."});
+      const user = await repo.findUserById(userId);
+      if (!user) return res.status(401).json({erreur:"Compte introuvable."});
+      await trustDevice(res,user.id);
+      const tokenUser = Object.assign({},user,{role:user.role || "user"});
+      return res.json({token:issueToken(tokenUser,getJwtSecret()),user:publicUser(tokenUser),message:"Appareil reconnu. Connexion réussie."});
+    } catch(error) { logAuthFailure("validation OTP connexion",error); return res.status(503).json({erreur:error.message || "Service indisponible."}); }
   });
 
   /* ---------- Déconnexion ---------- */
@@ -322,31 +403,30 @@ function createRoutes(repo, authLimiter) {
     },
   );
 
-  router.delete(
-    "/me",
-    requireAuth,
-    authLimiter,
-    requireBody,
-    async (req, res) => {
-      try {
-        const user = await repo.findUserById(req.user.id);
-        if (!user || !user.passwordHash) {
-          return res.status(401).json({ erreur: "Compte introuvable." });
-        }
-        const pwd =
-          typeof req.body.password === "string" ? req.body.password : "";
-        if (!(await verifyPassword(pwd, user.passwordHash))) {
-          return res.status(403).json({ erreur: "Mot de passe incorrect." });
-        }
-        await repo.removeUser(user.id);
-        return res.status(200).json({ message: "Compte supprimé." });
-      } catch (err) {
-        return res.status(400).json({
-          erreur: err.message || "Impossible de supprimer le compte.",
-        });
-      }
-    },
-  );
+
+  router.post("/me/delete/request", requireAuth, authLimiter, requireBody, async (req,res) => {
+    try {
+      const user = await repo.findUserById(req.user.id);
+      const password = typeof req.body.password === "string" ? req.body.password : "";
+      if (!user || !user.passwordHash || !(await verifyPassword(password,user.passwordHash))) return res.status(403).json({erreur:"Mot de passe incorrect."});
+      const challengeId = await createChallenge(user,"delete");
+      return res.json({challengeId,message:"Un code de confirmation a été envoyé par e-mail."});
+    } catch(error) { logAuthFailure("demande OTP suppression",error); return res.status(503).json({erreur:error.message || "Impossible d’envoyer le code."}); }
+  });
+
+  router.post("/me/delete/confirm", requireAuth, authLimiter, requireBody, async (req,res) => {
+    try {
+      const id = String(req.body.challengeId || "");
+      if (!(await checkChallenge(id,req.user.id,"delete",String(req.body.code || "")))) return res.status(400).json({erreur:"Code incorrect ou expiré. Le compte n’a pas été supprimé."});
+      await repo.pool.query("DELETE FROM sp_trusted_devices WHERE user_id=$1",[req.user.id]);
+      await repo.pool.query("DELETE FROM sp_email_otp_challenges WHERE user_id=$1",[req.user.id]);
+      await repo.removeUser(req.user.id);
+      writeDeviceCookie(res,"",true);
+      return res.json({message:"Compte supprimé définitivement."});
+    } catch(error) { logAuthFailure("confirmation suppression",error); return res.status(500).json({erreur:"Impossible de supprimer le compte pour le moment."}); }
+  });
+
+  router.delete("/me", requireAuth, (_req,res) => res.status(403).json({erreur:"La suppression exige un code envoyé par e-mail."}));
 
   return router;
 }
