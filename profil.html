@@ -221,7 +221,7 @@
           if (verifyOtpBtn) {
             verifyOtpBtn.addEventListener('click', function () {
               var code = el('loginOtpCode').value.trim();
-              if (!/^\\d{6}$/.test(code)) { showMsg(loginMsg, 'Saisis le code à 6 chiffres reçu par e-mail.', 'info'); return; }
+              if (!/^\d{6}$/.test(code)) { showMsg(loginMsg, 'Saisis le code à 6 chiffres reçu par e-mail.', 'info'); return; }
               setLoading(verifyOtpBtn, true);
               api.verifyLoginCode(window.__spLoginChallenge, code).then(function (user) {
                 showMsg(loginMsg, 'Bienvenue ' + user.name + ' · appareil reconnu.', 'ok');
