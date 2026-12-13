@@ -360,7 +360,7 @@
     if (confirmDeleteBtn) {
       confirmDeleteBtn.addEventListener("click", function () {
         var code = el("delOtpCode").value.trim();
-        if (!/^\\d{6}$/.test(code)) { showMsg(delMsg, "Saisis le code à 6 chiffres reçu par e-mail.", "info"); return; }
+        if (!/^\d{6}$/.test(code)) { showMsg(delMsg, "Saisis le code à 6 chiffres reçu par e-mail.", "info"); return; }
         setLoading(confirmDeleteBtn, true);
         api.confirmAccountDeletion(deleteChallengeId, code).then(function () {
           showMsg(delMsg, "Compte supprimé. Redirection…", "ok");
