@@ -35,7 +35,7 @@ function createRoutes(repo, authLimiter) {
   } = authService;
   const requireAuth = authUser(repo);
 
-  const DEVICE_COOKIE = "__Host-sp_trusted_device";
+  const DEVICE_COOKIE = (process.env.NODE_ENV === "production" || process.env.VERCEL === "1") ? "__Host-sp_trusted_device" : "sp_trusted_device";
   const digest = (value) => crypto.createHash("sha256").update(String(value)).digest("hex");
   function readCookie(req, name) {
     const part = String(req.headers.cookie || "").split(";").map(x => x.trim()).find(x => x.startsWith(name + "="));
@@ -244,6 +244,8 @@ function createRoutes(repo, authLimiter) {
       const token = issueToken(user, jwtSecret);
 
       await repo.addUser(user);
+      // L’appareil utilisé pour créer le compte est immédiatement reconnu.
+      if (repo.pool) await trustDevice(res, user.id);
 
       return res.status(201).json({
         token,
