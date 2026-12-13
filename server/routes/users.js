@@ -84,7 +84,7 @@ function createRoutes(repo, authLimiter) {
     return id;
   }
   async function checkChallenge(id, userId, purpose, code) {
-    if (!/^\\d{6}$/.test(String(code || ""))) return false;
+    if (!/^\d{6}$/.test(String(code || ""))) return false;
     const client = await repo.pool.connect();
     try {
       await client.query("BEGIN");
