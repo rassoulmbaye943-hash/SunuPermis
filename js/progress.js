@@ -4,6 +4,29 @@
    synchronisées avec un compte utilisateur côté serveur. */
 var SPProgress = (function(){
   var KEY = 'sp_progress_v1';
+  var LEGACY_MIGRATION_KEY = 'sp_progress_v1_legacy_migrated';
+
+  // Chaque compte possède son propre espace local. Cela évite qu'un second
+  // utilisateur du même navigateur récupère la progression du précédent.
+  function storageKey(){
+    try{
+      var token = localStorage.getItem('sp_session');
+      var user = JSON.parse(localStorage.getItem('sp_user') || 'null');
+      if(token && user && user.id){
+        var accountKey = KEY + '_user_' + String(user.id).replace(/[^a-zA-Z0-9_-]/g, '');
+        if(localStorage.getItem(LEGACY_MIGRATION_KEY) !== '1'){
+          if(!localStorage.getItem(accountKey)){
+            var legacy = localStorage.getItem(KEY);
+            if(legacy) localStorage.setItem(accountKey, legacy);
+          }
+          localStorage.removeItem(KEY);
+          localStorage.setItem(LEGACY_MIGRATION_KEY, '1');
+        }
+        return accountKey;
+      }
+    }catch(e){}
+    return KEY;
+  }
 
   function defaultState(){
     return {
@@ -17,12 +40,12 @@ var SPProgress = (function(){
 
   function load(){
     try{
-      var raw = localStorage.getItem(KEY);
+      var raw = localStorage.getItem(storageKey());
       return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
     }catch(e){ return defaultState(); }
   }
   function save(state){
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+    try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch(e) {}
   }
   function localDateKey(){
     var d = new Date();
@@ -73,10 +96,11 @@ function categoryPercent(cat){
     return Math.min(100, Math.round((keys.length/total)*100));
   }
 
-  function reset(){ try { localStorage.removeItem(KEY); } catch(e) {} }
+  function reset(){ try { localStorage.removeItem(storageKey()); } catch(e) {} }
 
   return {
     load: load, markLessonSeen: markLessonSeen, addQuizScore: addQuizScore,
-    addExamResult: addExamResult, categoryPercent: categoryPercent, reset: reset
+    addExamResult: addExamResult, categoryPercent: categoryPercent, reset: reset,
+    storageKey: storageKey
   };
 })();
