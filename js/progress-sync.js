@@ -86,6 +86,15 @@
   }
 
   var api = window.__SP_API;
+  // Sérialise les synchronisations et les suppressions pour éviter qu'une
+  // ancienne sauvegarde réseau ne réapparaisse après une réinitialisation.
+  var operationQueue = Promise.resolve();
+
+  function enqueueOperation(operation) {
+    var result = operationQueue.then(operation, operation);
+    operationQueue = result.catch(function () {});
+    return result;
+  }
 
   function applyToStore(serverState) {
     var merged = mergeProgress(SPProgress.load(), serverState || {});
@@ -97,21 +106,39 @@
   }
 
   function sync() {
-    // Ne jamais envoyer de progression locale lorsqu'aucun compte n'est connecté.
-    try {
-      if (!localStorage.getItem('sp_session')) return Promise.resolve();
-    } catch (e) {
-      return Promise.resolve();
-    }
-    if (!api) return Promise.resolve();
-    return api.fetchProgress().then(function (serverState) {
-      if (!serverState) return;
-      var merged = mergeProgress(SPProgress.load(), serverState);
-      return api.saveProgress(merged).then(function (savedState) {
-        applyToStore(savedState || merged);
-        if (SPProgress.refreshFromStore) SPProgress.refreshFromStore(savedState || merged);
+    return enqueueOperation(function () {
+      // Ne jamais envoyer de progression locale lorsqu'aucun compte n'est connecté.
+      try {
+        if (!localStorage.getItem('sp_session')) return;
+      } catch (e) {
+        return;
+      }
+      if (!api) return;
+      return api.fetchProgress().then(function (serverState) {
+        if (!serverState) return;
+        var merged = mergeProgress(SPProgress.load(), serverState);
+        return api.saveProgress(merged).then(function (savedState) {
+          applyToStore(savedState || merged);
+          if (SPProgress.refreshFromStore) SPProgress.refreshFromStore(savedState || merged);
+        });
+      }).catch(function () { /* serveur injoignable : on garde les données locales */ });
+    });
+  }
+
+  function resetProgress() {
+    return enqueueOperation(function () {
+      if (!api || typeof api.resetProgress !== 'function') {
+        return Promise.reject(new Error('La suppression côté serveur est indisponible.'));
+      }
+      return api.resetProgress().then(function () {
+        var key = SPProgress.storageKey ? SPProgress.storageKey() : 'sp_progress_v1';
+        try { localStorage.removeItem(key); } catch (e) {}
+        var empty = { lessonsSeen: {}, quizScores: [], examResults: [], streakDays: [], badges: [] };
+        SPProgress._store = empty;
+        if (SPProgress.refreshFromStore) SPProgress.refreshFromStore(empty);
+        return true;
       });
-    }).catch(function () { /* serveur injoignable : on garde les données locales */ });
+    });
   }
 
   function logoutSync() {
@@ -134,6 +161,7 @@
 
   window.SPSync = {
     sync: sync,
+    resetProgress: resetProgress,
     logout: logoutSync,
     status: function () { return api ? api.online() : false; },
     _mergeProgress: mergeProgress,
