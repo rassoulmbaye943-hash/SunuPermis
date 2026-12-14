@@ -1,7 +1,4 @@
-/* SunuPermis — suivi de progression (stockage local navigateur)
-   NOTE : ceci est un stockage local de démonstration (localStorage).
-   Dans une vraie mise en production, ces données doivent être
-   synchronisées avec un compte utilisateur côté serveur. */
+/* SunuPermis — suivi de progression local avec synchronisation du compte. */
 var SPProgress = (function(){
   var KEY = 'sp_progress_v1';
   var LEGACY_MIGRATION_KEY = 'sp_progress_v1_legacy_migrated';
