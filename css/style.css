@@ -3655,8 +3655,10 @@ main > .section-tight.section-alt .btn-outline {
 /* Le menu mobile fermé ne doit plus dépasser à droite de l'écran
    (l'ancien décalage horizontal créait un défilement latéral). */
 @media (max-width: 920px) {
+  /* Conserve le léger décalage horizontal du panneau tout en ajoutant
+     son animation verticale à la fermeture. */
   .main-nav {
-    transform: translateY(-8px);
+    transform: translate(18px, -8px);
   }
   .main-nav.open {
     transform: none;
@@ -5867,21 +5869,7 @@ td.adm-empty {
 #signModalContent .sign-memory-grid > div p {
   margin-bottom: 0;
 }
-@media (max-width: 600px) {
-  #signModalContent .sign-memory-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 10px;
-    overflow-x: auto;
-    padding: 2px 2px 10px;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-  #signModalContent .sign-memory-grid > div {
-    flex: 0 0 min(78%, 230px);
-    scroll-snap-align: start;
-  }
-}
+/* L'affichage vertical des fiches est défini plus bas pour toutes les tailles d'écran. */
 
 
 /* Fiches pédagogiques : étapes présentées comme une liste verticale lisible */
@@ -5918,5 +5906,55 @@ td.adm-empty {
   #signModalContent .sign-memory-grid > div {
     flex: 0 0 auto;
     width: 100%;
+  }
+}
+
+
+/* ---------- Garde-fous responsive transversaux ---------- */
+/* Les éléments internes aux grilles/flex ne doivent pas imposer une largeur
+   minimale qui provoque un défilement horizontal sur les petits écrans. */
+.grid-2 > *, .grid-3 > *, .grid-4 > *,
+.senegal-map-wrap > *, .featured-video-card > *, .map-dashboard > *,
+.drive-hero-grid > *, .school-map-layout > *, .offer-detail-grid > * {
+  min-width: 0;
+}
+img, video, iframe, canvas {
+  max-width: 100%;
+}
+@media (max-width: 920px) {
+  .main-nav {
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 600px) {
+  .video-modal {
+    padding: 10px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .video-modal-dialog {
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .video-modal-head {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+  }
+  .video-modal-head h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 360px) {
+  .video-modal {
+    padding: 8px;
+  }
+  .video-modal-dialog {
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .video-modal-head {
+    padding: 12px;
   }
 }
