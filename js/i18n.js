@@ -422,6 +422,15 @@ var SP_PAGE_WO = {
 function spGetLang(){ try { return localStorage.getItem('sp_lang') || 'fr'; } catch (e) { return 'fr'; } }
 function spSetLang(l){ try { localStorage.setItem('sp_lang', l); } catch (e) {} spApplyLang(); }
 
+function spTranslateValue(value, lang){
+  if(lang !== 'wo') return value;
+  var translated = value;
+  Object.keys(SP_PAGE_WO).forEach(function(fr){
+    if(translated.indexOf(fr) !== -1) translated = translated.split(fr).join(SP_PAGE_WO[fr]);
+  });
+  return translated;
+}
+
 function spTranslatePageText(lang){
   var nodes = [];
   var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -429,24 +438,37 @@ function spTranslatePageText(lang){
   nodes.forEach(function(node){
     var parent = node.parentElement;
     if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE)$/.test(parent.tagName)) return;
-    // Les libellés disposant d'une clé dédiée sont gérés par SP_I18N.
+    // Les clés dédiées sont gérées directement par SP_I18N.
     var keyed = parent.closest('[data-i18n]');
     if(keyed && (SP_I18N[lang] || SP_I18N.fr)[keyed.getAttribute('data-i18n')]) return;
-    if(node.__spOriginal == null) node.__spOriginal = node.nodeValue;
-    var original = node.__spOriginal;
-    if(lang !== 'wo'){ node.nodeValue = original; return; }
-    var value = original;
-    Object.keys(SP_PAGE_WO).forEach(function(fr){ if(value.indexOf(fr)!==-1) value = value.split(fr).join(SP_PAGE_WO[fr]); });
-    node.nodeValue = value;
+
+    // Si un script métier met à jour un texte déjà traduit, on prend cette
+    // nouvelle valeur comme source au lieu de restaurer une ancienne valeur.
+    if(node.__spOriginal == null){
+      node.__spOriginal = node.nodeValue;
+    }else if(node.nodeValue !== node.__spLastTranslated){
+      node.__spOriginal = node.nodeValue;
+    }
+    var translated = spTranslateValue(node.__spOriginal, lang);
+    if(node.nodeValue !== translated) node.nodeValue = translated;
+    node.__spLastTranslated = translated;
   });
+
   document.querySelectorAll('input[placeholder], [aria-label], [title]').forEach(function(el){
     ['placeholder','aria-label','title'].forEach(function(attr){
       if(!el.hasAttribute(attr)) return;
-      var marker = 'data-sp-original-'+attr;
-      if(!el.hasAttribute(marker)) el.setAttribute(marker, el.getAttribute(attr));
-      var original = el.getAttribute(marker), value = original;
-      if(lang === 'wo') Object.keys(SP_PAGE_WO).forEach(function(fr){ if(value.indexOf(fr)!==-1) value=value.split(fr).join(SP_PAGE_WO[fr]); });
-      if(el.getAttribute(attr) !== value) el.setAttribute(attr, value);
+      var originalMarker = 'data-sp-original-'+attr;
+      var translatedMarker = 'data-sp-last-'+attr;
+      var current = el.getAttribute(attr);
+      if(!el.hasAttribute(originalMarker)){
+        el.setAttribute(originalMarker, current);
+      }else if(current !== el.getAttribute(translatedMarker)){
+        // Même protection pour les attributs actualisés dynamiquement.
+        el.setAttribute(originalMarker, current);
+      }
+      var translated = spTranslateValue(el.getAttribute(originalMarker), lang);
+      if(current !== translated) el.setAttribute(attr, translated);
+      el.setAttribute(translatedMarker, translated);
     });
   });
 }
