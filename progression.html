@@ -26,7 +26,7 @@
   <div class="container section-head left">
     <div class="kicker">Mon apprentissage</div>
     <h1>Ma progression</h1>
-    <p>Ces statistiques sont calculées à partir de ton activité sur cet appareil (quiz et examens réalisés, leçons ouvertes). Elles seront reliées à un vrai compte utilisateur lors du passage à une base de données.</p>
+    <p>Ta progression est enregistrée sur cet appareil et synchronisée avec ton compte lorsque tu es connecté et que le serveur est disponible. Sans connexion, elle reste enregistrée localement et sera synchronisée plus tard.</p>
   </div>
 </section>
 
@@ -52,7 +52,7 @@
       <table id="examTable" aria-labelledby="examHistoryHeading"><thead><tr><th>Examen</th><th>Score</th><th>%</th><th>Date</th></tr></thead><tbody></tbody></table>
     </div>
     <div class="center" style="margin-top:30px;">
-      <button class="btn btn-outline btn-sm" id="resetProgress">Réinitialiser mes données locales</button>
+      <button class="btn btn-outline btn-sm" id="resetProgress">Réinitialiser ma progression</button>
     </div>
   </div>
 </section>
@@ -97,7 +97,18 @@ function renderDashboard(){
 }
 renderDashboard();
 document.getElementById('resetProgress').addEventListener('click', function(){
-  if(confirm('Effacer toutes tes données de progression stockées sur cet appareil ?')){ SPProgress.reset(); renderDashboard(); }
+  var button = this;
+  if(!confirm('Effacer définitivement toute ta progression, y compris celle synchronisée avec ton compte ? Cette action est irréversible.')) return;
+  button.disabled = true;
+  button.textContent = 'Réinitialisation…';
+  SPProgress.reset().then(function(){
+    renderDashboard();
+    button.textContent = 'Progression réinitialisée';
+  }).catch(function(){
+    button.disabled = false;
+    button.textContent = 'Réinitialiser ma progression';
+    alert('La progression du compte n’a pas pu être supprimée. Vérifie ta connexion puis réessaie. Aucune donnée locale n’a été effacée.');
+  });
 });
 </script>
 </main>
