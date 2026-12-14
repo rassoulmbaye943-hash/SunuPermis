@@ -6,7 +6,7 @@ Ce guide décrit le contrat du code local; il ne confirme pas l’état actuel d
 
 - Vercel transmet les requêtes `/api/*` au handler `api/[...path].js`, qui charge l’application Express.
 - En production, `DATABASE_URL` est obligatoire et l’application utilise PostgreSQL (`server/lib/postgres-repository.js`). Le repository JSON dans `server/data/db.json` est réservé au développement local.
-- L’API vérifie que les huit tables attendues existent avant de servir les routes. Les migrations ne s’exécutent pas automatiquement au démarrage.
+- L’API vérifie que les dix tables attendues existent avant de servir les routes, y compris les deux tables nécessaires à la vérification par e-mail. Les migrations ne s’exécutent pas automatiquement au démarrage.
 - Raoul utilise le fournisseur Groq côté serveur. `GROQ_API_KEY` n’est utile que pour cette fonctionnalité; aucune clé ne doit être placée dans le code client.
 
 ## Variables à configurer
@@ -22,6 +22,8 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 | `GROQ_API_KEY` | Facultative pour l’inscription; requise seulement si Raoul doit appeler Groq. À enregistrer comme secret côté serveur. |
 | `GROQ_MODEL` | Facultative; modèle Groq de Raoul. Par défaut `openai/gpt-oss-20b`. |
 | `GROQ_TIMEOUT` | Facultative; délai maximal en millisecondes (20 000 par défaut). |
+| `RESEND_API_KEY` | Facultative pour les fonctions sans vérification e-mail; nécessaire pour envoyer les codes de connexion sur un nouvel appareil et de suppression de compte. À enregistrer comme secret côté serveur. |
+| `EMAIL_FROM` | Adresse expéditrice autorisée par Resend. Pour les essais, `onboarding@resend.dev` est limitée aux destinataires autorisés par Resend; pour envoyer à tous les utilisateurs, un domaine expéditeur vérifié sera nécessaire. |
 | `DATABASE_URL_UNPOOLED` | Utilisée par `npm run db:migrate` en priorité; l’API utilise `DATABASE_URL`. |
 
 `DATABASE_URL` ou `JWT_SECRET` absente/invalide peut faire échouer l’inscription. Le fichier `.env.example` doit rester un exemple sans secret; les valeurs réelles restent dans `.env` local (ignoré par Git) ou dans l’interface protégée de l’hébergeur.
@@ -31,13 +33,15 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 1. Dans Neon, confirme le projet, la branche et la base ciblés avant toute migration.
 2. Applique `server/data/schema.sql` à la base de production autorisée. Il crée les tables et index requis avec `IF NOT EXISTS`; il n’importe aucune donnée locale.
 3. Ne lance pas `npm run db:migrate` à l’aveugle : ce script charge le `.env` local. Vérifie la cible de connexion par une voie protégée avant toute exécution.
-4. Vérifie que `sp_users`, `sp_admins`, `sp_progress`, `sp_questions`, `sp_inscriptions`, `sp_messages`, `sp_auto_ecoles` et `sp_auto_ecole_files` existent. Le serveur ne crée pas ces tables automatiquement.
+4. Vérifie que `sp_users`, `sp_admins`, `sp_progress`, `sp_questions`, `sp_inscriptions`, `sp_messages`, `sp_auto_ecoles`, `sp_auto_ecole_files`, `sp_email_otp_challenges` et `sp_trusted_devices` existent. Le serveur ne crée pas ces tables automatiquement.
 
 ## Avant et après déploiement
 
 - Vérifie que les variables requises sont présentes pour l’environnement que tu vas publier, puis déploie la version souhaitée depuis Vercel. Ce dépôt ne réalise pas le déploiement.
 - Contrôle `GET /api/health` : une réponse `200` avec `status: "ok"` indique que le repository répond; `503` signifie que le service de données est indisponible.
-- Teste l’inscription et la connexion d’abord sur une préproduction avec une adresse de test contrôlée, puis supprime ce compte de test si nécessaire. N’effectue pas un test qui crée un compte dans les données réelles sans autorisation.
+- Teste l’inscription et la connexion d’abord sur une préproduction avec une adresse de test contrôlée, puis supprime ce compte de test si nécessaire.
+- Vérifie aussi le parcours OTP : nouvel appareil = code e-mail; appareil reconnu = connexion sans code; suppression = mot de passe + code e-mail à chaque fois. Après changement du mot de passe, les appareils reconnus sont révoqués et devront refaire une vérification e-mail.
+- Les limites de requêtes actuelles sont conservées en mémoire du processus Node. Sur Vercel serverless, elles ne constituent pas une protection globale partagée entre toutes les instances; une limitation centralisée dans la base sera une amélioration distincte à planifier. N’effectue pas un test qui crée un compte dans les données réelles sans autorisation.
 - Teste `/api/raoul` séparément seulement si cette fonctionnalité est activée; son échec n’empêche pas l’inscription.
 
 ## Diagnostic de l’inscription
