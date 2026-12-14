@@ -55,7 +55,7 @@ test('parcours authentification : inscription, connexion et erreurs de configura
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const { repo, register, login } = createHarness(directory);
 
-  // Le parcours nominal couvre l'inscription suivie d'une connexion au même compte.
+  // Sans base PostgreSQL, un appareil non reconnu ne peut pas contourner la vérification e-mail.
   const email = uniqueTestEmail();
   const signup = response();
   await register({ body: { name: 'Awa Ndiaye', email: email.toUpperCase(), password: 'TestPassword123' } }, signup);
@@ -65,9 +65,8 @@ test('parcours authentification : inscription, connexion et erreurs de configura
 
   const signedIn = response();
   await login({ body: { email: ` ${email.toUpperCase()} `, password: 'TestPassword123' } }, signedIn);
-  assert.equal(signedIn.statusCode, 200);
-  assert.equal(signedIn.payload.user.id, signup.payload.user.id);
-  assert.ok(authService.verifyToken(signedIn.payload.token, process.env.JWT_SECRET));
+  assert.equal(signedIn.statusCode, 503);
+  assert.match(signedIn.payload.erreur, /vérification par e-mail nécessite la base PostgreSQL/i);
 
   const wrongPassword = response();
   await login({ body: { email, password: 'incorrect' } }, wrongPassword);
@@ -131,8 +130,8 @@ test('inscription HTTP de bout en bout et conflit de doublon concurrent', async 
     body: JSON.stringify({ email, password: 'TestPassword123' })
   });
   const login = await loginResponse.json();
-  assert.equal(loginResponse.status, 200);
-  assert.equal(login.user.id, signup.user.id);
+  assert.equal(loginResponse.status, 503);
+  assert.match(login.erreur, /vérification par e-mail nécessite la base PostgreSQL/i);
 
   const duplicateEmail = uniqueTestEmail();
   let duplicateWriteAttempted = false;
