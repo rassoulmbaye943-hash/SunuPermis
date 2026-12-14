@@ -83,10 +83,10 @@
                 </button>
               </div>
             </div>
-            <div id="loginOtpBox" class="field" hidden>
+            <div id="loginOtpBox" class="field otp-box" hidden>
               <label for="loginOtpCode">Code reçu par e-mail</label>
-              <input id="loginOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Code à 6 chiffres">
-              <small id="loginOtpHelp">Le code expire dans 10 minutes.</small>
+              <div class="otp-field-wrap"><input id="loginOtpCode" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="— — — — — —" aria-label="Code de vérification à six chiffres"></div>
+              <small id="loginOtpHelp" class="otp-help">Le code expire dans 10 minutes.</small>
               <button class="btn btn-outline btn-block" id="verifyLoginOtpBtn" type="button">Vérifier le code</button>
             </div>
             <button class="btn btn-primary btn-block auth-submit" id="loginBtn" type="submit">Se connecter</button>
@@ -165,6 +165,14 @@
           var loginMsg = el('loginMsg');
           var signupMsg = el('signupMsg');
           var statusEl = el('serverStatus');
+
+          var loginOtpInput = el('loginOtpCode');
+          if (loginOtpInput) {
+            loginOtpInput.addEventListener('input', function () {
+              loginOtpInput.value = loginOtpInput.value.replace(/[^0-9]/g, '').slice(0, 6);
+              loginOtpInput.classList.toggle('is-complete', loginOtpInput.value.length === 6);
+            });
+          }
 
           function updateStatus(online) {
             if (!statusEl) return;
