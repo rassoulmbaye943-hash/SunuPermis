@@ -82,7 +82,7 @@ test('Raoul envoie les messages à Groq avec une clé serveur et convertit le fo
   assert.ok(!capturedRequest.options.body.includes('test-placeholder'), 'la clé ne doit jamais être dans le corps JSON');
 });
 
-test('Raoul normalise titres et listes Markdown en texte brut sans perdre les retours à la ligne', async (t) => {
+test('Raoul conserve la mise en forme Markdown et les retours à la ligne', async (t) => {
   const previousKey = process.env.GROQ_API_KEY;
   const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
   const previousFetch = global.fetch;
@@ -103,7 +103,7 @@ test('Raoul normalise titres et listes Markdown en texte brut sans perdre les re
   await route({ body: { message: 'Explique en deux points.' } }, res);
 
   assert.equal(res.statusCode, 200);
-  assert.equal(res.payload.reponse, 'En bref\n\nÉtapes\n• Premier point\n1. Deuxième point');
+  assert.equal(res.payload.reponse, '**En bref**\n\n### Étapes\n- Premier point\n1. Deuxième point');
 });
 
 test('Raoul réserve la base SunuPermis aux questions pertinentes', async (t) => {
