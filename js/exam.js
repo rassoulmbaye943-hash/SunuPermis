@@ -23,6 +23,8 @@ var SPExam = (function(){
       clearInterval(state.timerId);
       var emptyRoot = document.getElementById('examRoot');
       if (emptyRoot) emptyRoot.innerHTML = '<div class="quiz-card center"><h3>Aucune question disponible</h3><p>La banque de questions est vide pour le moment. Réessaie plus tard.</p></div>';
+      var picker = document.getElementById('examPicker');
+      if (picker) picker.style.display = 'grid';
       return;
     }
     state.answers = new Array(state.questions.length).fill(null);
