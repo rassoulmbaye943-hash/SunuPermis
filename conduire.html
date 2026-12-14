@@ -203,7 +203,7 @@
               <text x="65" y="207">2</text><text x="120" y="207">4</text><text x="175" y="207" fill="#ff8b78">R</text>
             </g>
             <path id="gearRod" d="M120 114L120 114" stroke="#090f0d" stroke-width="17" stroke-linecap="round"/>
-            <path d="M120 114L120 114" stroke="url(#gearMetal)" stroke-width="8" stroke-linecap="round" pointer-events="none"/>
+            <path id="gearRodMetal" d="M120 114L120 114" stroke="url(#gearMetal)" stroke-width="8" stroke-linecap="round" pointer-events="none"/>
             <ellipse cx="120" cy="117" rx="24" ry="12" fill="#000" opacity=".4" filter="url(#gearShadow)" pointer-events="none"/>
             <circle id="gearKnob" cx="120" cy="114" r="20" fill="url(#gearKnobFinish)" stroke="#dce3df" stroke-width="1.7" tabindex="0" role="slider" aria-label="Pommeau du levier de vitesses, point mort" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="Point mort" style="cursor:grab;filter:drop-shadow(0 4px 3px #0008);"/>
             <ellipse cx="114" cy="107" rx="7" ry="4" fill="#fff" opacity=".45" pointer-events="none"/>
@@ -315,6 +315,7 @@ var gearSvg = document.getElementById('gearShifter');
 if (gearSvg) {
   var gearKnob = document.getElementById('gearKnob');
   var gearRod = document.getElementById('gearRod');
+  var gearRodMetal = document.getElementById('gearRodMetal');
   var gearCurrent = document.getElementById('gearCurrent');
   var gearPositions = [
     {name:'1ère',x:65,y:48},{name:'2ème',x:65,y:180},
@@ -336,6 +337,7 @@ if (gearSvg) {
     gearKnob.setAttribute('cx',gearPoint.x);
     gearKnob.setAttribute('cy',gearPoint.y);
     gearRod.setAttribute('d','M120 114L'+gearPoint.x+' '+gearPoint.y);
+    if(gearRodMetal) gearRodMetal.setAttribute('d','M120 114L'+gearPoint.x+' '+gearPoint.y);
     var selected = gearPositions.find(function(p){return p.x===gearPoint.x&&p.y===gearPoint.y;});
     var label = selected ? selected.name : 'point mort';
     gearCurrent.textContent = 'Position actuelle : ' + label;
