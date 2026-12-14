@@ -96,7 +96,19 @@ function categoryPercent(cat){
     return Math.min(100, Math.round((keys.length/total)*100));
   }
 
-  function reset(){ try { localStorage.removeItem(storageKey()); } catch(e) {} }
+  function reset(){
+    var key = storageKey();
+    var hasSession = false;
+    try { hasSession = !!localStorage.getItem('sp_session'); } catch(e) {}
+    if(hasSession && window.__SP_API && typeof window.__SP_API.resetProgress === 'function'){
+      return window.__SP_API.resetProgress().then(function(){
+        localStorage.removeItem(key);
+        return true;
+      });
+    }
+    try { localStorage.removeItem(key); } catch(e) {}
+    return Promise.resolve(true);
+  }
 
   return {
     load: load, markLessonSeen: markLessonSeen, addQuizScore: addQuizScore,
