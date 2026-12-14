@@ -83,13 +83,14 @@ var SPProgress = (function(){
     save(s);
   }
 
-  /* ... catégories codées en dur pour la démonstration (cf. data.js) ... */
-function categoryPercent(cat){
+  // Totaux alignés sur les contenus actuellement présents dans les banques :
+  // 176 panneaux + 10 balises, 6 modules de conduite et 6 manœuvres.
+  function categoryPercent(cat){
     var s = load();
     var keys = Object.keys(s.lessonsSeen).filter(function(k){ return k.indexOf(cat+':') === 0; });
-    // pourcentage de démonstration basé sur le nombre de leçons de la catégorie vues
-    var totalByCat = {code:12, conduite:8, manoeuvres:6, examens:10};
-    var total = totalByCat[cat] || 10;
+    var totalByCat = {code:186, conduite:6, manoeuvres:6};
+    var total = totalByCat[cat];
+    if (!total) return 0;
     return Math.min(100, Math.round((keys.length/total)*100));
   }
 
