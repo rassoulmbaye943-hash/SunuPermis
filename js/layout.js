@@ -168,7 +168,7 @@ function injectFooter() {
   }
   if (typeof spApplyLang === "function") spApplyLang();
   // PWA : installation Android et instructions iPhone.
-  if (!document.querySelector("script[src*=\\\"js/pwa-install.js\\\"]")) {
+  if (!document.querySelector('script[src*="js/pwa-install.js"]')) {
     var pwaScript = document.createElement("script");
     pwaScript.src = "js/pwa-install.js?v=1";
     pwaScript.defer = true;
