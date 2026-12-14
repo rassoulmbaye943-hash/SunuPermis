@@ -45,6 +45,7 @@ test('une synchronisation tardive ne sauvegarde pas les données après un chang
   ]);
   const { sync } = setup(api, values);
   const pending = sync.sync();
+  await Promise.resolve();
   values.set('sp_session', 'session-b');
   values.set('sp_user', JSON.stringify({ id: 'user-b' }));
   fetch.resolve({ quizScores: [] });
@@ -66,6 +67,7 @@ test('une réinitialisation tardive ne supprime pas la progression du nouveau co
   ]);
   const { sync } = setup(api, values);
   const pending = sync.resetProgress();
+  await Promise.resolve();
   values.set('sp_session', 'session-b');
   values.set('sp_user', JSON.stringify({ id: 'user-b' }));
   reset.resolve(true);
