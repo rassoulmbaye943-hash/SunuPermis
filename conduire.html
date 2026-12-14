@@ -365,6 +365,11 @@ if (gearSvg) {
     return point.matrixTransform(gearSvg.getScreenCTM().inverse());
   }
   function finishShift(x,y) {
+    if (!clutchPressed) {
+      paintGear(currentGear === null ? 120 : gearPositions[currentGear].x,currentGear === null ? 114 : gearPositions[currentGear].y);
+      gearCurrent.textContent = 'Enfonce l’embrayage avant de déplacer le levier.';
+      return;
+    }
     var nearest = gearPositions.reduce(function(best,p){
       var d = Math.hypot(p.x-x,p.y-y);
       return d < best.distance ? {point:p,distance:d} : best;
