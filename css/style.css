@@ -5920,3 +5920,32 @@ td.adm-empty {
     width: 100%;
   }
 }
+
+
+/* ---------- Installation de SunuPermis comme application ---------- */
+.pwa-install-trigger[hidden] { display: none !important; }
+.pwa-install-trigger { white-space: nowrap; }
+.pwa-install-dialog {
+  width: min(92vw, 460px);
+  max-height: min(82vh, 620px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 70px rgba(0,0,0,.28);
+}
+.pwa-install-dialog::backdrop { background: rgba(8, 24, 20, .62); backdrop-filter: blur(3px); }
+.pwa-install-dialog[open] { display: block; }
+.pwa-install-dialog__head { display:flex; align-items:center; gap:12px; padding:20px 22px; background:var(--primary-strong); color:#fff; }
+.pwa-install-dialog__head img { width:48px; height:48px; border-radius:12px; }
+.pwa-install-dialog__head h2 { margin:0; color:inherit; font-size:1.15rem; }
+.pwa-install-dialog__body { padding:22px; }
+.pwa-install-dialog__body p { margin-bottom:12px; }
+.pwa-install-dialog__body ol { padding-left:22px; margin:10px 0 18px; }
+.pwa-install-dialog__body li { margin:8px 0; }
+.pwa-install-dialog__actions { display:flex; justify-content:flex-end; gap:10px; padding:0 22px 20px; }
+@media (max-width: 600px) {
+  .pwa-install-trigger { padding:8px 10px; font-size:.78rem; }
+  .pwa-install-dialog__body, .pwa-install-dialog__head { padding:16px; }
+}
