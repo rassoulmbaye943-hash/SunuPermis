@@ -88,7 +88,7 @@ function renderDashboard(){
   document.getElementById('badgeRow').innerHTML = s.badges.length
     ? s.badges.map(function(b){return '<span class="badge badge-verified">'+(BADGE_LABELS[b]||escapeHtml(b))+'</span>';}).join('')
     : '<span class="badge">Pas encore de badge — commence un quiz !</span>';
-  document.getElementById('streakText').textContent = s.streakDays.length + ' jour(s) d’activité enregistrés sur cet appareil.';
+  document.getElementById('streakText').textContent = s.streakDays.length + ' jour(s) d’activité dans ta progression.';
 
   var tbody = document.querySelector('#examTable tbody');
   tbody.innerHTML = s.examResults.slice().reverse().map(function(r){
