@@ -5843,6 +5843,16 @@ td.adm-empty {
 }
 
 
+/* iOS Safari zoome automatiquement les champs dont la police est inférieure à 16px.
+   Garder une taille lisible dans le champ de conversation de Raoul évite ce zoom,
+   sans désactiver le zoom manuel de la page. */
+@media (max-width: 600px) {
+  #raoulWidget .raoul-composer > #raoulInput {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+}
+
 /* ---------- Mémorisation des panneaux : trois étapes alignées horizontalement ---------- */
 #signModalContent .sign-memory-grid {
   display: grid;

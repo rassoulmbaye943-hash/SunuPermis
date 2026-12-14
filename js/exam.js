@@ -17,10 +17,20 @@ var SPExam = (function(){
       var answers = q.rep.map(function(r,idx){return {text:r,idx:idx};});
       return Object.assign({}, q, {shuffled: shuffle(answers)});
     });
+    if (!state.questions.length) {
+      state.started = false;
+      state.finished = false;
+      clearInterval(state.timerId);
+      var emptyRoot = document.getElementById('examRoot');
+      if (emptyRoot) emptyRoot.innerHTML = '<div class="quiz-card center"><h3>Aucune question disponible</h3><p>La banque de questions est vide pour le moment. Réessaie plus tard.</p></div>';
+      var picker = document.getElementById('examPicker');
+      if (picker) picker.style.display = 'grid';
+      return;
+    }
     state.answers = new Array(state.questions.length).fill(null);
     state.marked = new Array(state.questions.length).fill(false);
     state.i = 0;
-    state.seconds = (size||20) * 36; // ~ 36s / question, comparable à un temps d'examen court
+    state.seconds = state.questions.length * 36; // ~ 36s par question réellement chargée
     state.started = true;
     state.finished = false;
     startTimer();
@@ -35,7 +45,7 @@ var SPExam = (function(){
     state.timerId = setInterval(function(){
       state.seconds--;
       updateTimer();
-      if(state.seconds <= 0){ clearInterval(state.timerId); finish(); }
+      if(state.seconds <= 0){ clearInterval(state.timerId); finish(true); }
     }, 1000);
   }
   function updateTimer(){
@@ -113,10 +123,11 @@ var SPExam = (function(){
 
   function updateAnswered(){var el=document.getElementById('examAnswered');if(el)el.textContent=state.answers.filter(function(a){return a!==null;}).length+' / '+state.questions.length+' répondues';}
 
-  function finish(){
+  function finish(force){
     if(state.finished) return;
     var unanswered=state.answers.filter(function(a){return a===null;}).length;
-    if(unanswered && !window.confirm('Il reste '+unanswered+' question(s) sans réponse. Terminer quand même ?')) return;
+    // À l'expiration, l'examen doit être rendu automatiquement, sans confirmation bloquante.
+    if(unanswered && !force && !window.confirm('Il reste '+unanswered+' question(s) sans réponse. Terminer quand même ?')) return;
     state.finished = true;
     clearInterval(state.timerId);
     var score = 0; var byTheme = {};

@@ -1,9 +1,29 @@
-/* SunuPermis — suivi de progression (stockage local navigateur)
-   NOTE : ceci est un stockage local de démonstration (localStorage).
-   Dans une vraie mise en production, ces données doivent être
-   synchronisées avec un compte utilisateur côté serveur. */
+/* SunuPermis — suivi de progression local avec synchronisation du compte. */
 var SPProgress = (function(){
   var KEY = 'sp_progress_v1';
+  var LEGACY_MIGRATION_KEY = 'sp_progress_v1_legacy_migrated';
+
+  // Chaque compte possède son propre espace local. Cela évite qu'un second
+  // utilisateur du même navigateur récupère la progression du précédent.
+  function storageKey(){
+    try{
+      var token = localStorage.getItem('sp_session');
+      var user = JSON.parse(localStorage.getItem('sp_user') || 'null');
+      if(token && user && user.id){
+        var accountKey = KEY + '_user_' + String(user.id).replace(/[^a-zA-Z0-9_-]/g, '');
+        if(localStorage.getItem(LEGACY_MIGRATION_KEY) !== '1'){
+          if(!localStorage.getItem(accountKey)){
+            var legacy = localStorage.getItem(KEY);
+            if(legacy) localStorage.setItem(accountKey, legacy);
+          }
+          localStorage.removeItem(KEY);
+          localStorage.setItem(LEGACY_MIGRATION_KEY, '1');
+        }
+        return accountKey;
+      }
+    }catch(e){}
+    return KEY;
+  }
 
   function defaultState(){
     return {
@@ -17,12 +37,12 @@ var SPProgress = (function(){
 
   function load(){
     try{
-      var raw = localStorage.getItem(KEY);
+      var raw = localStorage.getItem(storageKey());
       return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
     }catch(e){ return defaultState(); }
   }
   function save(state){
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+    try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch(e) {}
   }
   function localDateKey(){
     var d = new Date();
@@ -63,20 +83,37 @@ var SPProgress = (function(){
     save(s);
   }
 
-  /* ... catégories codées en dur pour la démonstration (cf. data.js) ... */
-function categoryPercent(cat){
+  // Totaux alignés sur les contenus actuellement présents dans les banques :
+  // 176 panneaux + 10 balises, 6 modules de conduite et 6 manœuvres.
+  function categoryPercent(cat){
     var s = load();
     var keys = Object.keys(s.lessonsSeen).filter(function(k){ return k.indexOf(cat+':') === 0; });
-    // pourcentage de démonstration basé sur le nombre de leçons de la catégorie vues
-    var totalByCat = {code:12, conduite:8, manoeuvres:6, examens:10};
-    var total = totalByCat[cat] || 10;
+    var totalByCat = {code:186, conduite:6, manoeuvres:6};
+    var total = totalByCat[cat];
+    if (!total) return 0;
     return Math.min(100, Math.round((keys.length/total)*100));
   }
 
-  function reset(){ try { localStorage.removeItem(KEY); } catch(e) {} }
+  function reset(){
+    var key = storageKey();
+    var hasSession = false;
+    try { hasSession = !!localStorage.getItem('sp_session'); } catch(e) {}
+    if(hasSession && window.SPSync && typeof window.SPSync.resetProgress === 'function'){
+      return window.SPSync.resetProgress();
+    }
+    if(hasSession && window.__SP_API && typeof window.__SP_API.resetProgress === 'function'){
+      return window.__SP_API.resetProgress().then(function(){
+        localStorage.removeItem(key);
+        return true;
+      });
+    }
+    try { localStorage.removeItem(key); } catch(e) {}
+    return Promise.resolve(true);
+  }
 
   return {
     load: load, markLessonSeen: markLessonSeen, addQuizScore: addQuizScore,
-    addExamResult: addExamResult, categoryPercent: categoryPercent, reset: reset
+    addExamResult: addExamResult, categoryPercent: categoryPercent, reset: reset,
+    storageKey: storageKey
   };
 })();

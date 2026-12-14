@@ -66,9 +66,9 @@ function createRoutes(repo, authLimiter) {
       headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [email],
         subject: deletion ? "Confirmation de suppression — SunuPermis" : "Code de connexion — SunuPermis",
-        text: "Ton code de vérification SunuPermis : " + code + "\\n\\n" +
+        text: "Ton code de vérification SunuPermis : " + code + "\n\n" +
           (deletion ? "Ce code confirme la suppression définitive de ton compte." : "Ce code permet de valider la connexion depuis ce nouvel appareil.") +
-          "\\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message."
+          "\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message."
       })
     });
     if (!response.ok) throw new Error("L’envoi du code par e-mail a échoué. Réessaie plus tard.");
@@ -396,7 +396,16 @@ function createRoutes(repo, authLimiter) {
         const newPassword = cleanPassword(req.body.newPassword);
         user.passwordHash = await hashPassword(newPassword);
         await repo.updateUser(user.id, { passwordHash: user.passwordHash });
-        return res.status(200).json({ message: "Mot de passe modifié." });
+
+        // Après un changement de mot de passe, tous les appareils reconnus
+        // devront valider un nouveau code e-mail à leur prochaine connexion.
+        if (repo.pool) {
+          await repo.pool.query("DELETE FROM sp_trusted_devices WHERE user_id=$1", [user.id]);
+          writeDeviceCookie(res, "", true);
+        }
+        return res.status(200).json({
+          message: "Mot de passe modifié. Les appareils devront être vérifiés à leur prochaine connexion.",
+        });
       } catch (err) {
         return res.status(400).json({
           erreur: err.message || "Impossible de modifier le mot de passe.",

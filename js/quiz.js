@@ -18,14 +18,14 @@ var SPQuiz = (function(){
     var q=state.list[state.i], answers=shuffle(qAnswers(q).map(function(r,idx){return {text:r,idx:idx};}));
     shell.innerHTML='<div class="quiz-progress"><div><strong>Question '+(state.i+1)+' / '+state.list.length+'</strong><span class="quiz-progress-label"> · '+state.score+' bonne'+(state.score>1?'s':'')+' réponse'+(state.score>1?'s':'')+'</span></div><span class="badge badge-accent">'+q.theme+'</span></div>'+
       '<div class="quiz-progress-line"><span style="width:'+Math.round(state.i/state.list.length*100)+'%"></span></div>'+
-      '<div class="quiz-card">'+mediaFor(q)+'<div class="quiz-question-head"><span class="badge">Défi '+(state.i+1)+'</span><span class="quiz-status">Une seule réponse</span></div><h3 class="quiz-title">'+qText(q)+'</h3>'+
+      '<div class="quiz-card">'+mediaFor(q)+'<div class="quiz-question-head"><span class="badge">Défi '+(state.i+1)+'</span><span class="quiz-status">Une seule réponse</span></div><h3 class="quiz-title" id="quizQuestionTitle" tabindex="-1">'+qText(q)+'</h3>'+
       '<ul class="answer-list">'+answers.map(function(a,i){return '<li><button type="button" data-idx="'+a.idx+'"><span class="answer-letter">'+String.fromCharCode(65+i)+'</span><span>'+a.text+'</span></button></li>';}).join('')+'</ul>'+
       '<div class="quiz-explain" id="quizExplain" aria-live="polite"></div>'+
       '<div class="quiz-nav"><button class="btn btn-outline btn-sm" id="quizQuit">Quitter</button><button class="btn btn-primary btn-sm" id="quizNext" style="display:none;">'+(state.i===state.list.length-1?'Voir le résultat':'Question suivante →')+'</button></div></div>';
     document.getElementById('quizQuit').addEventListener('click',function(){shell.innerHTML='<div class="quiz-card center"><h3>Quiz interrompu</h3><p>Tu peux reprendre un nouveau quiz en choisissant un thème.</p></div>';});
     shell.querySelectorAll('.answer-list button').forEach(function(button){button.addEventListener('click',function(){if(!button.disabled)answer(Number(button.dataset.idx));});});
     document.getElementById('quizNext').addEventListener('click',function(){if(!state.answered)return;state.i++;state.answered=false;render(true);});
-    if(shouldScroll)requestAnimationFrame(function(){setTimeout(scrollToQuiz,40);});
+    if(shouldScroll)requestAnimationFrame(function(){setTimeout(function(){scrollToQuiz();var title=document.getElementById('quizQuestionTitle');if(title){try{title.focus({preventScroll:true});}catch(e){title.focus();}}},40);});
   }
   function mediaFor(q){
     if(q.image)return '<figure class="quiz-media"><img src="'+q.image+'" alt="'+(q.imageAlt||'Panneau de signalisation à identifier')+'" loading="lazy"><figcaption>'+(isWo()?'Màndarga bii la war a ràññee.':'Observe le panneau et choisis son nom exact.')+'</figcaption></figure>';

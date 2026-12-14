@@ -1,0 +1,33 @@
+name: Vérifications SunuPermis
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - ameliorations-gratuites-phase-1
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests et vérification du code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Exécuter les tests
+        run: npm test
+
+      - name: Vérifier JavaScript et HTML
+        run: npm run check
