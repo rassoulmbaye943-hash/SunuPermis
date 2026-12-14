@@ -90,10 +90,19 @@
   function applyToStore(serverState) {
     var merged = mergeProgress(SPProgress.load(), serverState || {});
     SPProgress._store = merged;
-    try { localStorage.setItem('sp_progress_v1', JSON.stringify(merged)); } catch (e) { /* ignorer */ }
+    try {
+      var key = SPProgress.storageKey ? SPProgress.storageKey() : 'sp_progress_v1';
+      localStorage.setItem(key, JSON.stringify(merged));
+    } catch (e) { /* ignorer */ }
   }
 
   function sync() {
+    // Ne jamais envoyer de progression locale lorsqu'aucun compte n'est connecté.
+    try {
+      if (!localStorage.getItem('sp_session')) return Promise.resolve();
+    } catch (e) {
+      return Promise.resolve();
+    }
     if (!api) return Promise.resolve();
     return api.fetchProgress().then(function (serverState) {
       if (!serverState) return;
@@ -117,6 +126,11 @@
 
   // expose le sync comme _syncWithServer sur SPProgress (déjà attendu par progress.js)
   if (typeof SPProgress !== 'undefined') { SPProgress._syncWithServer = sync; }
+  if (api && api.on) {
+    api.on('authchange', function (authenticated) {
+      if (authenticated) sync();
+    });
+  }
 
   window.SPSync = {
     sync: sync,
