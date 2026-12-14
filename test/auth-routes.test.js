@@ -66,7 +66,7 @@ test('parcours authentification : inscription, connexion et erreurs de configura
   const signedIn = response();
   await login({ body: { email: ` ${email.toUpperCase()} `, password: 'TestPassword123' } }, signedIn);
   assert.equal(signedIn.statusCode, 503);
-  assert.match(signedIn.payload.erreur, /vérification par e-mail nécessite la base PostgreSQL/i);
+  assert.equal(signedIn.payload.erreur, 'Service d’authentification indisponible. Vérifie la configuration serveur.');
 
   const wrongPassword = response();
   await login({ body: { email, password: 'incorrect' } }, wrongPassword);
@@ -131,7 +131,7 @@ test('inscription HTTP de bout en bout et conflit de doublon concurrent', async 
   });
   const login = await loginResponse.json();
   assert.equal(loginResponse.status, 503);
-  assert.match(login.erreur, /vérification par e-mail nécessite la base PostgreSQL/i);
+  assert.equal(login.erreur, 'Service d’authentification indisponible. Vérifie la configuration serveur.');
 
   const duplicateEmail = uniqueTestEmail();
   let duplicateWriteAttempted = false;
