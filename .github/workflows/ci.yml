@@ -23,6 +23,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
       - name: Exécuter les tests
         run: npm test
 
