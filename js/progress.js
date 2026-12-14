@@ -97,6 +97,9 @@ function categoryPercent(cat){
     var key = storageKey();
     var hasSession = false;
     try { hasSession = !!localStorage.getItem('sp_session'); } catch(e) {}
+    if(hasSession && window.SPSync && typeof window.SPSync.resetProgress === 'function'){
+      return window.SPSync.resetProgress();
+    }
     if(hasSession && window.__SP_API && typeof window.__SP_API.resetProgress === 'function'){
       return window.__SP_API.resetProgress().then(function(){
         localStorage.removeItem(key);
