@@ -122,7 +122,7 @@ var currentCat = 'tous';
 var currentQuery = '';
 var lastFocusedTile = null;
 function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-function localizedSign(p, field){ var key='wo'+field.charAt(0).toUpperCase()+field.slice(1); return (typeof spGetLang==='function' && spGetLang()==='wo' && p[key]) ? p[key] : p[field]; }
+function localizedSign(p, field){ var key='wo'+field.charAt(0).toUpperCase()+field.slice(1); if(typeof spGetLang==='function' && spGetLang()==='wo'){ if(p[key]) return p[key]; if(field==='reconnaissance' && p.woNom) return p.woNom; if(field==='retenir' && p.woSignif) return p.woSignif; } return p[field]; }
 function signLabel(fr, wo){ return typeof spGetLang==='function' && spGetLang()==='wo' ? wo : fr; }
 function updateSignStats(){
   var counts={danger:0,interdiction:0,obligation:0,priorite:0,indication:0,stationnement:0};
