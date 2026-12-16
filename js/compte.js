@@ -78,6 +78,15 @@
     if (n) n.textContent = value;
   }
 
+  // Saisie du code de confirmation : chiffres uniquement.
+  var deleteOtpInput = el("delOtpCode");
+  if (deleteOtpInput) {
+    deleteOtpInput.addEventListener("input", function () {
+      deleteOtpInput.value = deleteOtpInput.value.replace(/[^0-9]/g, "").slice(0, 6);
+      deleteOtpInput.classList.toggle("is-complete", deleteOtpInput.value.length === 6);
+    });
+  }
+
   // --- Identité ---
   function renderProfile(user) {
     if (!user) return;
