@@ -1,7 +1,7 @@
 /* SunuPermis — service worker : cache des pages et ressources statiques. */
 "use strict";
 
-const CACHE_NAME = "sunupermis-v43";
+const CACHE_NAME = "sunupermis-v53";
 const CORE_ASSETS = [
   "/",
   "index.html",
@@ -50,12 +50,21 @@ const CORE_ASSETS = [
   "js/sign-learning.js",
   "assets/icon-192.svg",
   "assets/icon-512.svg",
-  "manifest.json",
+  "manifest.json"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)),
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        CORE_ASSETS.map((asset) =>
+          cache.add(asset).catch((error) => {
+            console.warn("[SunuPermis] Ressource non mise en cache :", asset, error);
+            return null;
+          })
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -68,10 +77,10 @@ self.addEventListener("activate", (event) => {
         Promise.all(
           keys
             .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key)),
-        ),
+            .map((key) => caches.delete(key))
+        )
       )
-      .then(() => self.clients.claim()),
+      .then(() => self.clients.claim())
   );
 });
 
@@ -80,8 +89,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/"))
-    return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
 
   const cachedResponse = caches.match(request);
   const networkResponse = fetch(request).then((response) => {
@@ -98,9 +106,10 @@ self.addEventListener("fetch", (event) => {
   event.waitUntil(
     networkResponse.then(
       () => undefined,
-      () => undefined,
-    ),
+      () => undefined
+    )
   );
+
   event.respondWith(
     (async () => {
       const cached = await cachedResponse;
@@ -114,9 +123,9 @@ self.addEventListener("fetch", (event) => {
         }
         return new Response("", {
           status: 503,
-          statusText: "Service Unavailable",
+          statusText: "Service Unavailable"
         });
       }
-    })(),
+    })()
   );
 });

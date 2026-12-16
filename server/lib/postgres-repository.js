@@ -74,7 +74,9 @@ class PostgresRepository {
               to_regclass('public.sp_inscriptions') IS NOT NULL AS inscriptions,
               to_regclass('public.sp_messages') IS NOT NULL AS messages,
               to_regclass('public.sp_auto_ecoles') IS NOT NULL AS auto_ecoles,
-              to_regclass('public.sp_auto_ecole_files') IS NOT NULL AS auto_ecole_files`
+              to_regclass('public.sp_auto_ecole_files') IS NOT NULL AS auto_ecole_files,
+              to_regclass('public.sp_email_otp_challenges') IS NOT NULL AS email_otp_challenges,
+              to_regclass('public.sp_trusted_devices') IS NOT NULL AS trusted_devices`
     ).then(({ rows }) => {
       if (!rows[0] || Object.values(rows[0]).some((exists) => !exists)) {
         throw new Error('Schéma Postgres absent ou incomplet. Exécute npm run db:migrate avant de démarrer l’API.');

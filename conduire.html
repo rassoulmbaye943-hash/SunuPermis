@@ -184,19 +184,32 @@
       <div class="grid grid-2">
         <div class="card center">
           <h3>Manipule le levier de vitesses</h3>
-          <p>Attrape le pommeau et fais-le glisser dans le couloir du rapport souhaité. Tu peux aussi utiliser les flèches du clavier quand le pommeau est sélectionné.</p>
-          <svg id="gearShifter" viewBox="0 0 240 230" role="group" aria-label="Levier de vitesses interactif à cinq rapports et marche arrière" style="width:min(100%,300px);margin:10px auto;touch-action:none;user-select:none;">
-            <rect x="15" y="8" width="210" height="210" rx="22" fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"/>
-            <path d="M65 48V180 M120 48V180 M175 48V180 M65 114H175" fill="none" stroke="var(--border)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M65 48V180 M120 48V180 M175 48V180 M65 114H175" fill="none" stroke="var(--text-soft)" stroke-width="3" stroke-linecap="round"/>
-            <g fill="var(--text)" font-size="18" font-weight="800" text-anchor="middle">
+          <p>Comme dans une voiture manuelle, appuie sur l’embrayage, fais passer le levier par le point mort, puis engage le rapport. Relâche ensuite l’embrayage progressivement.</p>
+          <svg id="gearShifter" viewBox="0 0 240 230" role="group" aria-label="Levier de vitesses interactif à cinq rapports et marche arrière" style="width:min(100%,340px);margin:10px auto;touch-action:none;user-select:none;overflow:visible;">
+            <defs>
+              <linearGradient id="gearPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25342f"/><stop offset="1" stop-color="#101b18"/></linearGradient>
+              <linearGradient id="gearLeather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#303b36"/><stop offset=".5" stop-color="#111b17"/><stop offset="1" stop-color="#39443e"/></linearGradient>
+              <linearGradient id="gearMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#69736f"/><stop offset=".35" stop-color="#f1f4f2"/><stop offset=".65" stop-color="#8e9994"/><stop offset="1" stop-color="#e5e9e7"/></linearGradient>
+              <radialGradient id="gearKnobFinish" cx=".32" cy=".2" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#dfe5e2"/><stop offset=".52" stop-color="#68756f"/><stop offset=".82" stop-color="#202b26"/><stop offset="1" stop-color="#0b1210"/></radialGradient>
+              <filter id="gearShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+            <rect x="8" y="7" width="224" height="216" rx="26" fill="url(#gearPanel)" stroke="#52615a" stroke-width="2"/>
+            <rect x="16" y="15" width="208" height="200" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+            <path d="M42 42 Q120 28 198 42 L198 183 Q120 199 42 183Z" fill="url(#gearLeather)" stroke="#59665f" stroke-width="1.5"/>
+            <path d="M65 48V180 M120 48V180 M175 48V180 M65 114H175" fill="none" stroke="#080e0c" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M65 48V180 M120 48V180 M175 48V180 M65 114H175" fill="none" stroke="#77827c" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#f4f7f5" font-family="Arial,sans-serif" font-size="17" font-weight="800" text-anchor="middle">
               <text x="65" y="34">1</text><text x="120" y="34">3</text><text x="175" y="34">5</text>
-              <text x="65" y="207">2</text><text x="120" y="207">4</text><text x="175" y="207" fill="#c0472f">R</text>
+              <text x="65" y="207">2</text><text x="120" y="207">4</text><text x="175" y="207" fill="#ff8b78">R</text>
             </g>
-            <path id="gearRod" d="M120 114L120 114" stroke="#8a8f8b" stroke-width="11" stroke-linecap="round"/>
-            <circle id="gearKnob" cx="120" cy="114" r="17" fill="#e0a639" stroke="#10332b" stroke-width="4" tabindex="0" role="slider" aria-label="Pommeau du levier de vitesses, point mort" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="Point mort" style="cursor:grab;"/>
-            <circle cx="120" cy="114" r="5" fill="#fff" pointer-events="none"/>
+            <path id="gearRod" d="M120 114L120 114" stroke="#090f0d" stroke-width="17" stroke-linecap="round"/>
+            <path id="gearRodMetal" d="M120 114L120 114" stroke="url(#gearMetal)" stroke-width="8" stroke-linecap="round" pointer-events="none"/>
+            <ellipse cx="120" cy="117" rx="24" ry="12" fill="#000" opacity=".4" filter="url(#gearShadow)" pointer-events="none"/>
+            <circle id="gearKnob" cx="120" cy="114" r="20" fill="url(#gearKnobFinish)" stroke="#dce3df" stroke-width="1.7" tabindex="0" role="slider" aria-label="Pommeau du levier de vitesses, point mort" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="Point mort" style="cursor:grab;filter:drop-shadow(0 4px 3px #0008);"/>
+            <ellipse cx="114" cy="107" rx="7" ry="4" fill="#fff" opacity=".45" pointer-events="none"/>
+            <circle cx="120" cy="114" r="3" fill="#f6f8f7" opacity=".75" pointer-events="none"/>
           </svg>
+          <button type="button" id="gearClutch" class="btn btn-secondary" aria-pressed="false" style="margin:8px auto;display:block;">Embrayage : relâché</button>
           <p id="gearCurrent" class="drive-feedback" aria-live="polite" style="font-weight:700;">Position actuelle : point mort</p>
           <p class="muted" style="font-size:.9em;">Simulation pédagogique : le dessin représente un schéma courant de boîte manuelle à 5 rapports. Le placement de la marche arrière peut varier selon le véhicule.</p>
           <button type="button" class="btn btn-secondary" id="gearReset" style="margin-top:8px;">Remettre au point mort</button>
@@ -303,62 +316,155 @@ var gearSvg = document.getElementById('gearShifter');
 if (gearSvg) {
   var gearKnob = document.getElementById('gearKnob');
   var gearRod = document.getElementById('gearRod');
+  var gearRodMetal = document.getElementById('gearRodMetal');
   var gearCurrent = document.getElementById('gearCurrent');
+  var gearClutch = document.getElementById('gearClutch');
   var gearPositions = [
     {name:'1ère',x:65,y:48},{name:'2ème',x:65,y:180},
     {name:'3ème',x:120,y:48},{name:'4ème',x:120,y:180},
     {name:'5ème',x:175,y:48},{name:'Marche arrière',x:175,y:180}
   ];
   var gearPoint = {x:120,y:114};
+  var currentGear = null;
   var gearDragging = false;
-  function setGearPosition(x,y,finalize) {
-    x = Math.max(48,Math.min(192,x)); y = Math.max(35,Math.min(193,y));
-    if (finalize) {
-      var nearest = gearPositions.reduce(function(best,p){
-        var d = Math.hypot(p.x-x,p.y-y);
-        return d < best.distance ? {point:p,distance:d} : best;
-      },{point:null,distance:Infinity});
-      if (nearest.distance < 48) gearPoint = {x:nearest.point.x,y:nearest.point.y};
-      else gearPoint = {x:120,y:114};
-    } else gearPoint = {x:x,y:y};
-    gearKnob.setAttribute('cx',gearPoint.x);
-    gearKnob.setAttribute('cy',gearPoint.y);
-    gearRod.setAttribute('d','M120 114L'+gearPoint.x+' '+gearPoint.y);
-    var selected = gearPositions.find(function(p){return p.x===gearPoint.x&&p.y===gearPoint.y;});
+  var clutchPressed = false;
+  var neutralCrossed = true;
+  var previousDragPoint = null;
+
+  function updateClutch(pressed) {
+    clutchPressed = pressed;
+    gearClutch.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    gearClutch.textContent = pressed ? 'Embrayage : enfoncé' : 'Embrayage : relâché';
+    gearClutch.classList.toggle('active', pressed);
+  }
+  function paintGear(x,y) {
+    gearPoint = {x:x,y:y};
+    gearKnob.setAttribute('cx',x);
+    gearKnob.setAttribute('cy',y);
+    gearRod.setAttribute('d','M120 114L'+x+' '+y);
+    if (gearRodMetal) gearRodMetal.setAttribute('d','M120 114L'+x+' '+y);
+    var selected = gearPositions.find(function(p){return p.x===x&&p.y===y;});
     var label = selected ? selected.name : 'point mort';
     gearCurrent.textContent = 'Position actuelle : ' + label;
     gearKnob.setAttribute('aria-valuetext',label);
     gearKnob.setAttribute('aria-valuenow',selected ? String(gearPositions.indexOf(selected)+1) : '0');
+  }
+  function inNeutral(p) {
+    return p.x >= 52 && p.x <= 188 && p.y >= 99 && p.y <= 129;
+  }
+  function crossesNeutral(a,b) {
+    var low = Math.min(a.y,b.y), high = Math.max(a.y,b.y);
+    if (high < 99 || low > 129) return false;
+    var t = Math.abs(b.y-a.y) < 0.001 ? 0 : (114-a.y)/(b.y-a.y);
+    var x = t >= 0 && t <= 1 ? a.x+(b.x-a.x)*t : (inNeutral(a) ? a.x : b.x);
+    return x >= 52 && x <= 188;
   }
   function gearCoordinates(event) {
     var point = gearSvg.createSVGPoint();
     point.x = event.clientX; point.y = event.clientY;
     return point.matrixTransform(gearSvg.getScreenCTM().inverse());
   }
+  function finishShift(x,y) {
+    if (!clutchPressed) {
+      paintGear(currentGear === null ? 120 : gearPositions[currentGear].x,currentGear === null ? 114 : gearPositions[currentGear].y);
+      gearCurrent.textContent = 'Enfonce l’embrayage avant de déplacer le levier.';
+      return;
+    }
+    var nearest = gearPositions.reduce(function(best,p){
+      var d = Math.hypot(p.x-x,p.y-y);
+      return d < best.distance ? {point:p,distance:d} : best;
+    },{point:null,distance:Infinity});
+    if (nearest.distance >= 48) {
+      if (inNeutral({x:x,y:y})) {
+        currentGear = null;
+        paintGear(120,114);
+        gearCurrent.textContent = 'Position actuelle : point mort';
+      } else {
+        paintGear(currentGear === null ? 120 : gearPositions[currentGear].x,currentGear === null ? 114 : gearPositions[currentGear].y);
+        gearCurrent.textContent = 'Place le levier au point mort ou dans le couloir du rapport.';
+      }
+      return;
+    }
+    var target = gearPositions.indexOf(nearest.point);
+    if (!clutchPressed) {
+      paintGear(currentGear === null ? 120 : gearPositions[currentGear].x,currentGear === null ? 114 : gearPositions[currentGear].y);
+      gearCurrent.textContent = 'Enfonce l’embrayage avant de changer de rapport.';
+      return;
+    }
+    if (target === 5) {
+      var speedInput = document.getElementById('manualSpeed');
+      var speed = speedInput && speedInput.value !== '' ? Number(speedInput.value) : 0;
+      if (speed > 0) {
+        paintGear(currentGear === null ? 120 : gearPositions[currentGear].x,currentGear === null ? 114 : gearPositions[currentGear].y);
+        gearCurrent.textContent = 'Arrête complètement le véhicule avant d’engager la marche arrière.';
+        return;
+      }
+    }
+    if (currentGear !== null && !neutralCrossed) {
+      paintGear(gearPositions[currentGear].x,gearPositions[currentGear].y);
+      gearCurrent.textContent = 'Passe d’abord par le point mort en traversant le couloir horizontal.';
+      return;
+    }
+    currentGear = target;
+    paintGear(nearest.point.x,nearest.point.y);
+    gearCurrent.textContent = 'Rapport engagé : '+nearest.point.name+'. Relâche l’embrayage progressivement.';
+    neutralCrossed = false;
+    updateClutch(false);
+  }
   gearKnob.addEventListener('pointerdown',function(event){
-    gearDragging=true; gearKnob.setPointerCapture(event.pointerId);
-    gearKnob.style.cursor='grabbing'; event.preventDefault();
+    gearDragging = true;
+    neutralCrossed = currentGear === null;
+    previousDragPoint = {x:gearPoint.x,y:gearPoint.y};
+    gearKnob.setPointerCapture(event.pointerId);
+    gearKnob.style.cursor = 'grabbing';
+    event.preventDefault();
   });
   gearKnob.addEventListener('pointermove',function(event){
-    if(!gearDragging)return;
-    var p=gearCoordinates(event); setGearPosition(p.x,p.y,false);
+    if (!gearDragging) return;
+    var p = gearCoordinates(event);
+    if (previousDragPoint && crossesNeutral(previousDragPoint,p)) neutralCrossed = true;
+    previousDragPoint = {x:p.x,y:p.y};
+    paintGear(Math.max(48,Math.min(192,p.x)),Math.max(35,Math.min(193,p.y)));
   });
-  function finishGearDrag(event){
-    if(!gearDragging)return;
-    gearDragging=false; gearKnob.style.cursor='grab';
-    var p=gearCoordinates(event); setGearPosition(p.x,p.y,true);
+  function finishGearDrag(event) {
+    if (!gearDragging) return;
+    gearDragging = false;
+    gearKnob.style.cursor = 'grab';
+    var p = gearCoordinates(event);
+    if (previousDragPoint && crossesNeutral(previousDragPoint,p)) neutralCrossed = true;
+    finishShift(p.x,p.y);
+    previousDragPoint = null;
   }
   gearKnob.addEventListener('pointerup',finishGearDrag);
-  gearKnob.addEventListener('pointercancel',function(){gearDragging=false;gearKnob.style.cursor='grab';setGearPosition(120,114,true);});
-  gearKnob.addEventListener('keydown',function(event){
-    var delta={ArrowLeft:[-55,0],ArrowRight:[55,0],ArrowUp:[0,-66],ArrowDown:[0,66]};
-    if(!delta[event.key])return;
-    event.preventDefault();
-    setGearPosition(gearPoint.x+delta[event.key][0],gearPoint.y+delta[event.key][1],true);
+  gearKnob.addEventListener('pointercancel',function(){
+    gearDragging = false;
+    gearKnob.style.cursor = 'grab';
+    previousDragPoint = null;
+    paintGear(currentGear === null ? 120 : gearPositions[currentGear].x,currentGear === null ? 114 : gearPositions[currentGear].y);
   });
-  document.getElementById('gearReset').addEventListener('click',function(){setGearPosition(120,114,true);});
+  gearKnob.addEventListener('keydown',function(event){
+    var delta = {ArrowLeft:[-55,0],ArrowRight:[55,0],ArrowUp:[0,-66],ArrowDown:[0,66]};
+    if (!delta[event.key]) return;
+    event.preventDefault();
+    var next = {x:gearPoint.x+delta[event.key][0],y:gearPoint.y+delta[event.key][1]};
+    if (crossesNeutral(gearPoint,next)) neutralCrossed = true;
+    if (inNeutral(next)) {
+      currentGear = null;
+      paintGear(120,114);
+      gearCurrent.textContent = 'Position actuelle : point mort';
+      return;
+    }
+    finishShift(next.x,next.y);
+  });
+  gearClutch.addEventListener('click',function(){updateClutch(!clutchPressed);});
+  document.getElementById('gearReset').addEventListener('click',function(){
+    currentGear = null;
+    neutralCrossed = true;
+    updateClutch(false);
+    paintGear(120,114);
+    gearCurrent.textContent = 'Position actuelle : point mort';
+  });
 }
-
 var hillOrder = ['Frein de stationnement','1ère vitesse','Point de patinage','Légère accélération','Relâcher le frein de stationnement','Finir de relâcher l’embrayage'];
 var hillClicked = [];
 function renderHill(){

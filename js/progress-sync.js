@@ -86,23 +86,81 @@
   }
 
   var api = window.__SP_API;
+  // Sérialise les synchronisations et les suppressions pour éviter qu'une
+  // ancienne sauvegarde réseau ne réapparaisse après une réinitialisation.
+  var operationQueue = Promise.resolve();
+
+  function enqueueOperation(operation) {
+    var result = operationQueue.then(operation, operation);
+    operationQueue = result.catch(function () {});
+    return result;
+  }
 
   function applyToStore(serverState) {
     var merged = mergeProgress(SPProgress.load(), serverState || {});
     SPProgress._store = merged;
-    try { localStorage.setItem('sp_progress_v1', JSON.stringify(merged)); } catch (e) { /* ignorer */ }
+    try {
+      var key = SPProgress.storageKey ? SPProgress.storageKey() : 'sp_progress_v1';
+      localStorage.setItem(key, JSON.stringify(merged));
+    } catch (e) { /* ignorer */ }
+  }
+
+  function currentIdentity() {
+    try {
+      var session = localStorage.getItem('sp_session');
+      if (!session) return null;
+      var user = JSON.parse(localStorage.getItem('sp_user') || 'null');
+      return { session: session, userId: user && user.id != null ? String(user.id) : '' };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function isSameIdentity(identity) {
+    var current = currentIdentity();
+    return !!identity && !!current &&
+      identity.session === current.session && identity.userId === current.userId;
   }
 
   function sync() {
-    if (!api) return Promise.resolve();
-    return api.fetchProgress().then(function (serverState) {
-      if (!serverState) return;
-      var merged = mergeProgress(SPProgress.load(), serverState);
-      return api.saveProgress(merged).then(function (savedState) {
-        applyToStore(savedState || merged);
-        if (SPProgress.refreshFromStore) SPProgress.refreshFromStore(savedState || merged);
+    return enqueueOperation(function () {
+      // Capturer le compte : une réponse réseau tardive ne doit jamais
+      // écraser la progression d'un autre compte après une déconnexion.
+      var identity = currentIdentity();
+      if (!identity || !api) return;
+      return api.fetchProgress().then(function (serverState) {
+        if (!isSameIdentity(identity) || !serverState) return;
+        var merged = mergeProgress(SPProgress.load(), serverState);
+        if (!isSameIdentity(identity)) return;
+        return api.saveProgress(merged).then(function (savedState) {
+          if (!isSameIdentity(identity)) return;
+          applyToStore(savedState || merged);
+          if (SPProgress.refreshFromStore) SPProgress.refreshFromStore(savedState || merged);
+        });
+      }).catch(function () { /* serveur injoignable : on garde les données locales */ });
+    });
+  }
+
+  function resetProgress() {
+    return enqueueOperation(function () {
+      var identity = currentIdentity();
+      if (!identity || !api || typeof api.resetProgress !== 'function') {
+        return Promise.reject(new Error('La suppression côté serveur est indisponible ou aucun compte n’est connecté.'));
+      }
+      return api.resetProgress().then(function () {
+        // Ne pas effacer la progression locale d'un autre compte si
+        // l'utilisateur a changé de session pendant la requête.
+        if (!isSameIdentity(identity)) {
+          throw new Error('Le compte a changé pendant la réinitialisation. Recharge la page.');
+        }
+        var key = SPProgress.storageKey ? SPProgress.storageKey() : 'sp_progress_v1';
+        try { localStorage.removeItem(key); } catch (e) {}
+        var empty = { lessonsSeen: {}, quizScores: [], examResults: [], streakDays: [], badges: [] };
+        SPProgress._store = empty;
+        if (SPProgress.refreshFromStore) SPProgress.refreshFromStore(empty);
+        return true;
       });
-    }).catch(function () { /* serveur injoignable : on garde les données locales */ });
+    });
   }
 
   function logoutSync() {
@@ -117,9 +175,15 @@
 
   // expose le sync comme _syncWithServer sur SPProgress (déjà attendu par progress.js)
   if (typeof SPProgress !== 'undefined') { SPProgress._syncWithServer = sync; }
+  if (api && api.on) {
+    api.on('authchange', function (authenticated) {
+      if (authenticated) sync();
+    });
+  }
 
   window.SPSync = {
     sync: sync,
+    resetProgress: resetProgress,
     logout: logoutSync,
     status: function () { return api ? api.online() : false; },
     _mergeProgress: mergeProgress,

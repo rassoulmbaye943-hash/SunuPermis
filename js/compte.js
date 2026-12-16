@@ -333,40 +333,42 @@
     });
   }
 
-  // --- Suppression du compte ---
-  var delForm = el("delForm"),
-    delMsg = el("delMsg");
+  // --- Suppression du compte : mot de passe puis code e-mail obligatoire ---
+  var delForm = el("delForm"), delMsg = el("delMsg"), deleteChallengeId = null;
   if (delForm) {
+    var deleteBtn = el("deleteAccountBtn");
+    var confirmDeleteBtn = el("confirmDeleteOtpBtn");
     delForm.addEventListener("submit", function (e) {
       e.preventDefault();
       hideMsg(delMsg);
+      if (deleteChallengeId) return;
       var pwd = el("delPwd").value;
-      if (!pwd) {
-        showMsg(delMsg, "Confirme avec ton mot de passe.", "info");
-        return;
-      }
-      var btn = delForm.querySelector('button[type="submit"]');
-      setLoading(btn, true);
-      api
-        .deleteAccount(pwd)
-        .then(function () {
-          showMsg(delMsg, "Compte supprimé. Redirection…", "ok");
-          setTimeout(function () {
-            location.href = "index.html";
-          }, 600);
-        })
-        .catch(function (err) {
-          showMsg(
-            delMsg,
-            (err && err.message) ||
-              err ||
-              "Mot de passe incorrect ou compte introuvable.",
-            "err",
-          );
-        })
-        .finally(function () {
-          setLoading(btn, false);
-        });
+      if (!pwd) { showMsg(delMsg, "Confirme avec ton mot de passe.", "info"); return; }
+      setLoading(deleteBtn, true);
+      api.requestAccountDeletion(pwd).then(function (result) {
+        deleteChallengeId = result.challengeId;
+        el("deleteOtpBox").hidden = false;
+        el("delPwd").disabled = true;
+        deleteBtn.hidden = true;
+        confirmDeleteBtn.hidden = false;
+        showMsg(delMsg, result.message + " Saisis-le ci-dessous pour terminer.", "ok");
+        el("delOtpCode").focus();
+      }).catch(function (err) {
+        showMsg(delMsg, (err && err.message) || err || "Impossible d’envoyer le code.", "err");
+      }).finally(function () { setLoading(deleteBtn, false); });
     });
+    if (confirmDeleteBtn) {
+      confirmDeleteBtn.addEventListener("click", function () {
+        var code = el("delOtpCode").value.trim();
+        if (!/^\d{6}$/.test(code)) { showMsg(delMsg, "Saisis le code à 6 chiffres reçu par e-mail.", "info"); return; }
+        setLoading(confirmDeleteBtn, true);
+        api.confirmAccountDeletion(deleteChallengeId, code).then(function () {
+          showMsg(delMsg, "Compte supprimé. Redirection…", "ok");
+          setTimeout(function () { location.href = "index.html"; }, 600);
+        }).catch(function (err) {
+          showMsg(delMsg, (err && err.message) || err || "Code incorrect ou expiré.", "err");
+        }).finally(function () { setLoading(confirmDeleteBtn, false); });
+      });
+    }
   }
 })();

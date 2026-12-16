@@ -122,7 +122,8 @@ var currentCat = 'tous';
 var currentQuery = '';
 var lastFocusedTile = null;
 function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-function localizedSign(p, field){ var key='wo'+field.charAt(0).toUpperCase()+field.slice(1); return (typeof spGetLang==='function' && spGetLang()==='wo' && p[key]) ? p[key] : p[field]; }
+function localizedSign(p, field){ var key='wo'+field.charAt(0).toUpperCase()+field.slice(1); if(typeof spGetLang==='function' && spGetLang()==='wo'){ if(p[key]) return p[key]; if(field==='reconnaissance' && p.woNom) return p.woNom; if(field==='retenir' && p.woSignif) return p.woSignif; } return p[field]; }
+function signLabel(fr, wo){ return typeof spGetLang==='function' && spGetLang()==='wo' ? wo : fr; }
 function updateSignStats(){
   var counts={danger:0,interdiction:0,obligation:0,priorite:0,indication:0,stationnement:0};
   PANNEAUX.forEach(function(p){if(counts[p.cat]!=null) counts[p.cat]++;});
@@ -183,8 +184,8 @@ function renderSigns(cat, query){
   currentCat = cat || currentCat; currentQuery = (query==null?currentQuery:query).trim().toLowerCase();
   var list = currentCat === 'tous' ? PANNEAUX.slice() : PANNEAUX.filter(function(p){ return p.cat === currentCat; });
   if(currentQuery) list = list.filter(function(p){ return [localizedSign(p,'nom'),p.code,p.cat,localizedSign(p,'signif')].join(' ').toLowerCase().indexOf(currentQuery)!==-1; });
-  document.getElementById('signCount').textContent = list.length+' panneau'+(list.length>1?'x':'')+' affiché'+(list.length>1?'s':'');
-  if(!list.length){ grid.innerHTML='<div class="empty-state">Aucun panneau ne correspond à cette recherche.</div>'; return; }
+  document.getElementById('signCount').textContent = list.length+' '+signLabel('panneau','pano')+(list.length>1?'x':'')+' '+signLabel('affiché','wone')+(list.length>1?'s':'');
+  if(!list.length){ grid.innerHTML='<div class="empty-state">'+signLabel('Aucun panneau ne correspond à cette recherche.','Amul pano bu dëppoo ak sa seet.')+'</div>'; return; }
   grid.innerHTML = list.map(function(p){
     return '<div class="sign-tile" data-id="'+esc(p.id)+'" tabindex="0" role="button" aria-label="Ouvrir la fiche : '+esc(localizedSign(p,'nom'))+'">'+
       '<div class="sign-image-wrap">'+spSignSVG(p,92)+'</div>'+'<div class="sign-code">'+esc(p.code||'')+'</div><div class="sign-name">'+esc(localizedSign(p,'nom'))+'</div>' +
@@ -213,14 +214,14 @@ function openSign(id){
   var p = PANNEAUX.filter(function(x){return x.id===id;})[0];
   if(!p) return;
   document.getElementById('signModalContent').innerHTML =
-    '<button type="button" class="modal-close" id="closeSign" aria-label="Fermer la fiche du panneau">×</button>'+
+    '<button type="button" class="modal-close" id="closeSign" aria-label="'+signLabel('Fermer la fiche du panneau','Tëj fiche pano bi')+'">×</button>'+
       '<div class="center" style="margin-bottom:10px;">'+spSignSVG(p,140)+'</div>'+stationDetails(p)+
     '<h3 class="center" id="signModalTitle">'+esc(localizedSign(p,'nom'))+'</h3>'+
-    (localizedSign(p,'signif') && localizedSign(p,'signif').trim().toLowerCase() !== (localizedSign(p,'nom')||'').trim().toLowerCase() ? '<div class="sign-detail-block"><strong>Précision</strong><p>'+esc(localizedSign(p,'signif'))+'</p></div>' : '')+
-    '<div class="sign-detail-block sign-action-block"><strong>🚗 Comportement attendu</strong><p>'+esc(signBehavior(p))+'</p></div>'+
-    (signExample(p) ? '<div class="sign-detail-block"><strong>🧭 Exemple concret</strong><p>'+esc(signExample(p))+'</p></div>' : '')+
-    (signSanctions(p) ? '<div class="sign-detail-block"><strong>⚠️ Sanctions abordées dans la leçon</strong><p>'+esc(signSanctions(p))+'</p></div>' : '')+
-    '<div class="sign-detail-block sign-memory-block"><strong>🧠 À retenir pour apprendre</strong><div class="sign-memory-grid"><div><span>1 · Reconnaître</span><p>'+esc(localizedSign(p,'nom') || localizedSign(p,'signif') || 'Observer la forme, la couleur et le pictogramme du panneau.')+'</p></div><div><span>2 · Agir</span><p>'+esc(signBehavior(p))+'</p></div><div><span>3 · Mémoriser</span><p>'+esc(localizedSign(p,'signif'))+'</p></div></div></div>'+
+    (localizedSign(p,'signif') && localizedSign(p,'signif').trim().toLowerCase() !== (localizedSign(p,'nom')||'').trim().toLowerCase() ? '<div class="sign-detail-block"><strong>'+signLabel('Précision','Leeral')+'</strong><p>'+esc(localizedSign(p,'signif'))+'</p></div>' : '')+
+    '<div class="sign-detail-block sign-action-block"><strong>🚗 '+signLabel('Comportement attendu','Li nga wara def')+'</strong><p>'+esc(localizedSign(p,'comportement') || signBehavior(p))+'</p></div>'+
+    (signExample(p) ? '<div class="sign-detail-block"><strong>🧭 '+signLabel('Exemple concret','Misaal')+'</strong><p>'+esc(signExample(p))+'</p></div>' : '')+
+    (signSanctions(p) ? '<div class="sign-detail-block"><strong>⚠️ '+signLabel('Sanctions abordées dans la leçon','Sàñ-sàñ yi ñu jàng ci leçon bi')+'</strong><p>'+esc(signSanctions(p))+'</p></div>' : '')+
+    '<div class="sign-detail-block sign-memory-block"><strong>🧠 '+signLabel('À retenir pour apprendre','Li nga wara fàttaliku')+'</strong><div class="sign-memory-grid"><div><span>1 · Reconnaître</span><p>'+esc(localizedSign(p,'nom') || localizedSign(p,'signif') || 'Observer la forme, la couleur et le pictogramme du panneau.')+'</p></div><div><span>2 · Agir</span><p>'+esc(signBehavior(p))+'</p></div><div><span>3 · Mémoriser</span><p>'+esc(localizedSign(p,'signif'))+'</p></div></div></div>'+
     '';
   document.dispatchEvent(new CustomEvent('sp:sign-modal-opened'));
   document.getElementById('signModal').classList.add('open');

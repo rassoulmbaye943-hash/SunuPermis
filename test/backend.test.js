@@ -127,6 +127,13 @@ test("API SunuPermis : réservation admin, progression, permissions et contenu",
   assert.equal(progressResponse.statusCode, 200);
   assert.equal(progressResponse.payload.progress.quizScores.length, 1);
 
+  const deleteProgress = handler(progress, "delete", "/");
+  const deleteProgressResponse = response();
+  await deleteProgress({ user: { id: user.id } }, deleteProgressResponse);
+  assert.equal(deleteProgressResponse.statusCode, 200);
+  assert.equal(deleteProgressResponse.payload.message, "Progression supprimée.");
+  assert.equal(repo.getProgress(user.id), undefined, "la progression du compte doit être supprimée");
+
   const adminResponse = response();
   await loginAdmin(
     {

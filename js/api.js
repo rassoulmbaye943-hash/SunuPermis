@@ -177,6 +177,16 @@
         return Promise.reject(
           r.data && r.data.erreur ? r.data.erreur : "Erreur de connexion.",
         );
+      if (r.data.requiresOtp) return r.data;
+      saveSession(r.data.token, r.data.user);
+      dispatch("authchange", true);
+      return r.data.user;
+    });
+  }
+
+  function verifyLoginCode(challengeId, code) {
+    return apiPost("api/users/login/verify", { challengeId: challengeId, code: code }).then(function (r) {
+      if (!r.ok) return Promise.reject(r.data && r.data.erreur ? r.data.erreur : "Code invalide.");
       saveSession(r.data.token, r.data.user);
       dispatch("authchange", true);
       return r.data.user;
@@ -300,14 +310,16 @@
     });
   }
 
-  function deleteAccount(password) {
-    return apiDelete("api/me", { password: password }).then(function (r) {
-      if (!r.ok)
-        return Promise.reject(
-          r.data && r.data.erreur
-            ? r.data.erreur
-            : "Impossible de supprimer le compte.",
-        );
+  function requestAccountDeletion(password) {
+    return apiPost("api/me/delete/request", { password: password }).then(function (r) {
+      if (!r.ok) return Promise.reject(r.data && r.data.erreur ? r.data.erreur : "Impossible d’envoyer le code.");
+      return r.data;
+    });
+  }
+
+  function confirmAccountDeletion(challengeId, code) {
+    return apiPost("api/me/delete/confirm", { challengeId: challengeId, code: code }).then(function (r) {
+      if (!r.ok) return Promise.reject(r.data && r.data.erreur ? r.data.erreur : "Code invalide.");
       clearSession();
       dispatch("authchange", false);
       return true;
@@ -455,6 +467,7 @@
       return cfg.online;
     },
     login: login,
+    verifyLoginCode: verifyLoginCode,
     adminLogin: adminLogin,
     applyHeader: applyHeader,
     register: register,
@@ -465,7 +478,8 @@
     resetProgress: resetProgress,
     updateProfile: updateProfile,
     changePassword: changePassword,
-    deleteAccount: deleteAccount,
+    requestAccountDeletion: requestAccountDeletion,
+    confirmAccountDeletion: confirmAccountDeletion,
     adminStats: adminStats,
     adminUsers: adminUsers,
     adminQuestions: adminQuestions,

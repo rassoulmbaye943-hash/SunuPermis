@@ -66,3 +66,28 @@ CREATE INDEX IF NOT EXISTS sp_inscriptions_status_date_idx ON sp_inscriptions(st
 CREATE INDEX IF NOT EXISTS sp_messages_date_idx ON sp_messages(date_envoi DESC);
 CREATE INDEX IF NOT EXISTS sp_questions_created_idx ON sp_questions(created_at DESC);
 CREATE INDEX IF NOT EXISTS sp_auto_ecoles_status_created_idx ON sp_auto_ecoles(status, created_at DESC);
+
+-- Codes temporaires de vérification par e-mail (jamais stockés en clair).
+CREATE TABLE IF NOT EXISTS sp_email_otp_challenges (
+  id UUID PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES sp_users(id) ON DELETE CASCADE,
+  purpose TEXT NOT NULL CHECK (purpose IN ('login', 'delete')),
+  code_hash TEXT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0 AND attempts <= 5),
+  expires_at TIMESTAMPTZ NOT NULL,
+  consumed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS sp_email_otp_user_purpose_idx
+  ON sp_email_otp_challenges(user_id, purpose, created_at DESC);
+
+-- Appareils reconnus : seul le hash du jeton HttpOnly est conservé.
+CREATE TABLE IF NOT EXISTS sp_trusted_devices (
+  id BIGSERIAL PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES sp_users(id) ON DELETE CASCADE,
+  token_hash TEXT NOT NULL UNIQUE,
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS sp_trusted_devices_user_idx
+  ON sp_trusted_devices(user_id, expires_at);

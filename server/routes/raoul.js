@@ -114,18 +114,114 @@ function createRoutes(repo) {
       /^(?:waaw|déedéet|deedeet|déet|jamm|jàmm|nanga def|naka nga def|jërejëf)\b/i.test(texte.trim())
       ? 'wo' : 'fr';
   }
-  // Les services vocaux avancés sont volontairement désactivés en attendant
-  // un financement et le choix d'un hébergement adapté.
-  router.post('/voice/transcribe', express.raw({ type: 'audio/*', limit: '15mb' }), (req, res) => {
-    return res.status(503).json({
-      erreur: 'La reconnaissance vocale est temporairement indisponible. Tu peux toujours discuter avec Raoul par écrit.'
-    });
+  // Transcription des messages vocaux avec ElevenLabs Scribe.
+  // L'audio reste côté serveur : la clé API n'est jamais exposée au navigateur.
+  router.post('/voice/transcribe', express.raw({ type: 'audio/*', limit: '15mb' }), async (req, res) => {
+    const apiKey = String(process.env.ELEVENLABS_API_KEY || '').trim();
+    if (!apiKey) {
+      return res.status(503).json({ erreur: 'La reconnaissance vocale n’est pas configurée côté serveur.' });
+    }
+    if (!Buffer.isBuffer(req.body) || req.body.length < 1200) {
+      return res.status(400).json({ erreur: 'Le message vocal est vide ou trop court.' });
+    }
+    try {
+      const mimeType = String(req.headers['content-type'] || 'audio/webm').split(';')[0];
+      const extension = mimeType.includes('mp4') ? 'mp4' : mimeType.includes('ogg') ? 'ogg' : 'webm';
+      const form = new FormData();
+      form.append('file', new Blob([req.body], { type: mimeType }), 'raoul-message.' + extension);
+      form.append('model_id', process.env.ELEVENLABS_STT_MODEL || 'scribe_v3');
+      const preferredLanguage = String(req.headers['x-raoul-language'] || '').toLowerCase();
+      if (preferredLanguage === 'wo') {
+        form.append('language_code', 'wol');
+        form.append('secondary_language_codes', 'fra');
+      } else if (preferredLanguage === 'fr') {
+        form.append('language_code', 'fra');
+        form.append('secondary_language_codes', 'wol');
+      }
+      const response = await fetch('https://api.elevenlabs.io/v1/speech-to-text', {
+        method: 'POST',
+        headers: { 'xi-api-key': apiKey },
+        body: form,
+        signal: AbortSignal.timeout(45000)
+      });
+      if (!response.ok) {
+        console.error('ElevenLabs STT HTTP', response.status);
+        return res.status(response.status === 429 ? 429 : 502).json({
+          erreur: response.status === 429
+            ? 'La limite de reconnaissance vocale est atteinte. Réessaie un peu plus tard.'
+            : 'Je n’ai pas réussi à transcrire ton message. Réessaie en parlant plus clairement.'
+        });
+      }
+      const data = await response.json();
+      const text = String(data.text || data.edited_transcript || '').trim();
+      if (!text) return res.status(422).json({ erreur: 'Je n’ai pas compris le message. Peux-tu répéter ?' });
+      return res.json({ text, langue: data.language_code || null });
+    } catch (error) {
+      console.error('Erreur ElevenLabs STT :', error.name || 'Erreur inconnue');
+      return res.status(502).json({ erreur: 'La reconnaissance vocale est momentanément indisponible.' });
+    }
   });
 
-  router.post('/voice/speak', (req, res) => {
-    return res.status(503).json({
-      erreur: 'La voix wolof de Raoul sera réactivée lorsqu’un service vocal adapté sera financé.'
-    });
+  router.post('/voice/speak', async (req, res) => {
+    const text = typeof (req.body || {}).text === 'string' ? req.body.text.trim() : '';
+    const language = (req.body || {}).language === 'wo' ? 'wo' : 'fr';
+    const voiceId = String(
+      language === 'wo'
+        ? process.env.ELEVENLABS_VOICE_ID_WO || ''
+        : process.env.ELEVENLABS_VOICE_ID_FR || ''
+    ).trim();
+    const apiKey = String(process.env.ELEVENLABS_API_KEY || '').trim();
+
+    if (!text) return res.status(400).json({ erreur: 'Le texte à lire est manquant.' });
+    if (text.length > 1800) return res.status(413).json({ erreur: 'Le texte à lire est trop long.' });
+    if (!apiKey || !voiceId) {
+      return res.status(503).json({
+        erreur: 'La voix de Raoul n’est pas encore configurée. Les identifiants ElevenLabs doivent être ajoutés côté serveur.'
+      });
+    }
+
+    try {
+      const response = await fetch(
+        'https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(voiceId) + '?output_format=mp3_44100_128',
+        {
+          method: 'POST',
+          headers: {
+            'xi-api-key': apiKey,
+            'Content-Type': 'application/json',
+            'Accept': 'audio/mpeg'
+          },
+          signal: AbortSignal.timeout(30000),
+          body: JSON.stringify({
+            text,
+            model_id: process.env.ELEVENLABS_TTS_MODEL || 'eleven_v4',
+            language_code: language
+          })
+        }
+      );
+
+      if (!response.ok) {
+        console.error('ElevenLabs TTS HTTP', response.status);
+        return res.status(response.status === 429 ? 429 : 502).json({
+          erreur: response.status === 429
+            ? 'La limite vocale est momentanément atteinte. Réessaie un peu plus tard.'
+            : 'ElevenLabs n’a pas pu générer la voix. Vérifie la configuration du service.'
+        });
+      }
+
+      const audio = Buffer.from(await response.arrayBuffer());
+      if (!audio.length) throw new Error('Audio ElevenLabs vide');
+      res.set({
+        'Content-Type': 'audio/mpeg',
+        'Content-Length': String(audio.length),
+        'Cache-Control': 'no-store'
+      });
+      return res.send(audio);
+    } catch (error) {
+      console.error('Erreur ElevenLabs TTS :', error.name || 'Erreur inconnue');
+      return res.status(502).json({
+        erreur: 'La génération vocale est momentanément indisponible. Réessaie dans quelques instants.'
+      });
+    }
   });
 
   /**

@@ -83,6 +83,12 @@
                 </button>
               </div>
             </div>
+            <div id="loginOtpBox" class="field" hidden>
+              <label for="loginOtpCode">Code reçu par e-mail</label>
+              <input id="loginOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Code à 6 chiffres">
+              <small id="loginOtpHelp">Le code expire dans 10 minutes.</small>
+              <button class="btn btn-outline btn-block" id="verifyLoginOtpBtn" type="button">Vérifier le code</button>
+            </div>
             <button class="btn btn-primary btn-block auth-submit" id="loginBtn" type="submit">Se connecter</button>
           </form>
           <p class="auth-switch">Pas encore de compte ? <button type="button" class="link-btn" data-switch="signup">Créer un compte</button></p>
@@ -192,12 +198,37 @@
               var password = el('loginPassword').value;
               if (!email || !password) { showMsg(loginMsg, 'Merci de saisir e-mail et mot de passe.', 'info'); return; }
               setLoading(el('loginBtn'), true);
-              api.login(email, password).then(function (user) {
-                showMsg(loginMsg, 'Bienvenue ' + user.name + ' · vous êtes connecté.', 'ok');
+              api.login(email, password).then(function (result) {
+                if (result && result.requiresOtp) {
+                  window.__spLoginChallenge = result.challengeId;
+                  el('loginOtpBox').hidden = false;
+                  el('loginOtpHelp').textContent = 'Un code a été envoyé à ' + result.maskedEmail + '. Il expire dans 10 minutes.';
+                  el('loginPassword').disabled = true;
+                  el('loginBtn').hidden = true;
+                  el('loginOtpCode').focus();
+                  showMsg(loginMsg, result.message, 'ok');
+                  return;
+                }
+                showMsg(loginMsg, 'Bienvenue ' + result.name + ' · vous êtes connecté.', 'ok');
                 setTimeout(function () { location.href = 'progression.html'; }, 400);
               }).catch(function (err) {
                 showMsg(loginMsg, (err && err.message) || err || 'E-mail ou mot de passe incorrect.', 'err');
               }).finally(function () { setLoading(el('loginBtn'), false); });
+            });
+          }
+
+          var verifyOtpBtn = el('verifyLoginOtpBtn');
+          if (verifyOtpBtn) {
+            verifyOtpBtn.addEventListener('click', function () {
+              var code = el('loginOtpCode').value.trim();
+              if (!/^\d{6}$/.test(code)) { showMsg(loginMsg, 'Saisis le code à 6 chiffres reçu par e-mail.', 'info'); return; }
+              setLoading(verifyOtpBtn, true);
+              api.verifyLoginCode(window.__spLoginChallenge, code).then(function (user) {
+                showMsg(loginMsg, 'Bienvenue ' + user.name + ' · appareil reconnu.', 'ok');
+                setTimeout(function () { location.href = 'progression.html'; }, 400);
+              }).catch(function (err) {
+                showMsg(loginMsg, (err && err.message) || err || 'Code incorrect ou expiré.', 'err');
+              }).finally(function () { setLoading(verifyOtpBtn, false); });
             });
           }
 
