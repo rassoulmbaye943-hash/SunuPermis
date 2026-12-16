@@ -68,21 +68,20 @@ test('Raoul envoie les messages à Groq avec une clé serveur et convertit le fo
   assert.equal(body.temperature, 0.5);
   assert.equal(body.max_completion_tokens, 1200);
   assert.match(body.messages[0].content, /questions générales licites et sûres/i);
-  assert.match(body.messages[0].content, /Pour un message principalement en wolof, réponds en wolof sénégalais idiomatique/i);
-  assert.match(body.messages[0].content, /Question complexe : commencer par une courte réponse essentielle/i);
-  assert.match(body.messages[0].content, /utilise un vrai tableau Markdown/i);
-  assert.match(body.messages[0].content, /Ne jamais inventer de règles sénégalaises, tarifs/i);
+  assert.match(body.messages[0].content, /privilégier le contexte sénégalais/i);
+  assert.match(body.messages[0].content, /message principalement en wolof/i);
+  assert.match(body.messages[0].content, /Le client sait afficher les titres, listes et paragraphes/i);
+  assert.match(body.messages[0].content, /uniquement s'ils sont directement pertinents/i);
   assert.deepEqual(body.messages.map((item) => item.role), ['system', 'user', 'assistant', 'user']);
   assert.equal(body.messages.at(-1).content, 'Quelle est la règle ?');
   assert.match(body.messages[0].content, /Traiter toutes les parties d'une demande/i);
   assert.match(body.messages[0].content, /Question simple : réponse directe et concise/i);
-  assert.match(body.messages[0].content, /Ne prétends pas être le créateur/i);
-  assert.match(body.messages[0].content, /Utilise-les uniquement s'ils sont directement pertinents/i);
+  assert.match(body.messages[0].content, /Ne jamais inventer de règles sénégalaises, tarifs/i);
   assert.equal(body.max_tokens, 1000);
   assert.ok(!capturedRequest.options.body.includes('test-placeholder'), 'la clé ne doit jamais être dans le corps JSON');
 });
 
-test('Raoul conserve la mise en forme Markdown et les retours à la ligne', async (t) => {
+test('Raoul normalise les fins de ligne tout en préservant le Markdown et les retours à la ligne', async (t) => {
   const previousKey = process.env.GROQ_API_KEY;
   const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
   const previousFetch = global.fetch;
