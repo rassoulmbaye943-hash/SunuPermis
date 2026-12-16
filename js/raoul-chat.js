@@ -40,7 +40,7 @@
     '<div class="raoul-typing" id="raoulTyping" hidden><span></span><span></span><span></span><span class="raoul-typing-label">Raoul \u00e9crit\u2026</span></div>' +
     '<div class="raoul-composer">' +
     '<input id="raoulInput" type="text" maxlength="4000" autocomplete="off" placeholder="Pose ta question \u00e0 Raoul\u2026" aria-label="Message pour Raoul" />' +
-    '<button type="button" class="raoul-voice" id="raoulVoiceTalk" aria-label="Parler à Raoul" title="Parler à Raoul" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></button>' +
+    '<button type="button" class="raoul-voice raoul-voice-conversation" id="raoulVoiceConversation" aria-label="Démarrer une conversation vocale avec Raoul" title="Conversation vocale" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4M6 6v12M10 3v18M14 7v10M18 10v4M22 8v8"/></svg></button><button type="button" class="raoul-voice raoul-voice-dictation" id="raoulVoiceTalk" aria-label="Dicter un message" title="Dicter un message" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></button>' +
     '<span class="raoul-voice-status sr-only" id="raoulVoiceStatus" role="status" aria-live="polite"></span>' +
     '<button type="button" class="raoul-send" id="raoulSend">Envoyer</button>' +
     '</div>' +
@@ -352,12 +352,20 @@
   }
 
   boutonEnvoyer.addEventListener('click', function () { envoyerUtilisateur(champ.value); });
+  var boutonConversationVocale = el('raoulVoiceConversation');
+  if (boutonConversationVocale) {
+    boutonConversationVocale.addEventListener('click', function () {
+      if (window.SunuPermisVoice && typeof window.SunuPermisVoice.listenToRaoul === 'function') {
+        window.SunuPermisVoice.listenToRaoul();
+      }
+    });
+  }
   boutonVocal.addEventListener('click', function () {
-    if (window.SunuPermisVoice && typeof window.SunuPermisVoice.listenToRaoul === 'function') {
-      window.SunuPermisVoice.listenToRaoul();
+    if (window.SunuPermisVoice && typeof window.SunuPermisVoice.dictateToRaoul === 'function') {
+      window.SunuPermisVoice.dictateToRaoul();
     } else {
       var statutVocal = el('raoulVoiceStatus');
-      if (statutVocal) statutVocal.textContent = 'La fonction vocale se charge. Réessaie dans un instant.';
+      if (statutVocal) statutVocal.textContent = 'La dictée vocale se charge. Réessaie dans un instant.';
     }
   });
   champ.addEventListener('keydown', function (e) {

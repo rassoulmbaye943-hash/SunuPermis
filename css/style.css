@@ -5996,3 +5996,51 @@ img, video, iframe, canvas {
   #raoulWidget .raoul-voice-orb { width:158px;height:158px;margin:8px 0 20px; }
   #raoulWidget .raoul-voice-orb b { width:94px;height:94px;font-size:36px; }
 }
+
+
+/* Commandes vocales distinctes : conversation continue et dictée à insérer dans le champ. */
+#raoulWidget .raoul-composer > .raoul-voice-conversation,
+#raoulWidget .raoul-composer > .raoul-voice-dictation {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border, #d9e2dc);
+  border-radius: 13px;
+  background: var(--surface-2, #eef3ef);
+  color: var(--primary, #10332b);
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+#raoulWidget .raoul-composer > .raoul-voice-conversation.is-active {
+  background: var(--primary, #10332b);
+  border-color: var(--primary, #10332b);
+  color: #fff;
+}
+#raoulWidget .raoul-composer > .raoul-voice-dictation.is-recording {
+  background: #c0472f !important;
+  border-color: #c0472f !important;
+  color: #fff !important;
+}
+#raoulWidget .raoul-composer > .raoul-voice-conversation:focus-visible,
+#raoulWidget .raoul-composer > .raoul-voice-dictation:focus-visible {
+  outline: 3px solid var(--focus-ring, #10332b);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  #raoulWidget .raoul-composer > .raoul-voice-conversation,
+  #raoulWidget .raoul-composer > .raoul-voice-dictation {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 42px;
+  }
+}
+@media (max-width: 360px) {
+  #raoulWidget .raoul-composer > .raoul-voice-conversation,
+  #raoulWidget .raoul-composer > .raoul-voice-dictation {
+    flex-basis: 36px;
+    width: 36px;
+  }
+}
