@@ -5910,51 +5910,41 @@ td.adm-empty {
 }
 
 
-/* ---------- Garde-fous responsive transversaux ---------- */
-/* Les éléments internes aux grilles/flex ne doivent pas imposer une largeur
-   minimale qui provoque un défilement horizontal sur les petits écrans. */
-.grid-2 > *, .grid-3 > *, .grid-4 > *,
-.senegal-map-wrap > *, .featured-video-card > *, .map-dashboard > *,
-.drive-hero-grid > *, .school-map-layout > *, .offer-detail-grid > * {
-  min-width: 0;
+/* Code de vérification : saisie moderne et animée */
+.otp-box { animation: otpReveal 420ms cubic-bezier(.2,.8,.2,1) both; transform-origin: top center; }
+.otp-field-wrap { position: relative; width: 100%; max-width: 370px; margin: 10px auto 8px; }
+.otp-input {
+  display: block; width: 100%; min-height: 66px; box-sizing: border-box;
+  padding: 12px 14px 12px 25px; border: 1.5px solid var(--border, #d9e1dc);
+  border-radius: 16px; outline: none;
+  background: linear-gradient(90deg, transparent calc(100% - 1px), var(--border, #d9e1dc) calc(100% - 1px)) 0 0 / 16.6667% 100% repeat-x, var(--surface, #fff);
+  color: var(--text, #17231d); box-shadow: 0 5px 18px rgba(16,51,43,.06);
+  font: 800 27px/1.2 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .64em; text-align: center; text-indent: .64em;
+  caret-color: var(--primary, #10332b);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease, background-color .22s ease;
 }
-img, video, iframe, canvas {
-  max-width: 100%;
+.otp-input::placeholder { color: var(--text-soft, #829087); opacity: .58; font-size: 20px; letter-spacing: .25em; }
+.otp-input:hover { border-color: var(--primary, #286451); }
+.otp-input:focus {
+  border-color: var(--accent, #e0a639);
+  box-shadow: 0 0 0 4px rgba(224,166,57,.17), 0 10px 24px rgba(16,51,43,.10);
+  transform: translateY(-2px); animation: otpFocusGlow 1.8s ease-in-out infinite;
 }
-@media (max-width: 920px) {
-  .main-nav {
-    padding-bottom: max(28px, env(safe-area-inset-bottom));
-  }
+.otp-input.is-complete {
+  border-color: #29966b; background-color: rgba(41,150,107,.045);
+  box-shadow: 0 0 0 3px rgba(41,150,107,.12); animation: otpComplete 380ms ease-out;
 }
-@media (max-width: 600px) {
-  .video-modal {
-    padding: 10px;
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
-  }
-  .video-modal-dialog {
-    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  .video-modal-head {
-    min-width: 0;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 14px;
-  }
-  .video-modal-head h2 {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
+.otp-help { display: block; max-width: 370px; margin: 8px auto 12px; color: var(--text-soft, #68766e); line-height: 1.5; text-align: center; }
+[data-theme="dark"] .otp-input { background-color: var(--surface, #17231d); border-color: var(--border, #3b4b43); }
+[data-theme="dark"] .otp-input:focus { border-color: var(--accent, #e0a639); }
+@keyframes otpReveal { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes otpFocusGlow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(224,166,57,.12), 0 8px 22px rgba(16,51,43,.08); }
+  50% { box-shadow: 0 0 0 5px rgba(224,166,57,.20), 0 10px 26px rgba(16,51,43,.11); }
 }
-@media (max-width: 360px) {
-  .video-modal {
-    padding: 8px;
-  }
-  .video-modal-dialog {
-    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  }
-  .video-modal-head {
-    padding: 12px;
-  }
+@keyframes otpComplete { 0% { transform: scale(1); } 45% { transform: scale(1.025); } 100% { transform: scale(1); } }
+@media (max-width: 480px) { .otp-input { min-height: 62px; font-size: 24px; letter-spacing: .55em; } }
+@media (prefers-reduced-motion: reduce) {
+  .otp-box, .otp-input, .otp-input:focus, .otp-input.is-complete { animation: none !important; transition: none !important; }
 }

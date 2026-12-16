@@ -211,10 +211,10 @@
                   autocomplete="current-password"
                 />
               </div>
-              <div class="field" id="deleteOtpBox" hidden>
+              <div class="field otp-box" id="deleteOtpBox" hidden>
                 <label for="delOtpCode">Code de confirmation reçu par e-mail</label>
-                <input id="delOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Code à 6 chiffres" />
-                <small>Le code expire dans 10 minutes. La suppression ne sera effectuée qu’après sa validation.</small>
+                <div class="otp-field-wrap"><input id="delOtpCode" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="— — — — — —" aria-label="Code de confirmation à six chiffres" /></div>
+                <small class="otp-help">Le code expire dans 10 minutes. La suppression ne sera effectuée qu’après sa validation.</small>
               </div>
               <button
                 class="btn btn-block btn--sync acct-delete-btn"

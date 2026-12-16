@@ -27,6 +27,7 @@ const CORE_ASSETS = [
   "js/main.js",
   "js/theme.js",
   "js/layout.js",
+  "js/pwa-install.js",
   "js/compte.js",
   "js/i18n.js",
   "js/data-panneaux.js",
