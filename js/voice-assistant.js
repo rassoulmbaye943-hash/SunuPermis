@@ -7,7 +7,9 @@
   if (window.SunuPermisVoice) return;
 
   var recording = false;
-  var recognition = null;
+  var mediaRecorder = null;
+  var audioChunks = [];
+  var microphoneStream = null;
   var conversationActive = false;
   var speaking = false;
   var mediaStream = null;
@@ -18,8 +20,6 @@
   var currentAudio = null;
   var currentAudioUrl = null;
   var speechToken = 0;
-  var OUTPUT_RATE = 16000;
-  var AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
 
   function byId(id) { return document.getElementById(id); }
 
@@ -298,88 +298,112 @@
     return new Blob([buffer], { type: "audio/wav" });
   }
 
-  function stopRecordingAndTranscribe() {
-    if (!recording) return;
-    setStatus("Je termine et j’envoie ton message…");
+  function releaseMicrophone() {
+    if (microphoneStream) {
+      microphoneStream.getTracks().forEach(function (track) { track.stop(); });
+      microphoneStream = null;
+    }
+    mediaRecorder = null;
+    audioChunks = [];
+  }
+
+  async function transcribeRecording(blob) {
+    if (!blob || blob.size < 1200) {
+      setStatus("Je n’ai pas entendu de message. Réessaie en parlant un peu plus longtemps.");
+      if (conversationActive) window.setTimeout(beginRecording, 500);
+      return;
+    }
+    setStatus("Je transcris ton message…");
     updateVoiceExperience("processing");
-    if (recognition) {
-      try { recognition.stop(); } catch (error) {}
+    try {
+      var response = await fetch("/api/raoul/voice/transcribe", {
+        method: "POST",
+        headers: {
+          "Content-Type": blob.type || "audio/webm",
+          "X-Raoul-Language": currentLanguage()
+        },
+        body: blob
+      });
+      var data = await response.json();
+      if (!response.ok || !data.text) {
+        throw new Error(data.erreur || "Je n’ai pas réussi à comprendre ton message.");
+      }
+      var transcript = normalizeTranscript(data.text);
+      setStatus("J’ai compris : « " + transcript + " »");
+      if (window.SunuPermisRaoul && typeof window.SunuPermisRaoul.send === "function") {
+        window.SunuPermisRaoul.send(transcript, { mode: "voice" });
+      } else {
+        throw new Error("La discussion avec Raoul n’est pas encore prête.");
+      }
+    } catch (error) {
+      setStatus(error.message || "La transcription a échoué. Réessaie.");
+      updateVoiceExperience("error");
+      conversationActive = false;
+      closeVoiceExperience();
     }
   }
 
-  function beginRecording() {
-    var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!Recognition) {
-      setStatus("La reconnaissance vocale française n’est pas prise en charge par ce navigateur. Essaie avec Google Chrome ou Microsoft Edge.");
+  function stopRecordingAndTranscribe() {
+    if (!recording || !mediaRecorder) return;
+    recording = false;
+    setStatus("Je termine et j’envoie ton message…");
+    updateVoiceExperience("processing");
+    setVoiceButton("Parler à Raoul", false);
+    try {
+      if (mediaRecorder.state !== "inactive") mediaRecorder.stop();
+    } catch (error) {
+      releaseMicrophone();
+      setStatus("Impossible de terminer l’enregistrement. Réessaie.");
+    }
+  }
+
+  async function beginRecording() {
+    if (!conversationActive || recording || speaking || requeteEnCoursVoice()) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      setStatus("L’enregistrement vocal n’est pas pris en charge par ce navigateur. Essaie avec Chrome ou Edge à jour.");
       conversationActive = false;
+      closeVoiceExperience();
       return;
     }
     try {
-      recognition = new Recognition();
-      recognition.lang = "fr-FR";
-      recognition.continuous = true;
-      recognition.interimResults = true;
-      recognition.maxAlternatives = 1;
-
-      recognition.onstart = function () {
-        recording = true;
-        setVoiceButton("Terminer et envoyer mon message vocal", false);
-        setStatus("Je t’écoute en français. Appuie de nouveau pour envoyer.");
-        updateVoiceExperience("listening");
-      };
-
-      recognition.onresult = function (event) {
-        var transcript = "";
-        for (var i = event.resultIndex || 0; i < event.results.length; i += 1) {
-          if (event.results[i].isFinal && event.results[i][0]) {
-            transcript += " " + event.results[i][0].transcript;
-          }
-        }
-        transcript = normalizeTranscript(transcript);
-        if (!transcript) return;
-        recording = false;
-        setVoiceButton("Parler à Raoul", false);
-        setStatus("Message vocal envoyé.");
-        updateVoiceExperience("processing");
-        if (window.SunuPermisRaoul && typeof window.SunuPermisRaoul.send === "function") {
-          window.SunuPermisRaoul.send(transcript, { mode: "voice" });
-        } else {
-          conversationActive = false;
-          closeVoiceExperience();
-          setStatus("La discussion avec Raoul n’est pas encore prête. Réessaie dans un instant.");
-        }
-      };
-
-      recognition.onerror = function (event) {
-        recording = false;
-        conversationActive = false;
-        setVoiceButton("Parler à Raoul", false);
-        var messages = {
-          "not-allowed": "Autorise l’accès au microphone dans ton navigateur pour parler à Raoul.",
-          "no-speech": "Je n’ai rien entendu. Appuie sur le micro et réessaie.",
-          "audio-capture": "Aucun microphone n’a été détecté. Vérifie ton appareil.",
-          "network": "La reconnaissance vocale nécessite une connexion Internet. Vérifie ta connexion."
-        };
-        setStatus(messages[event.error] || "La reconnaissance vocale a rencontré un problème. Réessaie.");
-      };
-
-      recognition.onend = function () {
-        recording = false;
-        setVoiceButton("Parler à Raoul", false);
-        if (conversationActive && !speaking && !requeteEnCoursVoice()) {
-          setStatus("Je t’écoute…");
-          window.setTimeout(function () {
-            if (conversationActive && !recording && !speaking && !requeteEnCoursVoice()) beginRecording();
-          }, 350);
-        }
-      };
-
-      recognition.start();
+      microphoneStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+      if (!conversationActive) { releaseMicrophone(); return; }
+      var mimeTypes = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+      var mimeType = mimeTypes.find(function (type) {
+        return window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(type);
+      });
+      mediaRecorder = mimeType
+        ? new MediaRecorder(microphoneStream, { mimeType: mimeType })
+        : new MediaRecorder(microphoneStream);
+      audioChunks = [];
+      mediaRecorder.addEventListener("dataavailable", function (event) {
+        if (event.data && event.data.size) audioChunks.push(event.data);
+      });
+      mediaRecorder.addEventListener("stop", function () {
+        var type = mediaRecorder && mediaRecorder.mimeType || "audio/webm";
+        var blob = new Blob(audioChunks, { type: type });
+        releaseMicrophone();
+        transcribeRecording(blob);
+      }, { once: true });
+      mediaRecorder.start();
+      recording = true;
+      setVoiceButton("Terminer et envoyer mon message vocal", false);
+      setStatus(currentLanguage() === "wo"
+        ? "Maa ngi déglu la. Bësaat ci mikro bi ngir yónnee sa wax."
+        : "Je t’écoute. Appuie de nouveau pour envoyer ton message.");
+      updateVoiceExperience("listening");
     } catch (error) {
+      releaseMicrophone();
       recording = false;
-      conversationActive = false;
       setVoiceButton("Parler à Raoul", false);
-      setStatus("Impossible de démarrer la reconnaissance vocale. Vérifie les autorisations du microphone.");
+      setStatus(error && error.name === "NotAllowedError"
+        ? "Autorise l’accès au microphone pour parler à Raoul."
+        : "Impossible d’accéder au microphone. Vérifie les autorisations de ton appareil.");
+      updateVoiceExperience("error");
+      conversationActive = false;
+      closeVoiceExperience();
     }
   }
 
@@ -417,7 +441,8 @@
     }
     if (conversationActive) {
       conversationActive = false;
-      if (recognition) { try { recognition.abort(); } catch (error) {} }
+      if (mediaRecorder && mediaRecorder.state !== "inactive") { try { mediaRecorder.stop(); } catch (error) {} }
+      releaseMicrophone();
       stopPlayback();
       setStatus("Conversation vocale terminée.");
       setVoiceButton("Parler à Raoul", false);
@@ -441,7 +466,8 @@
     }
     if (event.target && event.target.closest && event.target.closest("#raoulVoiceEnd")) {
       conversationActive = false;
-      if (recognition) { try { recognition.abort(); } catch (error) {} }
+      if (mediaRecorder && mediaRecorder.state !== "inactive") { try { mediaRecorder.stop(); } catch (error) {} }
+      releaseMicrophone();
       stopPlayback();
       setVoiceButton("Parler à Raoul", false);
       closeVoiceExperience();
