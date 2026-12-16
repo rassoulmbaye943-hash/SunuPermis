@@ -73,7 +73,7 @@ test('toutes les pages initialisent le thème partagé avant leur CSS', () => {
   }
 
   const serviceWorker = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert.match(serviceWorker, /sunupermis-v[0-9]+/);
+  assert.match(serviceWorker, /CACHE_NAME\s*=\s*["']sunupermis-v\d+["']/);
   assert.match(serviceWorker, /"js\/theme\.js"/);
 });
 
