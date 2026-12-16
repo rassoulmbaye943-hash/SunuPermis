@@ -11,6 +11,7 @@
  * Groq expose une API de chat compatible avec le format OpenAI.
  */
 const express = require('express');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -24,6 +25,51 @@ function createRoutes(repo) {
     ? configuredTimeout
     : 20000;
   const MAX_HISTORY = Number.parseInt(process.env.RAOUL_MAX_HISTORY || '12', 10);
+  const GOOGLE_TTS_SCOPE = 'https://www.googleapis.com/auth/cloud-platform';
+  let googleTokenCache = { token: '', expiresAt: 0 };
+
+  async function getGoogleAccessToken() {
+    const rawCredentials = String(process.env.GOOGLE_TTS_SERVICE_ACCOUNT_JSON || '').trim();
+    if (!rawCredentials) throw new Error('Google Cloud TTS non configuré.');
+    if (googleTokenCache.token && googleTokenCache.expiresAt > Date.now() + 60000) {
+      return googleTokenCache.token;
+    }
+
+    const credentials = JSON.parse(rawCredentials);
+    if (!credentials.client_email || !credentials.private_key) {
+      throw new Error('Identifiants Google Cloud TTS invalides.');
+    }
+    const now = Math.floor(Date.now() / 1000);
+    const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+    const unsigned = encode({ alg: 'RS256', typ: 'JWT' }) + '.' + encode({
+      iss: credentials.client_email,
+      scope: GOOGLE_TTS_SCOPE,
+      aud: 'https://oauth2.googleapis.com/token',
+      iat: now,
+      exp: now + 3600
+    });
+    const signer = crypto.createSign('RSA-SHA256');
+    signer.update(unsigned);
+    signer.end();
+    const assertion = unsigned + '.' + signer.sign(credentials.private_key, 'base64url');
+    const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+        assertion
+      }),
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!tokenResponse.ok) throw new Error('Authentification Google Cloud TTS refusée.');
+    const tokenData = await tokenResponse.json();
+    googleTokenCache = {
+      token: tokenData.access_token,
+      expiresAt: Date.now() + Number(tokenData.expires_in || 3600) * 1000
+    };
+    return googleTokenCache.token;
+  }
+
 
   let knowledge = '';
   try {
@@ -122,10 +168,60 @@ function createRoutes(repo) {
     });
   });
 
-  router.post('/voice/speak', (req, res) => {
-    return res.status(503).json({
-      erreur: 'La voix wolof de Raoul sera réactivée lorsqu’un service vocal adapté sera financé.'
-    });
+  router.post('/voice/speak', async (req, res) => {
+    try {
+      const { text, language } = req.body || {};
+      if (language === 'wo') {
+        return res.status(503).json({
+          erreur: 'La synthèse vocale wolof n’est pas encore disponible.'
+        });
+      }
+      if (language !== 'fr') {
+        return res.status(400).json({ erreur: 'Langue vocale non prise en charge.' });
+      }
+      if (typeof text !== 'string' || !text.trim()) {
+        return res.status(400).json({ erreur: 'Aucun texte à lire.' });
+      }
+      if (text.length > 1800) {
+        return res.status(413).json({ erreur: 'Le texte à lire est trop long.' });
+      }
+
+      const accessToken = await getGoogleAccessToken();
+      const googleResponse = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer ' + accessToken,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          input: { text: text.trim() },
+          voice: {
+            languageCode: 'fr-FR',
+            name: process.env.GOOGLE_TTS_VOICE || 'fr-FR-Wavenet-G'
+          },
+          audioConfig: { audioEncoding: 'MP3', speakingRate: 0.96 }
+        }),
+        signal: AbortSignal.timeout(20000)
+      });
+      if (!googleResponse.ok) {
+        const detail = await googleResponse.text().catch(() => '');
+        console.error('Google Cloud TTS HTTP', googleResponse.status, detail.slice(0, 300));
+        return res.status(502).json({ erreur: 'La voix française est momentanément indisponible.' });
+      }
+      const data = await googleResponse.json();
+      if (!data.audioContent) throw new Error('Audio Google Cloud vide.');
+      res.set({
+        'Content-Type': 'audio/mpeg',
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff'
+      });
+      return res.send(Buffer.from(data.audioContent, 'base64'));
+    } catch (error) {
+      console.error('Erreur synthèse vocale :', error.name || 'Erreur inconnue');
+      return res.status(503).json({
+        erreur: 'La synthèse vocale française n’est pas configurée ou est temporairement indisponible.'
+      });
+    }
   });
 
   /**
