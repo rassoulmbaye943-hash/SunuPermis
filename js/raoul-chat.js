@@ -44,6 +44,13 @@
     '<span class="raoul-voice-status sr-only" id="raoulVoiceStatus" role="status" aria-live="polite"></span>' +
     '<button type="button" class="raoul-send" id="raoulSend">Envoyer</button>' +
     '</div>' +
+    '<section class="raoul-voice-experience" id="raoulVoiceExperience" hidden aria-label="Conversation vocale avec Raoul">' +
+    '<div class="raoul-voice-top"><span class="raoul-voice-live"><i></i> MODE VOCAL</span><button type="button" id="raoulVoiceEnd" class="raoul-voice-end" aria-label="Terminer la conversation">✕</button></div>' +
+    '<div class="raoul-voice-orb" aria-hidden="true"><span></span><span></span><span></span><b>R</b></div>' +
+    '<h3>Raoul</h3><p id="raoulVoiceModeStatus" aria-live="polite">Je t’écoute…</p>' +
+    '<button type="button" id="raoulVoiceMic" class="raoul-voice-main" aria-label="Parler"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg></button>' +
+    '<small>Appuie sur le microphone pour arrêter et envoyer ton message.</small>' +
+    '</section>' +
     '</div>';
   document.body.appendChild(wrap);
 
