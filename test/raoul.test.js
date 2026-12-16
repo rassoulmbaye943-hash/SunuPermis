@@ -173,3 +173,48 @@ test('Raoul masque les erreurs de réponse du fournisseur', async (t) => {
   assert.equal(res.statusCode, 502);
   assert.equal(res.payload.erreur, 'Raoul est momentanement indisponible. Reessaie dans quelques instants.');
 });
+
+test('Raoul détecte le wolof sans accents et retrouve le contexte du code de la route', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousFetch = global.fetch;
+  let capturedBody;
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  global.fetch = async (url, options) => {
+    capturedBody = JSON.parse(options.body);
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Waaw, maa ngi lay ndimbal.' } }] }) };
+  };
+  t.after(() => {
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    global.fetch = previousFetch;
+  });
+
+  const route = postHandler(createRoutes());
+  const res = response();
+  await route({ body: { message: 'Feu rouge bi lan laa war a def?' } }, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.payload.langue, 'wo');
+  assert.ok(res.payload.references.length > 0, 'une question wolof de conduite doit retrouver la base');
+  assert.match(capturedBody.messages[0].content, /réponds en wolof sénégalais naturel/i);
+  assert.match(capturedBody.messages[0].content, /bëgg.*begg/i);
+});
+
+test('Raoul utilise l’indice de transcription wolof pour une phrase courte sans marqueur', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousFetch = global.fetch;
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  global.fetch = async () => ({ ok: true, json: async () => ({ choices: [{ message: { content: 'Jërëjëf.' } }] }) });
+  t.after(() => {
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    global.fetch = previousFetch;
+  });
+
+  const route = postHandler(createRoutes());
+  const res = response();
+  await route({ body: { message: 'Oui', langue: 'wo', mode: 'voice' } }, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.payload.langue, 'wo');
+});

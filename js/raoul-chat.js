@@ -325,7 +325,8 @@
         body: JSON.stringify({
           message: message,
           historique: historiquePrecedent,
-          mode: options && options.mode === 'voice' ? 'voice' : 'text'
+          mode: options && options.mode === 'voice' ? 'voice' : 'text',
+          langue: options && (options.langue === 'wo' || options.langue === 'fr') ? options.langue : undefined
         })
       });
       var donnees = await reponse.json();
