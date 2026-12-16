@@ -348,7 +348,7 @@
       if (mode === "dictation") {
         var input = byId("raoulInput");
         if (input) {
-          input.value = (input.value ? input.value.replace(/\\s+$/, "") + " " : "") + transcript;
+          input.value = (input.value ? input.value.replace(/\s+$/, "") + " " : "") + transcript;
           input.focus();
         }
         setStatus("Transcription prête. Tu peux la relire puis l’envoyer.");
@@ -383,7 +383,7 @@
     recording = false;
     setStatus("Je termine et j’envoie ton message…");
     updateVoiceExperience("processing");
-    setVoiceButton("Parler à Raoul", false);
+    setVoiceButton(recordingMode === "dictation" ? "Arrêter la dictée vocale" : "Terminer et envoyer mon message vocal", false);
     try {
       if (mediaRecorder.state !== "inactive") mediaRecorder.stop();
     } catch (error) {
@@ -394,18 +394,25 @@
 
   async function beginRecording(mode) {
     mode = mode || "conversation";
-    if ((mode === "conversation" && !conversationActive) || recording || speaking || requeteEnCoursVoice() || dictationProcessing) return;
+    if ((mode === "conversation" && !conversationActive) || recording || speaking || requeteEnCoursVoice()) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
       setStatus("L’enregistrement vocal n’est pas pris en charge par ce navigateur. Essaie avec Chrome ou Edge à jour.");
-      conversationActive = false;
-      closeVoiceExperience();
+      if (mode === "conversation") {
+        conversationActive = false;
+        setConversationButtonState();
+        closeVoiceExperience();
+      } else {
+        recordingMode = null;
+        dictationProcessing = false;
+        setVoiceButton("Dicter un message", false);
+      }
       return;
     }
     try {
       microphoneStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
       });
-      if (!conversationActive) { releaseMicrophone(); return; }
+      if (mode === "conversation" && !conversationActive) { releaseMicrophone(); return; }
       var mimeTypes = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
       var mimeType = mimeTypes.find(function (type) {
         return window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(type);
@@ -437,13 +444,19 @@
     } catch (error) {
       releaseMicrophone();
       recording = false;
-      setVoiceButton("Parler à Raoul", false);
+      setVoiceButton("Dicter un message", false);
       setStatus(error && error.name === "NotAllowedError"
-        ? "Autorise l’accès au microphone pour parler à Raoul."
+        ? "Autorise l’accès au microphone pour utiliser la fonction vocale."
         : "Impossible d’accéder au microphone. Vérifie les autorisations de ton appareil.");
-      updateVoiceExperience("error");
-      conversationActive = false;
-      closeVoiceExperience();
+      if (mode === "conversation") {
+        updateVoiceExperience("error");
+        conversationActive = false;
+        setConversationButtonState();
+        closeVoiceExperience();
+      } else {
+        recordingMode = null;
+        dictationProcessing = false;
+      }
     }
   }
 
