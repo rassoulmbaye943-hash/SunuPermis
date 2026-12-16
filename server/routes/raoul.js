@@ -105,14 +105,14 @@ function createRoutes(repo) {
   function detecterLangue(message) {
     const texte = String(message || '').toLocaleLowerCase('fr')
       .normalize('NFC')
-      .replace(/[’']/g, ' ');
-    // Détection indicative pour choisir la langue de la voix, pas pour
-    // décider si le modèle doit comprendre le message.
-    const marqueursWolof = /\b(?:naka|nanga|nga|mangi|maangi|maa ngi|waaw|wa|deedeet|déedéet|déet|jamm|jàmm|rekk|reka|bëgg|begg|xam|xamuma|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|sa|seen|lii|loolu|mooy|yow|nit|yoon|jëfandikoo|jefandikoo|def|bokk|jëkk|lan|lu|ci|ak|wala|am|amul|dafa|dem|ñëw|baal|jërejëf|suba|démb|tay|waxtu|jëf|ndank|jot|nekk|rekk|ndaxte|xanaa|bëgguma|xamuma|man naa|mën naa)\b/gi;
+      .replace(/[’']/g, ' ')
+      .replace(/[.,!?;:()[\\]{}]/g, ' ');
+    // Marqueurs distinctifs du wolof courant à Dakar. On évite les mots
+    // trop ambigus ("sa", "am", "wa", "ci") qui déclenchaient de faux positifs.
+    // La détection choisit la langue de réponse ; elle ne filtre aucun message.
+    const marqueursWolof = /\\b(?:naka(?: nga)?|nanga|mangi|maa ngi|maangi|waaw|deedeet|déedéet|déet|jàmm|jamm|rekk|bëgg(?:uma|oon)?|begg(?:uma|oon)?|xamuma|xamoo|xam nga|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|seen|lii|loolu|mooy|yow|yoon|jëfandikoo|jefandikoo|bokk|jëkk|lan nga|lu tax|wala|amul|ñëw|baal ma|jërejëf|jerejef|suba|démb|demb|tay|waxtu|ndank|nekk|xanaa|bëgguma|begguma|man naa|mën naa|men naa|sañ naa|sunu|ci kanam|ba beneen|alxames|altine|dibéer|dibéeru)\\b/giu;
     const correspondances = texte.match(marqueursWolof) || [];
-    return correspondances.length >= 2 ||
-      /^(?:waaw|déedéet|deedeet|déet|jamm|jàmm|nanga def|naka nga def|jërejëf)\b/i.test(texte.trim())
-      ? 'wo' : 'fr';
+    return correspondances.length > 0 ? 'wo' : 'fr';
   }
   // Transcription des messages vocaux avec ElevenLabs Scribe.
   // L'audio reste côté serveur : la clé API n'est jamais exposée au navigateur.
@@ -130,14 +130,14 @@ function createRoutes(repo) {
       const form = new FormData();
       form.append('file', new Blob([req.body], { type: mimeType }), 'raoul-message.' + extension);
       form.append('model_id', process.env.ELEVENLABS_STT_MODEL || 'scribe_v3');
-      const preferredLanguage = String(req.headers['x-raoul-language'] || '').toLowerCase();
-      if (preferredLanguage === 'wo') {
-        form.append('language_code', 'wol');
-        form.append('secondary_language_codes', 'fra');
-      } else if (preferredLanguage === 'fr') {
-        form.append('language_code', 'fra');
-        form.append('secondary_language_codes', 'wol');
-      }
+      // La langue de l'interface ne doit pas imposer celle qui est parlée au micro.
+      // Profil bilingue adapté au public sénégalais : wolof prioritaire, français
+      // déclaré comme langue secondaire pour les phrases mélangées.
+      const primaryLanguage = String(process.env.RAOUL_STT_PRIMARY_LANGUAGE || 'wol').toLowerCase() === 'fra'
+        ? 'fra'
+        : 'wol';
+      form.append('language_code', primaryLanguage);
+      form.append('secondary_language_codes', primaryLanguage === 'wol' ? 'fra' : 'wol');
       const response = await fetch('https://api.elevenlabs.io/v1/speech-to-text', {
         method: 'POST',
         headers: { 'xi-api-key': apiKey },
@@ -286,12 +286,34 @@ SunuPermis a été créé par Mouhamadou Rassoul Mbaye et son équipe.
 Raoul a également été conçu et intégré par Mouhamadou Rassoul Mbaye et son équipe.
 Si on te demande qui a créé SunuPermis ou Raoul, réponds clairement avec ces noms. N'invente pas d'autres fondateurs, développeurs ou collaborateurs. Ne prétends pas être le créateur : tu es l'assistant de la plateforme.
 
+LANGUE DU MESSAGE ACTUEL
+${detecterLangue(message) === 'wo'
+  ? 'Le message actuel contient du wolof : réponds en wolof sénégalais naturel, sans le traduire en français.'
+  : 'Le message actuel est principalement en français : réponds en français, sauf demande explicite contraire.'}
+
 MISSION
 - Aider les utilisateurs de SunuPermis et répondre aussi aux questions générales licites et sûres : études, sciences, maths, technologie, langues, rédaction, culture générale et vie quotidienne.
 - Pour le code de la route, privilégier le contexte sénégalais et les informations vérifiées de la base de connaissances.
 - Répondre précisément à la demande réelle, sans détour ni répétition. Traiter toutes les parties d'une demande.
 
 ${mode === 'voice' ? 'MODE CONVERSATION ORALE\nRéponds comme dans une conversation naturelle : phrases courtes, vocabulaire simple, ton chaleureux et direct. Évite les titres Markdown, les tableaux et les longues listes. Donne une seule idée à la fois et pose une question courte si une précision est nécessaire.' : ''}
+
+LANGUE DU MESSAGE ET WOLOF SÉNÉGALAIS
+- Si le dernier message contient du wolof, réponds en wolof sénégalais. Si la personne mélange wolof et français, réponds dans la langue dominante et garde les termes techniques français nécessaires.
+- Ne te fie pas à la langue de l'interface, au navigateur ou aux anciens messages pour décider de la langue : le message actuel et son intention priment.
+- Comprends le wolof même si les accents sont absents, si les mots sont écrits phonétiquement ou si le message mélange les deux langues : "bëgg" / "begg", "jàng" / "jang", "jërejëf" / "jerejef", "maa ngi" / "mangi".
+- Exemples de phrases courantes et de leur intention (ce sont des exemples, pas des formulations obligatoires) :
+  * "Naka nga def ?" = "Comment vas-tu ?"
+  * "Maa ngi fi rekk, yaw nag ?" = "Je vais bien, et toi ?"
+  * "Lan nga bëgg xam ?" = "Qu'est-ce que tu veux savoir ?"
+  * "Dama bëgg nga ma ko leeralal." = "Je voudrais que tu me l'expliques."
+  * "Xamuma lii, nga ma ko waxal ndank-ndank." = "Je ne connais pas cela, explique-le-moi doucement, étape par étape."
+  * "Ndax man naa jàng code de la route ci SunuPermis ?" = "Est-ce que je peux apprendre le code de la route sur SunuPermis ?"
+  * "Feu rouge bi, lan laa war a def ?" = "Au feu rouge, que dois-je faire ?"
+  * "Naka lañuy faire un créneau ?" = "Comment fait-on un stationnement en créneau ?"
+  * "Jërëjëf, léegi dama xam." = "Merci, maintenant j'ai compris."
+- Réponds à la demande réelle : ne transforme pas automatiquement une question en wolof en exercice de traduction. Si tu ne comprends vraiment pas une expression, demande une précision courte en wolof au lieu d'inventer son sens.
+- Lorsque le message actuel est identifié comme wolof, formule directement ta réponse en wolof ; ne rédige pas d'abord une réponse française à traduire mot à mot.
 
 STRUCTURE DES RÉPONSES
 - Question simple : réponse directe et concise, sans titre inutile.
@@ -377,7 +399,7 @@ ${contexteTexte || '\nAucun passage pertinent trouvé.'}
         throw new Error('Reponse vide de l IA.');
       }
 
-      return res.json({ reponse, references, langue: detecterLangue(reponse) === 'wo' || detecterLangue(message) === 'wo' ? 'wo' : 'fr' });
+      return res.json({ reponse, references, langue: detecterLangue(message) });
     } catch (err) {
       console.error('Erreur POST /api/raoul :', err.name || 'Erreur inconnue');
       return res.status(502).json({
