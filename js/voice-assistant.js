@@ -98,7 +98,10 @@
   }
 
   function playSpeechChunk(chunk, language, token) {
-    if (language !== "wo" && "speechSynthesis" in window && window.SpeechSynthesisUtterance) {
+    function playInBrowserFrench() {
+      if (!window.SpeechSynthesisUtterance || !("speechSynthesis" in window)) {
+        return Promise.reject(new Error("La synthèse vocale française n'est pas prise en charge par ce navigateur."));
+      }
       return new Promise(function (resolve, reject) {
         var utterance = new SpeechSynthesisUtterance(chunk);
         utterance.lang = "fr-FR";
@@ -116,9 +119,7 @@
         window.speechSynthesis.speak(utterance);
       });
     }
-    if (language !== "wo") {
-      return Promise.reject(new Error("La synthèse vocale française n'est pas prise en charge par ce navigateur."));
-    }
+
     return fetch("/api/raoul/voice/speak", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -134,14 +135,18 @@
       if (token !== speechToken) return;
       currentAudioUrl = URL.createObjectURL(blob);
       currentAudio = new Audio(currentAudioUrl);
-      return currentAudio.play().then(function () {
-        return new Promise(function (resolve, reject) {
-          currentAudio.addEventListener("ended", resolve, { once: true });
-          currentAudio.addEventListener("error", function () {
-            reject(new Error("La lecture audio a été interrompue."));
-          }, { once: true });
-        });
+      return new Promise(function (resolve, reject) {
+        var audio = currentAudio;
+        audio.addEventListener("ended", resolve, { once: true });
+        audio.addEventListener("error", function () {
+          reject(new Error("La lecture audio a été interrompue."));
+        }, { once: true });
+        audio.play().catch(reject);
       });
+    }).catch(function (error) {
+      if (token !== speechToken) return;
+      if (language === "fr") return playInBrowserFrench();
+      throw error;
     });
   }
 
