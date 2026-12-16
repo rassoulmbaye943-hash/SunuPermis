@@ -92,6 +92,7 @@ function spHeader(active) {
     '<span class="sr-only" id="navStatus" aria-live="polite"></span>' +
     '<a href="compte.html" class="btn btn-light btn-sm" style="display:none" id="headerProfileBtn"><svg class="hdr-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="hdr-label">Mon compte</span></a>' +
     '<a href="profil.html" class="btn btn-primary btn-sm" id="headerLoginBtn"><svg class="hdr-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><span class="hdr-label" data-i18n="btn_connexion">Se connecter</span></a>' +
+    '<button type="button" class="btn btn-primary btn-sm pwa-install-trigger" id="pwaInstallBtn" hidden aria-haspopup="dialog">Installer</button>' +
     '<button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-controls="mainNav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>' +
     "</div>" +
     "</div>" +
@@ -166,6 +167,14 @@ function injectFooter() {
     placeholder.outerHTML = spFooter();
   }
   if (typeof spApplyLang === "function") spApplyLang();
+  // PWA : installation Android et instructions iPhone.
+  if (!document.querySelector('script[src*="js/pwa-install.js"]')) {
+    var pwaScript = document.createElement("script");
+    pwaScript.src = "js/pwa-install.js?v=1";
+    pwaScript.defer = true;
+    document.body.appendChild(pwaScript);
+  }
+
   // Add main.js after footer injection
   var script = document.createElement("script");
   script.src = "js/main.js";

@@ -5910,137 +5910,30 @@ td.adm-empty {
 }
 
 
-/* ---------- Garde-fous responsive transversaux ---------- */
-/* Les éléments internes aux grilles/flex ne doivent pas imposer une largeur
-   minimale qui provoque un défilement horizontal sur les petits écrans. */
-.grid-2 > *, .grid-3 > *, .grid-4 > *,
-.senegal-map-wrap > *, .featured-video-card > *, .map-dashboard > *,
-.drive-hero-grid > *, .school-map-layout > *, .offer-detail-grid > * {
-  min-width: 0;
-}
-img, video, iframe, canvas {
-  max-width: 100%;
-}
-@media (max-width: 920px) {
-  .main-nav {
-    padding-bottom: max(28px, env(safe-area-inset-bottom));
-  }
-}
-@media (max-width: 600px) {
-  .video-modal {
-    padding: 10px;
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
-  }
-  .video-modal-dialog {
-    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  .video-modal-head {
-    min-width: 0;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 14px;
-  }
-  .video-modal-head h2 {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-}
-@media (max-width: 360px) {
-  .video-modal {
-    padding: 8px;
-  }
-  .video-modal-dialog {
-    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  }
-  .video-modal-head {
-    padding: 12px;
-  }
-}
-
-
-/* ---------- Expérience vocale immersive de Raoul ---------- */
-#raoulWidget .raoul-voice-experience {
-  position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; padding: 24px;
-  background: radial-gradient(circle at 50% 42%, rgba(37,106,89,.16), transparent 48%), var(--surface);
-  border-radius: inherit; text-align: center;
-}
-#raoulWidget .raoul-voice-experience[hidden] { display: none; }
-#raoulWidget .raoul-voice-top { position: absolute; top: 18px; left: 20px; right: 20px; display:flex; align-items:center; justify-content:space-between; }
-#raoulWidget .raoul-voice-live { font-size:.72rem; letter-spacing:.12em; font-weight:800; color:var(--primary); }
-#raoulWidget .raoul-voice-live i { display:inline-block; width:8px;height:8px;border-radius:50%;background:#22a06b;margin-right:7px;box-shadow:0 0 0 5px rgba(34,160,107,.13); }
-#raoulWidget .raoul-voice-end { width:38px;height:38px;border:1px solid var(--border);border-radius:50%;background:var(--surface-2);color:var(--text);font-size:18px;cursor:pointer; }
-#raoulWidget .raoul-voice-orb { width:190px;height:190px;position:relative;display:grid;place-items:center;margin:15px 0 24px; }
-#raoulWidget .raoul-voice-orb span { position:absolute;inset:0;border:1px solid rgba(37,106,89,.28);border-radius:50%;animation:raoulVoicePulse 2.8s ease-out infinite; }
-#raoulWidget .raoul-voice-orb span:nth-child(2){animation-delay:.9s}
-#raoulWidget .raoul-voice-orb span:nth-child(3){animation-delay:1.8s}
-#raoulWidget .raoul-voice-orb b { width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#256a59,#10332b);color:white;font-size:42px;box-shadow:0 14px 45px rgba(16,51,43,.28); }
-#raoulWidget .raoul-voice-experience[data-state="listening"] .raoul-voice-orb b { animation:raoulVoiceBreath 1.6s ease-in-out infinite; }
-#raoulWidget .raoul-voice-experience[data-state="speaking"] .raoul-voice-orb b { animation:raoulVoiceBreath .75s ease-in-out infinite; }
-#raoulWidget .raoul-voice-experience h3 { margin:0 0 5px; }
-#raoulWidget .raoul-voice-experience p { margin:0 0 24px; }
-#raoulWidget .raoul-voice-main { width:66px;height:66px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(16,51,43,.22);transition:transform .18s,background .18s; }
-#raoulWidget .raoul-voice-main:active { transform:scale(.94); }
-#raoulWidget .raoul-voice-main.is-recording { background:#c0472f;animation:raoulMicPulse 1.3s ease-in-out infinite; }
-#raoulWidget .raoul-voice-experience small { margin-top:15px;color:var(--text-soft);max-width:260px; }
-#raoulWidget .raoul-voice.is-recording { background:#c0472f!important;color:#fff!important;border-color:#c0472f!important;animation:raoulMicPulse 1.3s ease-in-out infinite; }
-#raoulWidget .raoul-composer { position:relative; }
-#raoulWidget .raoul-panel.raoul-voice-mode .raoul-voice-experience { border-radius:inherit; }
-@keyframes raoulVoicePulse { 0%{transform:scale(.72);opacity:.75} 100%{transform:scale(1.35);opacity:0} }
-@keyframes raoulVoiceBreath { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
-@keyframes raoulMicPulse { 0%,100%{box-shadow:0 0 0 0 rgba(192,71,47,.28)} 50%{box-shadow:0 0 0 9px rgba(192,71,47,0)} }
-@media(max-width:600px){
-  #raoulWidget .raoul-voice-experience { padding:18px; }
-  #raoulWidget .raoul-voice-orb { width:158px;height:158px;margin:8px 0 20px; }
-  #raoulWidget .raoul-voice-orb b { width:94px;height:94px;font-size:36px; }
-}
-
-
-/* Commandes vocales distinctes : conversation continue et dictée à insérer dans le champ. */
-#raoulWidget .raoul-composer > .raoul-voice-conversation,
-#raoulWidget .raoul-composer > .raoul-voice-dictation {
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  display: inline-grid;
-  place-items: center;
+/* ---------- Installation de SunuPermis comme application ---------- */
+.pwa-install-trigger[hidden] { display: none !important; }
+.pwa-install-trigger { white-space: nowrap; }
+.pwa-install-dialog {
+  width: min(92vw, 460px);
+  max-height: min(82vh, 620px);
   padding: 0;
-  border: 1px solid var(--border, #d9e2dc);
-  border-radius: 13px;
-  background: var(--surface-2, #eef3ef);
-  color: var(--primary, #10332b);
-  cursor: pointer;
-  transition: background .18s ease, color .18s ease, transform .18s ease;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 70px rgba(0,0,0,.28);
 }
-#raoulWidget .raoul-composer > .raoul-voice-conversation.is-active {
-  background: var(--primary, #10332b);
-  border-color: var(--primary, #10332b);
-  color: #fff;
-}
-#raoulWidget .raoul-composer > .raoul-voice-dictation.is-recording {
-  background: #c0472f !important;
-  border-color: #c0472f !important;
-  color: #fff !important;
-}
-#raoulWidget .raoul-composer > .raoul-voice-conversation:focus-visible,
-#raoulWidget .raoul-composer > .raoul-voice-dictation:focus-visible {
-  outline: 3px solid var(--focus-ring, #10332b);
-  outline-offset: 2px;
-}
+.pwa-install-dialog::backdrop { background: rgba(8, 24, 20, .62); backdrop-filter: blur(3px); }
+.pwa-install-dialog[open] { display: block; }
+.pwa-install-dialog__head { display:flex; align-items:center; gap:12px; padding:20px 22px; background:var(--primary-strong); color:#fff; }
+.pwa-install-dialog__head img { width:48px; height:48px; border-radius:12px; }
+.pwa-install-dialog__head h2 { margin:0; color:inherit; font-size:1.15rem; }
+.pwa-install-dialog__body { padding:22px; }
+.pwa-install-dialog__body p { margin-bottom:12px; }
+.pwa-install-dialog__body ol { padding-left:22px; margin:10px 0 18px; }
+.pwa-install-dialog__body li { margin:8px 0; }
+.pwa-install-dialog__actions { display:flex; justify-content:flex-end; gap:10px; padding:0 22px 20px; }
 @media (max-width: 600px) {
-  #raoulWidget .raoul-composer > .raoul-voice-conversation,
-  #raoulWidget .raoul-composer > .raoul-voice-dictation {
-    flex: 0 0 40px;
-    width: 40px;
-    height: 42px;
-  }
-}
-@media (max-width: 360px) {
-  #raoulWidget .raoul-composer > .raoul-voice-conversation,
-  #raoulWidget .raoul-composer > .raoul-voice-dictation {
-    flex-basis: 36px;
-    width: 36px;
-  }
+  .pwa-install-trigger { padding:8px 10px; font-size:.78rem; }
+  .pwa-install-dialog__body, .pwa-install-dialog__head { padding:16px; }
 }
