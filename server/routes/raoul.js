@@ -122,10 +122,66 @@ function createRoutes(repo) {
     });
   });
 
-  router.post('/voice/speak', (req, res) => {
-    return res.status(503).json({
-      erreur: 'La voix wolof de Raoul sera réactivée lorsqu’un service vocal adapté sera financé.'
-    });
+  router.post('/voice/speak', async (req, res) => {
+    const text = typeof (req.body || {}).text === 'string' ? req.body.text.trim() : '';
+    const language = (req.body || {}).language === 'wo' ? 'wo' : 'fr';
+    const voiceId = String(
+      language === 'wo'
+        ? process.env.ELEVENLABS_VOICE_ID_WO || ''
+        : process.env.ELEVENLABS_VOICE_ID_FR || ''
+    ).trim();
+    const apiKey = String(process.env.ELEVENLABS_API_KEY || '').trim();
+
+    if (!text) return res.status(400).json({ erreur: 'Le texte à lire est manquant.' });
+    if (text.length > 1800) return res.status(413).json({ erreur: 'Le texte à lire est trop long.' });
+    if (!apiKey || !voiceId) {
+      return res.status(503).json({
+        erreur: 'La voix de Raoul n’est pas encore configurée. Les identifiants ElevenLabs doivent être ajoutés côté serveur.'
+      });
+    }
+
+    try {
+      const response = await fetch(
+        'https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(voiceId) + '?output_format=mp3_44100_128',
+        {
+          method: 'POST',
+          headers: {
+            'xi-api-key': apiKey,
+            'Content-Type': 'application/json',
+            'Accept': 'audio/mpeg'
+          },
+          signal: AbortSignal.timeout(30000),
+          body: JSON.stringify({
+            text,
+            model_id: process.env.ELEVENLABS_TTS_MODEL || 'eleven_v4',
+            language_code: language
+          })
+        }
+      );
+
+      if (!response.ok) {
+        console.error('ElevenLabs TTS HTTP', response.status);
+        return res.status(response.status === 429 ? 429 : 502).json({
+          erreur: response.status === 429
+            ? 'La limite vocale est momentanément atteinte. Réessaie un peu plus tard.'
+            : 'ElevenLabs n’a pas pu générer la voix. Vérifie la configuration du service.'
+        });
+      }
+
+      const audio = Buffer.from(await response.arrayBuffer());
+      if (!audio.length) throw new Error('Audio ElevenLabs vide');
+      res.set({
+        'Content-Type': 'audio/mpeg',
+        'Content-Length': String(audio.length),
+        'Cache-Control': 'no-store'
+      });
+      return res.send(audio);
+    } catch (error) {
+      console.error('Erreur ElevenLabs TTS :', error.name || 'Erreur inconnue');
+      return res.status(502).json({
+        erreur: 'La génération vocale est momentanément indisponible. Réessaie dans quelques instants.'
+      });
+    }
   });
 
   /**
