@@ -201,7 +201,7 @@
       speaking = false;
       setStatus(error.message || "La lecture vocale a échoué.");
       setVoiceButton("Parler à Raoul", false);
-      if (mode === "conversation") {
+      if (recordingMode === "conversation") {
         updateVoiceExperience("error");
         conversationActive = false;
         setConversationButtonState();
@@ -336,8 +336,7 @@
       var response = await fetch("/api/raoul/voice/transcribe", {
         method: "POST",
         headers: {
-          "Content-Type": blob.type || "audio/webm",
-          "X-Raoul-Language": currentLanguage()
+          "Content-Type": blob.type || "audio/webm"
         },
         body: blob
       });
@@ -360,7 +359,13 @@
       }
       setStatus("J’ai compris : « " + transcript + " »");
       if (window.SunuPermisRaoul && typeof window.SunuPermisRaoul.send === "function") {
-        window.SunuPermisRaoul.send(transcript, { mode: "voice" });
+        // La langue renvoyée par Scribe décrit ce qui a réellement été parlé,
+        // contrairement à la langue de l’interface qui peut rester en français.
+        var transcriptLanguage = data.langue === "wo" || data.langue === "wol" ? "wo" : data.langue === "fr" || data.langue === "fra" ? "fr" : "";
+        window.SunuPermisRaoul.send(transcript, {
+          mode: "voice",
+          langue: transcriptLanguage || undefined
+        });
       } else {
         throw new Error("La discussion avec Raoul n’est pas encore prête.");
       }

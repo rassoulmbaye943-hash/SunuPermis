@@ -21,11 +21,13 @@ Configure ensuite les variables dans `.env` :
 - `GROQ_API_KEY` : facultative, nécessaire à l’assistant Raoul. Garde-la dans `.env` en local ou dans les variables d’environnement du serveur (par exemple Vercel), jamais dans le navigateur.
 - `GROQ_MODEL` : modèle Groq de Raoul; par défaut `openai/gpt-oss-20b`.
 - `GROQ_TIMEOUT` : délai maximal de l’appel Groq en millisecondes (20 000 par défaut).
+- `ELEVENLABS_API_KEY`, `ELEVENLABS_STT_MODEL`, `ELEVENLABS_TTS_MODEL`, `ELEVENLABS_VOICE_ID_FR` et `ELEVENLABS_VOICE_ID_WO` : configuration facultative de la transcription et de la voix de Raoul. Les identifiants restent côté serveur.
+- `RAOUL_STT_PRIMARY_LANGUAGE` : `wo` par défaut pour le public sénégalais, ou `fr`; l’autre langue est déclarée comme langue secondaire pour les phrases mixtes.
 - `CORS_ORIGINS` : domaines autorisés, séparés par des virgules.
 
 Ne publie jamais `.env`, une clé API ou les données contenues dans `server/data/`.
 
-Les fonctions vocales avancées sont temporairement en pause, dans l’attente d’un financement et du choix d’une solution d’hébergement adaptée. Le chat écrit de Raoul reste disponible. La lecture des réponses en français peut utiliser la voix native du navigateur lorsqu’elle est prise en charge.
+Si ElevenLabs est configuré, Raoul peut transcrire les messages vocaux et répondre avec une voix française ou wolof distincte. Sans cette configuration, le chat écrit reste disponible et la lecture française peut utiliser la voix native du navigateur lorsqu’elle est prise en charge. La qualité du wolof parlé dépend à la fois de Scribe, de la voix wolof configurée et d’une validation par un locuteur natif.
 
 Raoul utilise l’API Groq compatible OpenAI `https://api.groq.com/openai/v1/chat/completions`. Configure `GROQ_API_KEY` côté serveur avant de l’utiliser; le modèle par défaut est `openai/gpt-oss-20b`. Aucun appel externe n’est requis pour lancer les tests.
 Les anciennes variables `NVIDIA_API_KEY`, `NVIDIA_MODEL` et `GEMINI_API_KEY` ne sont plus utilisées par le serveur.
