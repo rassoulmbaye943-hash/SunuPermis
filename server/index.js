@@ -117,10 +117,22 @@ const allowedOrigins = Array.from(
   new Set(configuredOrigins.concat("https://sunupermis.vercel.app")),
 );
 
+// Autorise les déploiements Preview Vercel de CE projet uniquement.
+// Les autres domaines *.vercel.app restent bloqués.
+function isSunuPermisPreviewOrigin(origin) {
+  try {
+    const url = new URL(origin);
+    return url.protocol === "https:" &&
+      /^(?:sunupermis-[a-z0-9-]+-rassoulmbaye943-7610|sunupermis-git-[a-z0-9-]+-rassoulmbaye943-7610)\.vercel\.app$/i.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin))
+      if (!origin || allowedOrigins.includes(origin) || isSunuPermisPreviewOrigin(origin))
         return callback(null, true);
       return callback(
         new Error("Origine non autorisée par la politique CORS."),
