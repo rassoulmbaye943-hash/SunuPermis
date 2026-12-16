@@ -104,23 +104,38 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: chunk, language: "fr" })
       }).then(async function (response) {
-        if (!response.ok) {
-          var errorData = {};
-          try { errorData = await response.json(); } catch (error) {}
-          throw new Error(errorData.erreur || "La voix française est indisponible.");
-        }
+        if (!response.ok) throw new Error("Google Cloud TTS indisponible.");
         return response.blob();
       }).then(function (blob) {
         if (token !== speechToken) return;
         currentAudioUrl = URL.createObjectURL(blob);
         currentAudio = new Audio(currentAudioUrl);
-        return currentAudio.play().then(function () {
-          return new Promise(function (resolve, reject) {
-            currentAudio.addEventListener("ended", resolve, { once: true });
-            currentAudio.addEventListener("error", function () {
-              reject(new Error("La lecture audio a été interrompue."));
-            }, { once: true });
+        return new Promise(function (resolve, reject) {
+          currentAudio.addEventListener("ended", resolve, { once: true });
+          currentAudio.addEventListener("error", function () {
+            reject(new Error("La lecture audio a été interrompue."));
+          }, { once: true });
+          currentAudio.play().catch(reject);
+        });
+      }).catch(function () {
+        if (token !== speechToken) return;
+        if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) {
+          throw new Error("La voix française est momentanément indisponible.");
+        }
+        return new Promise(function (resolve, reject) {
+          var utterance = new SpeechSynthesisUtterance(chunk);
+          utterance.lang = "fr-FR";
+          utterance.rate = 0.96;
+          var voices = window.speechSynthesis.getVoices();
+          var frenchVoice = voices.find(function (voice) {
+            return /^fr(-|_)/i.test(voice.lang || "");
           });
+          if (frenchVoice) utterance.voice = frenchVoice;
+          utterance.onend = resolve;
+          utterance.onerror = function (event) {
+            reject(new Error(event.error === "canceled" ? "Lecture interrompue." : "La voix française du navigateur est indisponible."));
+          };
+          window.speechSynthesis.speak(utterance);
         });
       });
     }
