@@ -32,29 +32,26 @@
 
   function setVoiceButton(label, disabled) {
     var button = byId("raoulVoiceTalk");
-    if (!button) return;
-    button.setAttribute("aria-label", label);
-    button.setAttribute("title", label);
-    button.dataset.listening = recording ? "true" : "false";
-    button.classList.toggle("is-recording", recording);
-    button.disabled = Boolean(disabled);
-    button.setAttribute("aria-pressed", recording ? "true" : "false");
-    button.innerHTML = recording
-      ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
-      : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>';
-    var conversationButton = byId("raoulVoiceConversation");
-    if (conversationButton) {
-      conversationButton.classList.toggle("is-active", conversationActive);
-      conversationButton.setAttribute("aria-pressed", conversationActive ? "true" : "false");
-      conversationButton.setAttribute("aria-label", conversationActive ? "Terminer la conversation vocale" : "Démarrer une conversation vocale avec Raoul");
-      conversationButton.title = conversationActive ? "Terminer la conversation vocale" : "Conversation vocale";
+    var dictating = recording && recordingMode === "dictation";
+    var conversing = recording && recordingMode === "conversation";
+    var micIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>';
+    var stopIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+    if (button) {
+      button.setAttribute("aria-label", dictating ? "Arrêter la dictée vocale" : "Dicter un message");
+      button.setAttribute("title", dictating ? "Arrêter la dictée vocale" : "Dicter un message");
+      button.dataset.listening = dictating ? "true" : "false";
+      button.classList.toggle("is-recording", dictating);
+      button.disabled = Boolean(disabled);
+      button.setAttribute("aria-pressed", dictating ? "true" : "false");
+      button.innerHTML = dictating ? stopIcon : micIcon;
     }
     var voiceMic = byId("raoulVoiceMic");
     if (voiceMic) {
-      voiceMic.classList.toggle("is-recording", recording);
-      voiceMic.setAttribute("aria-label", recording ? "Terminer et envoyer mon message vocal" : "Parler");
-      voiceMic.innerHTML = button.innerHTML;
+      voiceMic.classList.toggle("is-recording", conversing);
+      voiceMic.setAttribute("aria-label", conversing ? "Terminer et envoyer mon message vocal" : "Parler");
+      voiceMic.innerHTML = conversing ? stopIcon : micIcon;
     }
+    setConversationButtonState();
   }
 
   function currentLanguage() {
