@@ -3655,8 +3655,10 @@ main > .section-tight.section-alt .btn-outline {
 /* Le menu mobile fermé ne doit plus dépasser à droite de l'écran
    (l'ancien décalage horizontal créait un défilement latéral). */
 @media (max-width: 920px) {
+  /* Conserve le léger décalage horizontal du panneau tout en ajoutant
+     son animation verticale à la fermeture. */
   .main-nav {
-    transform: translateY(-8px);
+    transform: translate(18px, -8px);
   }
   .main-nav.open {
     transform: none;
@@ -5867,21 +5869,7 @@ td.adm-empty {
 #signModalContent .sign-memory-grid > div p {
   margin-bottom: 0;
 }
-@media (max-width: 600px) {
-  #signModalContent .sign-memory-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 10px;
-    overflow-x: auto;
-    padding: 2px 2px 10px;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-  }
-  #signModalContent .sign-memory-grid > div {
-    flex: 0 0 min(78%, 230px);
-    scroll-snap-align: start;
-  }
-}
+/* L'affichage vertical des fiches est défini plus bas pour toutes les tailles d'écran. */
 
 
 /* Fiches pédagogiques : étapes présentées comme une liste verticale lisible */
