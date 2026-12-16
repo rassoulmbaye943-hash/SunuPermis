@@ -3,6 +3,19 @@
 const { Pool } = require('pg');
 const { createId, mergeProgressObjects } = require('./repository');
 
+function normalizeConnectionString(connectionString) {
+  try {
+    const url = new URL(connectionString);
+    const sslmode = url.searchParams.get('sslmode');
+    if (sslmode && ['prefer', 'require', 'verify-ca'].includes(sslmode.toLowerCase())) {
+      url.searchParams.set('sslmode', 'verify-full');
+    }
+    return url.toString();
+  } catch {
+    return connectionString;
+  }
+}
+
 function mapUser(row) {
   if (!row) return null;
   return {
@@ -46,7 +59,7 @@ class PostgresRepository {
   constructor(connectionString) {
     if (!connectionString) throw new Error('DATABASE_URL est requis pour le repository Postgres.');
     this.pool = new Pool({
-      connectionString,
+      connectionString: normalizeConnectionString(connectionString),
       max: process.env.VERCEL ? 1 : 4,
       idleTimeoutMillis: 10000,
       connectionTimeoutMillis: 10000,
@@ -373,4 +386,4 @@ class PostgresRepository {
   }
 }
 
-module.exports = { PostgresRepository };
+module.exports = { PostgresRepository, normalizeConnectionString };
