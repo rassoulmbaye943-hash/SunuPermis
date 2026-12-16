@@ -336,8 +336,7 @@
       var response = await fetch("/api/raoul/voice/transcribe", {
         method: "POST",
         headers: {
-          "Content-Type": blob.type || "audio/webm",
-          "X-Raoul-Language": currentLanguage()
+          "Content-Type": blob.type || "audio/webm"
         },
         body: blob
       });
