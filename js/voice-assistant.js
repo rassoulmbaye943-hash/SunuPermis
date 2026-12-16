@@ -322,8 +322,12 @@
   async function transcribeRecording(blob, mode) {
     if (!blob || blob.size < 1200) {
       setStatus("Je n’ai pas entendu de message. Réessaie en parlant un peu plus longtemps.");
-      if (recordingMode === "conversation" && conversationActive) window.setTimeout(function () { beginRecording("conversation"); }, 500);
+      if (mode === "conversation" && conversationActive) window.setTimeout(function () { beginRecording("conversation"); }, 500);
       recordingMode = null;
+      if (mode === "dictation") {
+        dictationProcessing = false;
+        setVoiceButton("Dicter un message", false);
+      }
       return;
     }
     setStatus("Je transcris ton message…");
@@ -378,7 +382,7 @@
   function stopRecordingAndTranscribe() {
     if (!recording || !mediaRecorder) return;
     recording = false;
-    setStatus("Je termine et j’envoie ton message…");
+    setStatus(recordingMode === "dictation" ? "Je termine la dictée…" : "Je termine et j’envoie ton message…");
     updateVoiceExperience("processing");
     setVoiceButton(recordingMode === "dictation" ? "Arrêter la dictée vocale" : "Terminer et envoyer mon message vocal", false);
     try {
