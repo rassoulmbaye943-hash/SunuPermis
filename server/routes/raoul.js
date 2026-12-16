@@ -106,11 +106,11 @@ function createRoutes(repo) {
     const texte = String(message || '').toLocaleLowerCase('fr')
       .normalize('NFC')
       .replace(/[’']/g, ' ')
-      .replace(/[.,!?;:()[\\]{}]/g, ' ');
+      .replace(/[.,!?;:(){}]/g, ' ');
     // Marqueurs distinctifs du wolof courant à Dakar. On évite les mots
     // trop ambigus ("sa", "am", "wa", "ci") qui déclenchaient de faux positifs.
     // La détection choisit la langue de réponse ; elle ne filtre aucun message.
-    const marqueursWolof = /\\b(?:naka(?: nga)?|nanga|mangi|maa ngi|maangi|waaw|deedeet|déedéet|déet|jàmm|jamm|rekk|bëgg(?:uma|oon)?|begg(?:uma|oon)?|xamuma|xamoo|xam nga|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|seen|lii|loolu|mooy|yow|yoon|jëfandikoo|jefandikoo|bokk|jëkk|lan nga|lu tax|wala|amul|ñëw|baal ma|jërejëf|jerejef|suba|démb|demb|tay|waxtu|ndank|nekk|xanaa|bëgguma|begguma|man naa|mën naa|men naa|sañ naa|sunu|ci kanam|ba beneen|alxames|altine|dibéer|dibéeru)\\b/giu;
+    const marqueursWolof = /\b(?:naka(?: nga)?|nanga|mangi|maa ngi|maangi|waaw|deedeet|déedéet|déet|jàmm|jamm|rekk|bëgg(?:uma|oon)?|begg(?:uma|oon)?|xamuma|xamoo|xam nga|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|seen|lii|loolu|mooy|yow|yoon|jëfandikoo|jefandikoo|bokk|jëkk|lan nga|lan laa|lan|laa war|lañuy|lañu|lu tax|wala|amul|ñëw|baal ma|jërejëf|jerejef|suba|démb|demb|tay|waxtu|ndank|nekk|xanaa|bëgguma|begguma|man naa|mën naa|men naa|sañ naa|sunu|ci kanam|ba beneen|alxames|altine|dibéer|dibéeru)\b/giu;
     const correspondances = texte.match(marqueursWolof) || [];
     return correspondances.length > 0 ? 'wo' : 'fr';
   }
