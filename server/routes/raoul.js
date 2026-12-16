@@ -160,7 +160,6 @@ function createRoutes(repo) {
       );
 
       if (!response.ok) {
-        const providerMessage = await response.text().catch(() => '');
         console.error('ElevenLabs TTS HTTP', response.status);
         return res.status(response.status === 429 ? 429 : 502).json({
           erreur: response.status === 429
