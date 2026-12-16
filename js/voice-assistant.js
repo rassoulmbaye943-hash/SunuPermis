@@ -245,6 +245,40 @@
     speakText(parts.join(" "), "Lecture de la fiche", currentLanguage());
   }
 
+  function readPageAloud() {
+    var main = document.querySelector("main");
+    if (!main) main = document.querySelector("#main-content, .page-content, .container");
+    if (!main) return;
+    var text = cloneReadable(main);
+    if (!text) {
+      setStatus("Aucun texte à lire sur cette page.");
+      return;
+    }
+    speakText(text, "Lecture de la page", currentLanguage());
+  }
+
+  function decoratePage() {
+    var main = document.querySelector("main");
+    if (!main || main.querySelector(".sp-page-voice")) return;
+    var heading = main.querySelector("h1");
+    if (!heading) return;
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "sp-voice-inline sp-page-voice";
+    button.setAttribute("aria-label", "Écouter le contenu de cette page");
+    button.innerHTML = '<span aria-hidden="true">◖</span> Écouter cette page';
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (speaking) {
+        stopPlayback();
+        setStatus("Lecture interrompue.");
+        return;
+      }
+      readPageAloud();
+    });
+    heading.insertAdjacentElement("afterend", button);
+  }
+
   function decoratePanel() {
     var target = byId("signModalContent");
     if (!target || target.querySelector(".sp-voice-inline")) return;
@@ -568,14 +602,16 @@
 
   function boot() {
     decoratePanel();
-    setVoiceButton("Dicter un message", false);
-    setConversationButtonState();
+    decoratePage();
+    setVoiceButton("Parler à Raoul", false);
   }
 
   window.SunuPermisVoice = {
     speak: speakText,
     stop: stopPlayback,
     readPanel: function () { readPanelAloud(byId("signModalContent")); },
+    readElement: function (element) { if (element) speakText(cloneReadable(element), "Lecture du contenu", currentLanguage()); },
+    readPage: readPageAloud,
     listenToRaoul: startVoiceConversation,
     dictateToRaoul: startDictation,
     supported: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition),
