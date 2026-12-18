@@ -300,7 +300,12 @@ class PostgresRepository {
         `SELECT e.id, e.school_id, e.status, e.amount_xof,
                 e.platform_commission_bps, e.platform_commission_xof,
                 e.school_share_xof, e.paid_at, e.reviewed_at,
-                s.payload->>'nom' AS school_name
+                s.payload->>'nom' AS school_name,
+                EXISTS (
+                  SELECT 1
+                  FROM sp_payment_transactions t
+                  WHERE t.enrollment_id = e.id AND t.status = 'successful'
+                ) AS payment_confirmed
          FROM sp_enrollments e
          JOIN sp_auto_ecoles s ON s.id = e.school_id
          WHERE e.user_id = $1
@@ -329,7 +334,7 @@ class PostgresRepository {
       return { fullAccess: false, enrollment: null };
     }
     return {
-      fullAccess: row.status === "approved",
+      fullAccess: row.status === "approved" && Boolean(row.paid_at) && row.payment_confirmed === true,
       enrollment: {
         id: row.id,
         schoolId: row.school_id,
