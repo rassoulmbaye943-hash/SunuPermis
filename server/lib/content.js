@@ -166,7 +166,7 @@ function enrichPanneaux(panneaux) {
 }
 
 function loadContent(dataDir) {
-  const directory = dataDir || path.resolve(__dirname, '..', '..', 'js');
+  const directory = dataDir || path.resolve(__dirname, '..', '..', 'server', 'data', 'content');
   const code = DATA_FILES.map(function(file) {
     return fs.readFileSync(path.join(directory, file), 'utf8');
   }).join('\n');
