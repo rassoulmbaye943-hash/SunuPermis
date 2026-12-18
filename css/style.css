@@ -5969,6 +5969,10 @@ td.adm-empty {
   border-radius: 0 0 15px 15px;
 }
 #raoulWidget .raoul-voice-experience[hidden] { display: none !important; }
+#raoulWidget .raoul-panel.raoul-voice-mode .raoul-messages,
+#raoulWidget .raoul-panel.raoul-voice-mode .raoul-typing,
+#raoulWidget .raoul-panel.raoul-voice-mode .raoul-composer { display: none !important; }
+#raoulWidget .raoul-panel.raoul-voice-mode .raoul-voice-experience { display: flex; }
 #raoulWidget .raoul-voice-top {
   position: absolute; top: 14px; left: 18px; right: 18px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
