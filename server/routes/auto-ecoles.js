@@ -426,6 +426,70 @@ function createRoutes(repo, authLimiter) {
     }
   });
 
+  // Inscriptions payées en attente de décision par cette auto-école.
+  // L'identifiant de l'école provient exclusivement du JWT, jamais du client.
+  router.get("/enrollments", requireSchool, async (req, res) => {
+    if (req.autoEcole.status !== "verifiee") {
+      return res.status(403).json({ erreur: "Ton auto-école doit être vérifiée pour gérer les inscriptions." });
+    }
+    if (typeof repo.listSchoolEnrollments !== "function") {
+      return res.status(503).json({ erreur: "La gestion des inscriptions n'est pas encore disponible." });
+    }
+    try {
+      const inscriptions = await repo.listSchoolEnrollments(req.autoEcole.id);
+      res.set("Cache-Control", "no-store");
+      return res.json({ inscriptions });
+    } catch (error) {
+      console.error("Lecture des inscriptions de l'auto-école impossible :", error.message);
+      return res.status(503).json({ erreur: "Les inscriptions sont temporairement indisponibles." });
+    }
+  });
+
+  // L'école ne peut décider que pour ses propres inscriptions dont le paiement
+  // a été confirmé par le serveur. Un refus déclenche un remboursement à traiter.
+  router.patch("/enrollments/:id", requireSchool, async (req, res) => {
+    if (req.autoEcole.status !== "verifiee") {
+      return res.status(403).json({ erreur: "Ton auto-école doit être vérifiée pour gérer les inscriptions." });
+    }
+    const decision = req.body && req.body.decision;
+    if (!["approved", "rejected"].includes(decision)) {
+      return res.status(400).json({ erreur: "Décision invalide. Choisis approved ou rejected." });
+    }
+    let reason = null;
+    if (decision === "rejected") {
+      reason = typeof req.body.reason === "string" ? req.body.reason.trim().slice(0, 500) : "";
+      if (reason.length < 5) {
+        return res.status(400).json({ erreur: "Indique un motif de refus d'au moins 5 caractères." });
+      }
+    }
+    if (typeof repo.reviewSchoolEnrollment !== "function") {
+      return res.status(503).json({ erreur: "La validation des inscriptions n'est pas encore disponible." });
+    }
+    try {
+      const inscription = await repo.reviewSchoolEnrollment(
+        req.autoEcole.id,
+        req.params.id,
+        decision,
+        reason
+      );
+      if (!inscription) {
+        return res.status(409).json({
+          erreur: "Cette inscription est introuvable, ne dépend pas de ton auto-école ou n'est pas en attente de validation."
+        });
+      }
+      res.set("Cache-Control", "no-store");
+      return res.json({
+        inscription,
+        message: decision === "approved"
+          ? "Inscription validée. Les contenus réservés peuvent maintenant être débloqués."
+          : "Inscription refusée. Un remboursement doit maintenant être traité et confirmé par le prestataire."
+      });
+    } catch (error) {
+      console.error("Décision sur une inscription impossible :", error.message);
+      return res.status(503).json({ erreur: "Impossible d'enregistrer cette décision pour le moment." });
+    }
+  });
+
   router.get("/:id/logo", async (req, res) => {
     try {
       const school = await repo.findAutoEcoleById(req.params.id);
