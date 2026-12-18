@@ -20,7 +20,7 @@ SunuPermis ne vend pas d'abonnement premium. La navigation générale du site re
 4. Le serveur enregistre la demande sans initier de transaction ni débiter de moyen de paiement.
 5. Aucun paiement n'est confirmé pendant la période de suspension.
 6. Le dossier reste en attente du futur processus de paiement et de validation.
-7. Le responsable accepte ou refuse le dossier. L'acceptation débloque les contenus réservés.
+7. Le responsable accepte ou refuse le dossier. L'acceptation seule ne débloque pas les contenus : l'accès complet exige également un paiement confirmé côté serveur. Pendant la suspension actuelle, aucun dossier ne peut satisfaire cette condition de paiement.
 8. Un refus déclenche une procédure de remboursement à suivre et à tracer ; il ne doit pas être présenté comme remboursé tant que le prestataire ne l'a pas confirmé.
 
 ### Commission
@@ -63,15 +63,13 @@ Les règles commerciales restent inchangées : 5 % du montant brut pour SunuPerm
 
 ### Auto-école
 - Modifier sa fiche et son tarif, sous réserve des règles de validation SunuPermis.
-- Gérer son profil de règlement.
-- Voir les paiements, la commission, sa part et les inscriptions.
+- Consulter ses inscriptions et leurs statuts. La gestion des règlements, paiements et commissions restera inactive tant que PayDunya n'est pas opérationnel.
 - Accepter/refuser une inscription avec motif.
 - Voir la progression des apprenants inscrits (quiz, examens, cours), sans accéder aux données privées inutiles.
 
 ### Administration SunuPermis
 - Vérifier les auto-écoles et leurs justificatifs.
-- Activer/désactiver les comptes de règlement.
-- Consulter les transactions, remboursements, commissions et litiges.
+- Consulter les dossiers et préparer les contrôles administratifs. Les fonctions de règlement, transactions, remboursements et commissions resteront inactives pendant la suspension.
 - Suspendre une école et gérer les contenus gratuits/limites.
 - Auditer chaque événement de paiement et chaque décision d'inscription.
 
@@ -94,4 +92,4 @@ Les règles commerciales restent inchangées : 5 % du montant brut pour SunuPerm
 
 ## Mise en production — blocages externes
 
-La mise en service réelle nécessite que le propriétaire de SunuPermis ouvre/valide le compte marchand Flutterwave, fournisse les clés de test via les variables Vercel, puis fasse valider le modèle de marketplace et les règlements directs aux comptes bancaires des auto-écoles. Aucun secret ne doit être envoyé dans une conversation ou commité dans Git.
+La mise en service réelle nécessite la réouverture des inscriptions marchands PayDunya, la validation du compte SunuPermis, la confirmation écrite du mécanisme de redistribution 5 % / 95 %, puis une intégration et des tests dédiés. Jusqu'à ces validations, aucun paiement, webhook, décaissement ni secret de paiement ne doit être activé. Aucun secret ne doit être envoyé dans une conversation ou commité dans Git.
