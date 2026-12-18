@@ -40,9 +40,11 @@ SunuPermis ne vend pas d'abonnement premium. La navigation générale du site re
 - **Le paiement en ligne n'est pas encore activé** : aucune transaction n'est débitée, aucun webhook/IPN n'est traité et aucun contenu réservé n'est débloqué par un simple retour de paiement.
 - Les tarifs textuels, les fourchettes et les tarifs non chiffrés ne peuvent pas démarrer une inscription en ligne ; l'école doit d'abord renseigner un montant unique.
 
-## Prestataire retenu : PayDunya
+## Paiements suspendus — PayDunya en attente de réouverture des inscriptions
 
-PayDunya est le prestataire retenu pour SunuPermis, en remplacement de Flutterwave. L'intégration visée utilise l'API **Paiement et Redirection (PAR / Checkout Invoice)** pour envoyer l'apprenant vers la page de paiement hébergée par PayDunya. Cette option laisse le choix des moyens de paiement disponibles sur la page PayDunya.
+**Décision actuelle : aucun paiement en ligne ne doit être activé.** Les inscriptions marchands PayDunya sont temporairement fermées. L'intégration est donc mise en pause jusqu'à leur réouverture et à la validation du compte marchand SunuPermis. PayDunya reste le prestataire envisagé en priorité, en remplacement de Flutterwave, mais il n'est pas considéré comme opérationnel ni disponible à ce stade.
+
+La préparation documentaire décrit à titre prévisionnel l'API **Paiement et Redirection (PAR / Checkout Invoice)**. Elle ne constitue pas une intégration active et ne doit déclencher aucun encaissement, aucune redirection de paiement ni aucun transfert.
 
 La documentation PayDunya décrit séparément :
 - PAR / Checkout Invoice : création d'une facture et redirection du client vers la page de paiement.
@@ -63,10 +65,11 @@ La documentation PayDunya décrit séparément :
 - Les remboursements et les redistributions feront l'objet d'états séparés et d'un rapprochement avant clôture.
 - Les clés d'API resteront dans les variables d'environnement Vercel, jamais dans Git, la base de données ou le navigateur. Aucune variable Vercel ne sera ajoutée ou modifiée avant validation des noms exacts et accord de l'utilisateur.
 
-### Configuration requise après création du compte
+### Conditions de reprise après réouverture des inscriptions
 
-1. Compte PayDunya Business activé.
-2. Application API créée en **mode TEST**.
+1. Confirmation officielle de la réouverture des inscriptions marchands PayDunya.
+2. Compte marchand SunuPermis accepté et activé par PayDunya.
+3. Application API créée en **mode TEST**.
 3. Clés de test disponibles dans le tableau de bord (ne jamais les transmettre dans le chat).
 4. Fonction PER explicitement activée si PayDunya autorise le modèle de redistribution pour le compte.
 5. Informations sur les comptes bénéficiaires et exigences de vérification des auto-écoles confirmées par PayDunya.
@@ -114,4 +117,4 @@ La documentation PayDunya décrit séparément :
 
 ## Mise en production — blocages externes
 
-La mise en service réelle attend l'activation du compte marchand PayDunya, la validation écrite du parcours PER et des comptes bénéficiaires, la confirmation des frais et des remboursements, puis la réussite des tests sandbox et des contrôles de sécurité. Aucun paiement réel ne sera activé pendant la préparation. Aucun secret ne doit être envoyé dans une conversation ou commité dans Git.
+La reprise de l'intégration est suspendue jusqu'à la réouverture des inscriptions marchands PayDunya. D'ici là, aucun prestataire de paiement n'est configuré, aucun paiement réel ou sandbox n'est lancé, aucune clé de paiement n'est requise et aucune transaction ne doit être débitée. Après réouverture, il faudra obtenir l'accord de PayDunya sur le modèle marketplace et PER, confirmer les frais et remboursements, puis réussir les tests sandbox et les contrôles de sécurité avant toute activation. Aucun secret ne doit être envoyé dans une conversation ou commité dans Git.
