@@ -55,7 +55,10 @@
       if (name === 'examens') window.QUIZ_BANK = list;
       return list;
     });
-  })).catch(function (error) {
+  })).then(function (loaded) {
+    window.dispatchEvent(new Event('sp:content-ready'));
+    return loaded;
+  }).catch(function (error) {
     console.error('[SunuPermis] Chargement pédagogique impossible :', error);
     showAccessError(error.message || 'Connecte-toi pour accéder aux contenus pédagogiques.');
     throw error;
