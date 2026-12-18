@@ -31,9 +31,18 @@ SunuPermis ne vend pas d'abonnement premium. La navigation générale du site re
 - La commission et la part de l'auto-école sont enregistrées en XOF au moment de la création de la transaction ; elles ne doivent pas être recalculées avec un taux qui aurait changé ultérieurement.
 - Les frais du prestataire doivent être affichés et leur prise en charge définie dans le contrat marchand. Le modèle visé est que la commission de 5 % reste calculée sur le brut, sans diminuer les 95 % de l'école.
 
+## État d'implémentation actuel
+
+- La page des offres propose maintenant un formulaire de demande d'inscription pour un apprenant connecté.
+- Le serveur vérifie le compte apprenant, l'auto-école publiée, la catégorie proposée et un tarif composé d'un montant XOF unique et explicite.
+- La demande est enregistrée en `pending_payment`. Le serveur calcule les montants 5 % / 95 % à partir du tarif enregistré, sans faire confiance au navigateur.
+- Une demande existante active pour le même apprenant et la même école est réutilisée afin d'éviter les doublons.
+- **Le paiement en ligne n'est pas encore activé** : aucune transaction n'est débitée, aucun webhook n'est traité et aucun contenu réservé n'est débloqué à cette étape.
+- Les tarifs textuels, les fourchettes et les tarifs non chiffrés ne peuvent pas démarrer une inscription en ligne ; l'école doit d'abord renseigner un montant unique.
+
 ## Prestataire de paiement envisagé
 
-**Flutterwave** est le candidat technique prioritaire à valider : sa documentation décrit les paiements Wave et Orange Money au Sénégal (XOF), les transferts et les split payments vers des sous-comptes bancaires. Le compte marchand doit être approuvé et l'éligibilité marketplace/split pour le Sénégal confirmée avant toute transaction réelle.
+**Flutterwave** est le candidat technique prioritaire à valider : sa documentation liste Wave et Orange Money pour les paiements Mobile Money au Sénégal (XOF) et décrit les split payments vers des sous-comptes. Toutefois, la documentation de split payments cite explicitement Checkout, Inline, HTML Checkout et les paiements carte ; elle ne confirme pas explicitement le split automatique sur le flux Mobile Money Sénégal. Le compte marchand, les méthodes de paiement et le partage 5/95 doivent donc être confirmés par Flutterwave avant toute transaction réelle.
 
 - Chaque auto-école doit être vérifiée avant l'activation de son sous-compte de règlement.
 - Le serveur doit créer/associer le sous-compte du bénéficiaire et configurer la commission de plateforme à 5 %.
