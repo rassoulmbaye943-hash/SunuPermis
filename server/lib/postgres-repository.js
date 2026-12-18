@@ -322,7 +322,7 @@ class PostgresRepository {
       // accorder un accès complet tant que la table d'inscriptions n'existe pas.
       if (error && error.code === '42P01') {
         if (!this._missingEnrollmentTableWarned) {
-          console.warn('Table sp_enrollments absente : accès complet désactivé jusqu’à la migration marketplace.');
+          console.warn('Schéma marketplace incomplet : accès complet désactivé jusqu’à la migration des tables de paiement et d’inscription.');
           this._missingEnrollmentTableWarned = true;
         }
         return { fullAccess: false, enrollment: null };
