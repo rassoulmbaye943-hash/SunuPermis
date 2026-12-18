@@ -2,7 +2,7 @@
 
 const { authUser } = require('../middleware/auth-user');
 
-const FREE_LIMITS = Object.freeze({ questions: 5, panneaux: 10, videos: 3 });
+const FREE_LIMITS = Object.freeze({ questions: 5, panneaux: 10, videos: 3, examens: 0 });
 
 function contentAccess(repo, resource) {
   if (!Object.prototype.hasOwnProperty.call(FREE_LIMITS, resource)) {
@@ -28,6 +28,10 @@ function contentAccess(repo, resource) {
 
         const entitlements = await repo.getUserEntitlements(req.user.id);
         const fullAccess = Boolean(entitlements && entitlements.fullAccess === true);
+        if (!fullAccess && resource === 'examens') {
+          return res.status(403).json({ erreur: 'Les examens blancs sont réservés aux apprenants ayant un accès complet.' });
+        }
+
         req.contentAccess = {
           fullAccess,
           limit: fullAccess ? Infinity : FREE_LIMITS[resource],
