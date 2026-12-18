@@ -59,10 +59,10 @@
 <script>
 SPContent.ready.then(function () {
 
-function startExam(id, size){
+window.startExam = function startExam(id, size){
   document.getElementById('examPicker').style.display = 'none';
   SPExam.buildExam(id, size || 20);
-}
+};
 
 }).catch(function () {});
 </script>
