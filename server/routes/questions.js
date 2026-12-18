@@ -1,23 +1,14 @@
 'use strict';
 
-/**
- * Routes de consultation des questions pédagogiques.
- *
- * GET /api/questions?theme=&limit=&random=1
- *
- * Les questions proviennent de js/data.js (source unique de vérité partagée
- * avec le frontend), complétées par les questions personnalisées du repository
- * local JSON ou PostgreSQL selon l’environnement.
- */
 const express = require('express');
-const { loadContent } = require('../lib/content');
 const path = require('path');
+const { loadContent } = require('../lib/content');
+const { contentAccess, applyContentLimit } = require('../lib/content-access');
 
 function createRoutes(repo) {
   const router = express.Router();
   const ROOT = path.resolve(__dirname, '..', '..');
   const content = loadContent(path.join(ROOT, 'js'));
-
   const bankQuestions = content.QUIZ_BANK.map((q, i) =>
     Object.assign({ id: 'b' + (i + 1), custom: false }, q)
   );
@@ -27,14 +18,13 @@ function createRoutes(repo) {
     return bankQuestions.concat(customQuestions.map((q) => Object.assign({ custom: true }, q)));
   }
 
-  /* GET /api/questions */
-  router.get('/', async (req, res) => {
+  router.get('/', contentAccess(repo, 'questions'), async (req, res) => {
     try {
+      // Le quota est appliqué AVANT les filtres pour empêcher la recherche
+      // par thème de contourner la limite gratuite.
+      let list = applyContentLimit(await allQuestions(), req.contentAccess);
       const theme = req.query.theme;
-      let list = (await allQuestions()).filter((q) =>
-        !theme || theme === 'tous' || q.theme === theme
-      );
-      const total = list.length;
+      list = list.filter((q) => !theme || theme === 'tous' || q.theme === theme);
 
       if (req.query.random === '1') {
         list = list.slice();
@@ -44,11 +34,19 @@ function createRoutes(repo) {
         }
       }
 
-      const limit = Number.parseInt(req.query.limit, 10);
-      if (limit > 0) list = list.slice(0, Math.min(limit, 200));
+      const requested = Number.parseInt(req.query.limit, 10);
+      const max = req.contentAccess.fullAccess ? 200 : req.contentAccess.limit;
+      if (requested > 0) list = list.slice(0, Math.min(requested, max));
+      else list = list.slice(0, max);
 
-      return res.status(200).json({ count: list.length, total, results: list });
+      return res.status(200).json({
+        count: list.length,
+        total: req.contentAccess.fullAccess ? list.length : list.length,
+        access: { fullAccess: req.contentAccess.fullAccess, limit: req.contentAccess.fullAccess ? null : req.contentAccess.limit },
+        results: list
+      });
     } catch (err) {
+      console.error('Lecture des questions impossible :', err.message);
       return res.status(500).json({ erreur: 'Erreur lors de la lecture des questions.' });
     }
   });
