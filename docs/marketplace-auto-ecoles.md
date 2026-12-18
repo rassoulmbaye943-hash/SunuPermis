@@ -25,18 +25,18 @@ SunuPermis ne vend pas d'abonnement premium. La navigation générale du site re
 
 ### Commission
 
-- Commission SunuPermis : **10 % du montant brut payé**, calculée avant les frais du prestataire.
-- Part brute de l'auto-école : **90 % du montant payé**.
-- Exemple pour 100 000 FCFA : 10 000 FCFA pour SunuPermis et 90 000 FCFA pour l'auto-école, avant frais de traitement.
+- Commission SunuPermis : **5 % du montant brut payé**, calculée avant les frais du prestataire.
+- Part brute de l'auto-école : **95 % du montant payé**.
+- Exemple pour 100 000 FCFA : 5 000 FCFA pour SunuPermis et 95 000 FCFA pour l'auto-école, avant frais de traitement.
 - La commission et la part de l'auto-école sont enregistrées en XOF au moment de la création de la transaction ; elles ne doivent pas être recalculées avec un taux qui aurait changé ultérieurement.
-- Les frais du prestataire doivent être affichés et leur prise en charge définie dans le contrat marchand. Le modèle visé est que la commission de 10 % reste calculée sur le brut, sans diminuer les 90 % de l'école.
+- Les frais du prestataire doivent être affichés et leur prise en charge définie dans le contrat marchand. Le modèle visé est que la commission de 5 % reste calculée sur le brut, sans diminuer les 95 % de l'école.
 
 ## Prestataire de paiement envisagé
 
 **Flutterwave** est le candidat technique prioritaire à valider : sa documentation décrit les paiements Wave et Orange Money au Sénégal (XOF), les transferts et les split payments vers des sous-comptes bancaires. Le compte marchand doit être approuvé et l'éligibilité marketplace/split pour le Sénégal confirmée avant toute transaction réelle.
 
 - Chaque auto-école doit être vérifiée avant l'activation de son sous-compte de règlement.
-- Le serveur doit créer/associer le sous-compte du bénéficiaire et configurer la commission de plateforme à 10 %.
+- Le serveur doit créer/associer le sous-compte du bénéficiaire et configurer la commission de plateforme à 5 %.
 - Les identifiants secrets Flutterwave restent uniquement dans les variables d'environnement Vercel.
 - La base ne conserve que l'identifiant du sous-compte du prestataire, jamais les identifiants bancaires complets ni les clés API.
 - Les paiements restent en mode test jusqu'à validation du compte marchand, des règlements bancaires, des remboursements, des frais et des webhooks.
