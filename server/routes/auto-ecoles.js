@@ -5,6 +5,7 @@ const express = require("express");
 const path = require("path");
 const authService = require("../lib/auth-service");
 const { authAutoEcole } = require("../middleware/auth-auto-ecole");
+const { authUser } = require("../middleware/auth-user");
 
 const REGIONS = [
   ["dakar", "Dakar"],
@@ -285,9 +286,19 @@ function adminSchool(school) {
   return result;
 }
 
+function parseTariffXof(value) {
+  if (typeof value !== "string") return null;
+  const normalized = value.trim();
+  // Le tarif doit être un montant unique et explicite, sans fourchette ni texte commercial.
+  if (!/^(?:\d{1,3}(?:[ .]\d{3})+|\d+)\s*(?:FCFA|XOF)?$/i.test(normalized)) return null;
+  const amount = Number(normalized.replace(/[^0-9]/g, ""));
+  return Number.isSafeInteger(amount) && amount >= 100 ? amount : null;
+}
+
 function createRoutes(repo, authLimiter) {
   const router = express.Router();
   const requireSchool = authAutoEcole(repo);
+  const requireLearner = authUser(repo);
   const {
     hashPassword,
     verifyPassword,
@@ -487,6 +498,57 @@ function createRoutes(repo, authLimiter) {
     } catch (error) {
       console.error("Décision sur une inscription impossible :", error.message);
       return res.status(503).json({ erreur: "Impossible d'enregistrer cette décision pour le moment." });
+    }
+  });
+
+  // Création d'une demande d'inscription. Aucun accès premium n'est accordé ici :
+  // le paiement devra être confirmé par le webhook avant validation par l'école.
+  router.post("/:id/enrollments", requireLearner, async (req, res) => {
+    if (req.user.role !== "user") {
+      return res.status(403).json({ erreur: "Seul un compte apprenant peut demander une inscription." });
+    }
+    if (typeof repo.createEnrollmentRequest !== "function") {
+      return res.status(503).json({ erreur: "Les inscriptions en ligne ne sont pas encore activées sur cet environnement." });
+    }
+    try {
+      const school = await repo.findAutoEcoleById(req.params.id);
+      if (!school || school.status !== "verifiee") {
+        return res.status(404).json({ erreur: "Cette auto-école n'est pas disponible." });
+      }
+      const amountXof = parseTariffXof(school.tarif);
+      if (!amountXof) {
+        return res.status(409).json({
+          erreur: "Le tarif de cette auto-école doit être un montant unique en FCFA avant de pouvoir commencer une inscription en ligne."
+        });
+      }
+      const learner = await repo.findUserById(req.user.id);
+      if (!learner) return res.status(401).json({ erreur: "Session apprenant invalide." });
+      const body = req.body && typeof req.body === "object" ? req.body : {};
+      const phone = text(body.phone, "Numéro de téléphone", 7, 24);
+      if (!/^[+0-9() .-]+$/.test(phone)) {
+        return res.status(400).json({ erreur: "Numéro de téléphone invalide." });
+      }
+      const category = text(body.category, "Catégorie de permis", 1, 24);
+      if (!Array.isArray(school.categoriesPermis) || !school.categoriesPermis.includes(category)) {
+        return res.status(400).json({ erreur: "Cette catégorie n'est pas proposée par l'auto-école sélectionnée." });
+      }
+      const enrollment = await repo.createEnrollmentRequest({
+        userId: learner.id,
+        schoolId: school.id,
+        amountXof,
+        studentPayload: { phone, category }
+      });
+      res.set("Cache-Control", "no-store");
+      return res.status(enrollment.created ? 201 : 200).json({
+        enrollment,
+        paymentAvailable: false,
+        message: "Ta demande est enregistrée. Le paiement en ligne n'est pas encore activé ; aucun montant n'a été débité et l'accès complet reste verrouillé."
+      });
+    } catch (error) {
+      if (error instanceof InputError) return res.status(400).json({ erreur: error.message });
+      if (error.code === "23505") return res.status(409).json({ erreur: "Une inscription active existe déjà pour cette auto-école." });
+      console.error("Création de demande d'inscription impossible :", error.message);
+      return res.status(503).json({ erreur: "Impossible d'enregistrer la demande pour le moment." });
     }
   });
 
