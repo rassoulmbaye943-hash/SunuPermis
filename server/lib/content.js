@@ -166,12 +166,18 @@ function enrichPanneaux(panneaux) {
 }
 
 function loadContent(dataDir) {
-  const directory = dataDir || path.resolve(__dirname, '..', '..', 'js');
+  const directory = dataDir || path.resolve(__dirname, '..', '..', 'server', 'data', 'content');
   const code = DATA_FILES.map(function(file) {
     return fs.readFileSync(path.join(directory, file), 'utf8');
   }).join('\n');
   const fn = new Function(code + '\n;return { QUIZ_BANK: QUIZ_BANK, PANNEAUX: PANNEAUX, VIDEOS: VIDEOS, GLOSSAIRE: GLOSSAIRE };');
   const out = fn();
+  // Les balises sont évaluées séparément avec un objet window isolé :
+  // le fichier historique attend window.PANNEAUX et ne doit pas être exécuté côté navigateur.
+  const balisesCode = fs.readFileSync(path.join(directory, 'data-balises.js'), 'utf8');
+  const isolatedWindow = { PANNEAUX: out.PANNEAUX };
+  new Function('window', balisesCode)(isolatedWindow);
+  out.PANNEAUX = isolatedWindow.PANNEAUX;
   // Enrich PANNEAUX with computed comportement and retenir
   if (out.PANNEAUX) {
     enrichPanneaux(out.PANNEAUX);

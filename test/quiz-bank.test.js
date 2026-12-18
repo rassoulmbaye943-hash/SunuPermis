@@ -1,15 +1,10 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
+const { loadContent } = require('../server/lib/content');
 const { test } = require('node:test');
 
-const source = fs.readFileSync(path.join(__dirname, '..', 'js', 'data-quiz.js'), 'utf8');
-const context = {};
-vm.runInNewContext(source, context, { filename: 'js/data-quiz.js' });
-const bank = context.QUIZ_BANK;
+const bank = loadContent().QUIZ_BANK;
 
 test('la banque de quiz contient des questions et des thèmes valides', () => {
   assert.ok(Array.isArray(bank) && bank.length > 0, 'la banque ne doit pas être vide');

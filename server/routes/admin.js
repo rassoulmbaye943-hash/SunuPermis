@@ -26,7 +26,7 @@ function createRoutes(repo) {
   const router = express.Router();
   const requireAuth = authUser(repo);
   const { signToken, getJwtSecret, getTtlSeconds, verifyPassword, hashPassword } = authService;
-  const content = loadContent(path.resolve(__dirname, '..', '..', 'js'));
+  const content = loadContent();
 
   function publicUser(u) {
     return {

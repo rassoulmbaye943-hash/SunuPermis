@@ -177,9 +177,14 @@
     return 'Méthode : je reconnais le panneau → je comprends la consigne → j’adapte ma conduite.';
   }
 
-  PANNEAUX.forEach(function(p){
-    p.reconnaissance = recognition(p);
-    p.comportement = behavior(p);
-    p.retenir = memory(p, p.comportement);
-  });
+  function enrichLoadedSigns(){
+    if (!Array.isArray(window.PANNEAUX)) return;
+    window.PANNEAUX.forEach(function(p){
+      p.reconnaissance = recognition(p);
+      p.comportement = behavior(p);
+      p.retenir = memory(p, p.comportement);
+    });
+  }
+  if (Array.isArray(window.PANNEAUX)) enrichLoadedSigns();
+  else window.addEventListener('sp:content-ready', enrichLoadedSigns, { once: true });
 })();

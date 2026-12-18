@@ -481,6 +481,12 @@
     logout: logout,
     me: me,
     fetchProgress: fetchProgress,
+    getContent: function (resource) {
+      if (!/^(questions|panneaux|videos|examens)$/.test(resource)) {
+        return Promise.reject(new Error("Ressource pédagogique inconnue."));
+      }
+      return apiGet("api/" + resource);
+    },
     saveProgress: saveProgress,
     resetProgress: resetProgress,
     updateProfile: updateProfile,

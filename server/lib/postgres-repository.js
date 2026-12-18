@@ -294,27 +294,47 @@ class PostgresRepository {
   }
 
   async getUserEntitlements(userId) {
-    const result = await this.pool.query(
-      `SELECT e.id, e.school_id, e.status, e.amount_xof,
-              e.platform_commission_bps, e.platform_commission_xof,
-              e.school_share_xof, e.paid_at, e.reviewed_at,
-              s.payload->>'nom' AS school_name
-       FROM sp_enrollments e
-       JOIN sp_auto_ecoles s ON s.id = e.school_id
-       WHERE e.user_id = $1
-       ORDER BY CASE WHEN e.status = 'approved' THEN 0
-                     WHEN e.status IN ('pending_validation', 'pending_payment', 'refund_pending') THEN 1
-                     ELSE 2 END,
-                e.created_at DESC
-       LIMIT 1`,
-      [userId]
-    );
+    let result;
+    try {
+      result = await this.pool.query(
+        `SELECT e.id, e.school_id, e.status, e.amount_xof,
+                e.platform_commission_bps, e.platform_commission_xof,
+                e.school_share_xof, e.paid_at, e.reviewed_at,
+                s.payload->>'nom' AS school_name,
+                EXISTS (
+                  SELECT 1
+                  FROM sp_payment_transactions t
+                  WHERE t.enrollment_id = e.id AND t.status = 'successful'
+                ) AS payment_confirmed
+         FROM sp_enrollments e
+         JOIN sp_auto_ecoles s ON s.id = e.school_id
+         WHERE e.user_id = $1
+         ORDER BY CASE WHEN e.status = 'approved' THEN 0
+                       WHEN e.status IN ('pending_validation', 'pending_payment', 'refund_pending') THEN 1
+                       ELSE 2 END,
+                  e.created_at DESC
+         LIMIT 1`,
+        [userId]
+      );
+    } catch (error) {
+      // Le déploiement peut précéder la migration marketplace. Dans ce cas,
+      // laisser les comptes utiliser uniquement le quota gratuit. Ne jamais
+      // accorder un accès complet tant que la table d'inscriptions n'existe pas.
+      if (error && error.code === '42P01') {
+        if (!this._missingEnrollmentTableWarned) {
+          console.warn('Schéma marketplace incomplet : accès complet désactivé jusqu’à la migration des tables de paiement et d’inscription.');
+          this._missingEnrollmentTableWarned = true;
+        }
+        return { fullAccess: false, enrollment: null };
+      }
+      throw error;
+    }
     const row = result.rows[0];
     if (!row) {
       return { fullAccess: false, enrollment: null };
     }
     return {
-      fullAccess: row.status === "approved",
+      fullAccess: row.status === "approved" && Boolean(row.paid_at) && row.payment_confirmed === true,
       enrollment: {
         id: row.id,
         schoolId: row.school_id,
