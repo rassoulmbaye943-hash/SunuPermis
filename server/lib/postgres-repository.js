@@ -238,6 +238,43 @@ class PostgresRepository {
     }
   }
 
+  async getUserEntitlements(userId) {
+    const result = await this.pool.query(
+      `SELECT e.id, e.school_id, e.status, e.amount_xof,
+              e.platform_commission_bps, e.platform_commission_xof,
+              e.school_share_xof, e.paid_at, e.reviewed_at,
+              s.payload->>'nom' AS school_name
+       FROM sp_enrollments e
+       JOIN sp_auto_ecoles s ON s.id = e.school_id
+       WHERE e.user_id = $1
+       ORDER BY CASE WHEN e.status = 'approved' THEN 0
+                     WHEN e.status IN ('pending_validation', 'pending_payment', 'refund_pending') THEN 1
+                     ELSE 2 END,
+                e.created_at DESC
+       LIMIT 1`,
+      [userId]
+    );
+    const row = result.rows[0];
+    if (!row) {
+      return { fullAccess: false, enrollment: null };
+    }
+    return {
+      fullAccess: row.status === "approved",
+      enrollment: {
+        id: row.id,
+        schoolId: row.school_id,
+        schoolName: row.school_name || "Auto-école partenaire",
+        status: row.status,
+        amountXof: Number(row.amount_xof),
+        platformCommissionBps: row.platform_commission_bps,
+        platformCommissionXof: Number(row.platform_commission_xof),
+        schoolShareXof: Number(row.school_share_xof),
+        paidAt: row.paid_at,
+        reviewedAt: row.reviewed_at
+      }
+    };
+  }
+
   async listSchoolEnrollments(schoolId) {
     const result = await this.pool.query(
       `SELECT e.id, e.status, e.amount_xof, e.platform_commission_bps,
