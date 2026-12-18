@@ -9,7 +9,10 @@
   "background_color": "#10332B",
   "theme_color": "#10332B",
   "lang": "fr",
-  "categories": ["education", "navigation"],
+  "categories": [
+    "education",
+    "navigation"
+  ],
   "icons": [
     {
       "src": "/assets/icon-192.svg",
@@ -22,12 +25,6 @@
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "/assets/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
     }
   ]
 }
