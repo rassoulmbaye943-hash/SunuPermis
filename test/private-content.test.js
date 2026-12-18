@@ -22,7 +22,6 @@ test('le chargeur serveur utilise son dossier privé par défaut', () => {
   assert.ok(data.PANNEAUX.length > 0);
 });
 
-
 test('les anciennes banques ne sont plus servies depuis le dossier public', () => {
   for (const file of ['data-quiz.js', 'data-panneaux.js', 'data-balises.js', 'data-videos.js']) {
     assert.equal(
@@ -36,8 +35,8 @@ test('les anciennes banques ne sont plus servies depuis le dossier public', () =
 test('les pages pédagogiques et le service worker ne référencent plus les banques publiques', () => {
   for (const page of ['quiz.html', 'code-route.html', 'videotheque.html', 'examen.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
-    assert.doesNotMatch(html, /js\\/data-(?:quiz|panneaux|balises|videos)\\.js/);
+    assert.doesNotMatch(html, /js\/data-(?:quiz|panneaux|balises|videos)\.js/);
   }
   const worker = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
-  assert.doesNotMatch(worker, /js\\/data-(?:quiz|panneaux|balises|videos)\\.js/);
+  assert.doesNotMatch(worker, /js\/data-(?:quiz|panneaux|balises|videos)\.js/);
 });
