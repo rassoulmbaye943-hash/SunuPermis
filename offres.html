@@ -85,6 +85,7 @@
   </div>
 </section>
 
+<script src="js/currency.js"></script>
 <script src="js/data-auto-ecoles.js"></script>
 <script>
 (function () {
@@ -137,7 +138,7 @@
       var enrollment = result.enrollment || {};
       setEnrollmentMessage(
         result.message + " Référence : " + (enrollment.id || "enregistrée") +
-        ". Montant prévu : " + new Intl.NumberFormat("fr-FR").format(enrollment.amountXof || 0) + " FCFA.",
+        ". Montant prévu : " + window.SPFormatXof(enrollment.amountXof) + ".",
         false
       );
       button.textContent = "Demande enregistrée";
