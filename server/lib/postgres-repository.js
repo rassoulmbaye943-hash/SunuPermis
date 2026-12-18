@@ -238,6 +238,61 @@ class PostgresRepository {
     }
   }
 
+  async createEnrollmentRequest({ userId, schoolId, amountXof, studentPayload }) {
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      // Sérialise les créations simultanées pour le même couple apprenant/école.
+      await client.query(
+        "SELECT pg_advisory_xact_lock(hashtext($1), hashtext($2))",
+        [userId, schoolId]
+      );
+      const existing = await client.query(
+        `SELECT id, status, amount_xof, platform_commission_xof, school_share_xof, created_at
+         FROM sp_enrollments
+         WHERE user_id = $1 AND school_id = $2
+           AND status IN ('pending_payment', 'pending_validation', 'approved')
+         ORDER BY created_at DESC LIMIT 1`,
+        [userId, schoolId]
+      );
+      if (existing.rows[0]) {
+        await client.query("COMMIT");
+        const row = existing.rows[0];
+        return {
+          id: row.id, status: row.status, amountXof: Number(row.amount_xof),
+          platformCommissionXof: Number(row.platform_commission_xof),
+          schoolShareXof: Number(row.school_share_xof), createdAt: row.created_at,
+          created: false
+        };
+      }
+      const commission = Math.floor((amountXof * 500) / 10000);
+      const schoolShare = amountXof - commission;
+      const id = createId();
+      const inserted = await client.query(
+        `INSERT INTO sp_enrollments
+          (id, user_id, school_id, status, amount_xof, platform_commission_bps,
+           platform_commission_xof, school_share_xof, student_payload)
+         VALUES ($1, $2, $3, 'pending_payment', $4, 500, $5, $6, $7::jsonb)
+         RETURNING id, status, amount_xof, platform_commission_xof,
+                   school_share_xof, created_at`,
+        [id, userId, schoolId, amountXof, commission, schoolShare, JSON.stringify(studentPayload || {})]
+      );
+      await client.query("COMMIT");
+      const row = inserted.rows[0];
+      return {
+        id: row.id, status: row.status, amountXof: Number(row.amount_xof),
+        platformCommissionXof: Number(row.platform_commission_xof),
+        schoolShareXof: Number(row.school_share_xof), createdAt: row.created_at,
+        created: true
+      };
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
   async getUserEntitlements(userId) {
     const result = await this.pool.query(
       `SELECT e.id, e.school_id, e.status, e.amount_xof,
