@@ -112,7 +112,7 @@ CREATE TABLE IF NOT EXISTS sp_enrollments (
   status TEXT NOT NULL DEFAULT 'pending_payment'
     CHECK (status IN ('pending_payment', 'pending_validation', 'approved', 'rejected', 'refund_pending', 'refunded')),
   amount_xof BIGINT NOT NULL CHECK (amount_xof > 0),
-  platform_commission_bps SMALLINT NOT NULL DEFAULT 1000
+  platform_commission_bps SMALLINT NOT NULL DEFAULT 500
     CHECK (platform_commission_bps >= 0 AND platform_commission_bps <= 3000),
   platform_commission_xof BIGINT NOT NULL CHECK (platform_commission_xof >= 0),
   school_share_xof BIGINT NOT NULL CHECK (school_share_xof >= 0),
