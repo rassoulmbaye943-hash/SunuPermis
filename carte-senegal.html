@@ -61,6 +61,7 @@
     <div class="school-map-footnote"><strong>Tu ne vois aucune auto-école ?</strong><span>Le catalogue se remplit uniquement avec les établissements réellement enregistrés et publiés par l’administration.</span></div>
   </div>
 </section>
+<script src="js/currency.js"></script>
 <script src="js/data-auto-ecoles.js"></script>
 <script>
 (function () {
@@ -119,7 +120,7 @@
     if (school.ville) addText(card, "p", [school.ville, school.regionNom].filter(Boolean).join(" · "), "partner-location");
     if (school.adresse) addText(card, "p", school.adresse, "partner-address");
     if (school.telephone) addText(card, "p", "Téléphone : " + school.telephone);
-    if (school.tarif) addText(card, "p", "Tarif communiqué : " + school.tarif, "partner-price");
+    if (school.tarif) addText(card, "p", "Tarif communiqué : " + window.SPFormatXof(school.tarif), "partner-price");
     if (school.mapsUrl) {
       var mapLink = document.createElement("a");
       mapLink.href = school.mapsUrl;
