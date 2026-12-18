@@ -69,8 +69,7 @@ La documentation PayDunya décrit séparément :
 
 1. Confirmation officielle de la réouverture des inscriptions marchands PayDunya.
 2. Compte marchand SunuPermis accepté et activé par PayDunya.
-3. Application API créée en **mode TEST**.
-3. Clés de test disponibles dans le tableau de bord (ne jamais les transmettre dans le chat).
+3. Application API créée en **mode TEST** et clés de test disponibles dans le tableau de bord (ne jamais les transmettre dans le chat).
 4. Fonction PER explicitement activée si PayDunya autorise le modèle de redistribution pour le compte.
 5. Informations sur les comptes bénéficiaires et exigences de vérification des auto-écoles confirmées par PayDunya.
 6. URL IPN publique HTTPS configurée pour le projet.
