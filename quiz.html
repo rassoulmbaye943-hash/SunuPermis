@@ -36,7 +36,7 @@
 <section class="section">
   <div class="container">
     <div class="tabs" id="themeTabs" role="tablist" aria-label="Thèmes du quiz"></div>
-    <div class="quiz-shell" id="quizArea" role="tabpanel" tabindex="0" aria-live="polite" aria-labelledby="theme-tab-tous"></div>
+    <div class="quiz-shell" id="quizArea" role="tabpanel" tabindex="0" aria-live="polite" aria-label="Zone du quiz"><div class="quiz-empty-state" style="padding:2rem 1rem;text-align:center;color:var(--text-muted,#64748b)"><strong>Choisis un thème pour commencer</strong><p style="margin:.5rem 0 0">Les questions du quiz apparaîtront ici après ta sélection.</p></div></div>
   </div>
 </section>
 
@@ -52,7 +52,7 @@ var themes = ['tous','panneaux','priorites','vitesse','securite','depassement','
 var labels = {tous:'Tous les thèmes',panneaux:'Panneaux',priorites:'Priorités',vitesse:'Vitesse',securite:'Sécurité',depassement:'Dépassement',stationnement:'Stationnement',feux:'Feux et marquage',comportement:'Comportement / permis',manoeuvres:'Manœuvres',autoroute:'Autoroute',images:'Identifier les panneaux en images'};
 document.getElementById('themeTabs').innerHTML = themes.map(function(t,i){
   var n=t==='images'?'Mode image':QUIZ_BANK.filter(function(q){return t==='tous'||q.theme===t;}).length;
-  return '<button type="button" id="theme-tab-'+t+'" class="tab-btn'+(i===0?' active':'')+'" role="tab" aria-controls="quizArea" aria-selected="'+(i===0?'true':'false')+'" tabindex="'+(i===0?'0':'-1')+'" data-t="'+t+'"><span>'+labels[t]+'</span><small>'+n+'</small></button>';
+  return '<button type="button" id="theme-tab-'+t+'" class="tab-btn" role="tab" aria-controls="quizArea" aria-selected="false" tabindex="'+(i===0?'0':'-1')+'" data-t="'+t+'"><span>'+labels[t]+'</span><small>'+n+'</small></button>';
 }).join('');
 document.getElementById('themeTabs').addEventListener('click', function(e){
   var b = e.target.closest('.tab-btn'); if(!b) return;
@@ -75,7 +75,6 @@ document.getElementById('themeTabs').addEventListener('keydown', function(e){
   else if (e.key === 'End') next = buttons[buttons.length - 1];
   if (next) { e.preventDefault(); next.focus(); next.click(); }
 });
-SPQuiz.start('tous', 10);
 if(window.SPProgress){var q=SPProgress.load();if(q&&q.quizScores.length){var last=q.quizScores[q.quizScores.length-1];document.getElementById('quizStats').innerHTML='<span class="badge badge-verified">Dernier score : '+last.score+'/'+last.total+'</span><span class="badge">'+q.quizScores.length+' quiz réalisés</span>';}}
 
 }).catch(function () {});
