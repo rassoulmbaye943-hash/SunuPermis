@@ -1054,7 +1054,7 @@
         schoolField("Adresse", school.adresse),
         schoolField("Région / ville", [school.regionNom, school.ville].filter(Boolean).join(" · ")),
         schoolField("Google Maps", school.mapsUrl),
-        schoolField("Tarif déclaré", school.tarif),
+        schoolField("Tarif déclaré", window.SPFormatXof ? window.SPFormatXof(school.tarif) : school.tarif),
         schoolField("Durée de formation", school.dureeFormation),
         schoolField("Documents pour les apprenants", school.documentsNecessaires),
         schoolField("Catégories enseignées", school.categoriesPermis),
