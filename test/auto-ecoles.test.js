@@ -113,3 +113,139 @@ test('auto-écoles : dépôt, confidentialité, connexion, examen admin et publi
   });
   assert.equal(rejectedWithoutReason.status, 400);
 });
+
+
+test('auto-écoles : inscriptions réservées à l’établissement authentifié et décisions contrôlées', async (t) => {
+  const previousJwt = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = 'test-only-secret-with-at-least-32-characters-long';
+  const schoolId = crypto.randomUUID();
+  const enrollmentId = crypto.randomUUID();
+  const calls = [];
+  const school = { id: schoolId, status: 'verifiee' };
+  const repo = {
+    findAutoEcoleById: async (id) => id === schoolId ? school : null,
+    listSchoolEnrollments: async (id) => {
+      assert.equal(id, schoolId);
+      return [{ id: enrollmentId, status: 'pending_validation', amountXof: 100000 }];
+    },
+    reviewSchoolEnrollment: async (...args) => {
+      calls.push(args);
+      if (args[0] !== schoolId || args[1] !== enrollmentId) return null;
+      return {
+        id: enrollmentId,
+        status: args[2] === 'approved' ? 'approved' : 'refund_pending',
+        rejectionReason: args[3] || null
+      };
+    }
+  };
+  const app = express();
+  app.use(express.json());
+  app.use('/api/auto-ecoles', createAutoEcoleRoutes(repo));
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const token = authService.signToken(
+    { sub: schoolId, role: 'auto_ecole' },
+    process.env.JWT_SECRET,
+    3600
+  );
+  const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
+
+  t.after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+    if (previousJwt === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previousJwt;
+  });
+
+  const noToken = await fetch(origin + '/api/auto-ecoles/enrollments');
+  assert.equal(noToken.status, 401);
+
+  const list = await fetch(origin + '/api/auto-ecoles/enrollments', { headers });
+  assert.equal(list.status, 200);
+  assert.equal((await list.json()).inscriptions[0].id, enrollmentId);
+
+  const invalidReject = await fetch(origin + '/api/auto-ecoles/enrollments/' + enrollmentId, {
+    method: 'PATCH', headers, body: JSON.stringify({ decision: 'rejected', reason: 'non' })
+  });
+  assert.equal(invalidReject.status, 400);
+
+  const approved = await fetch(origin + '/api/auto-ecoles/enrollments/' + enrollmentId, {
+    method: 'PATCH', headers, body: JSON.stringify({ decision: 'approved' })
+  });
+  assert.equal(approved.status, 200);
+  assert.equal((await approved.json()).inscription.status, 'approved');
+  assert.deepEqual(calls[0], [schoolId, enrollmentId, 'approved', null]);
+
+  const rejected = await fetch(origin + '/api/auto-ecoles/enrollments/' + enrollmentId, {
+    method: 'PATCH', headers, body: JSON.stringify({ decision: 'rejected', reason: 'Dossier incomplet' })
+  });
+  assert.equal(rejected.status, 200);
+  assert.equal((await rejected.json()).inscription.status, 'refund_pending');
+  assert.deepEqual(calls[1], [schoolId, enrollmentId, 'rejected', 'Dossier incomplet']);
+});
+
+
+test('demande d’inscription : authentification, tarif explicite et calcul serveur 5/95', async (t) => {
+  const previousJwt = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = 'test-only-secret-with-at-least-32-characters-long';
+  const learnerId = crypto.randomUUID();
+  const schoolId = crypto.randomUUID();
+  const created = [];
+  const school = {
+    id: schoolId, status: 'verifiee', tarif: '100 000 FCFA',
+    categoriesPermis: ['B', 'A']
+  };
+  const repo = {
+    findUserById: async (id) => id === learnerId
+      ? { id: learnerId, name: 'Apprenant test', email: 'learner@example.test', role: 'user' }
+      : null,
+    findAutoEcoleById: async (id) => id === schoolId ? school : null,
+    createEnrollmentRequest: async (data) => {
+      created.push(data);
+      return {
+        id: crypto.randomUUID(), status: 'pending_payment', amountXof: data.amountXof,
+        platformCommissionXof: Math.floor(data.amountXof * 0.05),
+        schoolShareXof: data.amountXof - Math.floor(data.amountXof * 0.05), created: true
+      };
+    }
+  };
+  const app = express();
+  app.use(express.json());
+  app.use('/api/auto-ecoles', createAutoEcoleRoutes(repo));
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const token = authService.signToken({ sub: learnerId, role: 'user' }, process.env.JWT_SECRET, 3600);
+  const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
+
+  t.after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+    if (previousJwt === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previousJwt;
+  });
+
+  const unauthenticated = await fetch(origin + '/api/auto-ecoles/' + schoolId + '/enrollments', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ category: 'B', phone: '+221 77 000 00 00' })
+  });
+  assert.equal(unauthenticated.status, 401);
+
+  const invalidCategory = await fetch(origin + '/api/auto-ecoles/' + schoolId + '/enrollments', {
+    method: 'POST', headers, body: JSON.stringify({ category: 'C', phone: '+221 77 000 00 00' })
+  });
+  assert.equal(invalidCategory.status, 400);
+  assert.equal(created.length, 0);
+
+  const response = await fetch(origin + '/api/auto-ecoles/' + schoolId + '/enrollments', {
+    method: 'POST', headers, body: JSON.stringify({ category: 'B', phone: '+221 77 000 00 00' })
+  });
+  assert.equal(response.status, 201);
+  const body = await response.json();
+  assert.equal(body.enrollment.amountXof, 100000);
+  assert.equal(body.enrollment.platformCommissionXof, 5000);
+  assert.equal(body.enrollment.schoolShareXof, 95000);
+  assert.equal(body.enrollment.status, 'pending_payment');
+  assert.equal(body.paymentAvailable, false);
+  assert.equal(created[0].studentPayload.category, 'B');
+  assert.equal(created[0].studentPayload.phone, '+221 77 000 00 00');
+});

@@ -326,6 +326,13 @@
     });
   }
 
+  function createEnrollment(schoolId, details) {
+    return apiPost("api/auto-ecoles/" + encodeURIComponent(schoolId) + "/enrollments", details).then(function (r) {
+      if (!r.ok) return Promise.reject(new Error(r.data && r.data.erreur ? r.data.erreur : "Impossible d'enregistrer la demande."));
+      return r.data;
+    });
+  }
+
   /* ------------------------- Admin ------------------------- */
   function adminStats() {
     return apiGet("api/admin/stats");
@@ -480,6 +487,7 @@
     changePassword: changePassword,
     requestAccountDeletion: requestAccountDeletion,
     confirmAccountDeletion: confirmAccountDeletion,
+    createEnrollment: createEnrollment,
     adminStats: adminStats,
     adminUsers: adminUsers,
     adminQuestions: adminQuestions,

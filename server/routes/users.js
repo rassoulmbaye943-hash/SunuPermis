@@ -351,6 +351,22 @@ function createRoutes(repo, authLimiter) {
     }
   });
 
+  // État d'accès de l'apprenant : seul un paiement confirmé puis accepté
+  // par l'auto-école ouvre l'accès complet.
+  router.get("/me/entitlements", requireAuth, async (req, res) => {
+    if (typeof repo.getUserEntitlements !== "function") {
+      return res.status(503).json({ erreur: "Les droits d'accès ne sont pas encore disponibles." });
+    }
+    try {
+      const access = await repo.getUserEntitlements(req.user.id);
+      res.set("Cache-Control", "no-store");
+      return res.status(200).json(access);
+    } catch (error) {
+      console.error("Lecture des droits d'accès impossible :", error.message);
+      return res.status(503).json({ erreur: "Impossible de vérifier les droits d'accès pour le moment." });
+    }
+  });
+
   router.patch("/me", requireAuth, requireBody, async (req, res) => {
     try {
       const user = await repo.findUserById(req.user.id);

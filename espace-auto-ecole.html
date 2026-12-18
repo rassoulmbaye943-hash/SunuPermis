@@ -124,6 +124,14 @@
             <div class="portal-steps portal-steps--account" id="accountSteps" aria-label="Avancement du dossier"></div>
             <div class="account-reference"><span>Référence de suivi</span><strong id="schoolReference"></strong><small>Conservez cette référence lorsque vous échangez avec SunuPermis.</small></div>
             <p class="portal-account-name" id="schoolAccountName"></p>
+            <section class="card school-enrollments-panel" id="schoolEnrollmentsPanel" hidden aria-labelledby="schoolEnrollmentsTitle">
+              <div class="portal-account-top">
+                <div><span class="kicker">Gestion des apprenants</span><h3 id="schoolEnrollmentsTitle">Inscriptions reçues</h3></div>
+                <button type="button" class="btn btn-outline btn-sm" id="refreshSchoolEnrollments">Actualiser</button>
+              </div>
+              <p class="form-msg" id="schoolEnrollmentsMessage" role="status" aria-live="polite"></p>
+              <div id="schoolEnrollmentsList" aria-live="polite"></div>
+            </section>
             <a class="btn btn-outline" href="carte-senegal.html" id="publishedDirectoryLink" hidden>Voir la fiche dans l’annuaire</a>
           </section>
         </div>

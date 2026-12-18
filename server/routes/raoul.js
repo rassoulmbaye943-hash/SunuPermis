@@ -323,7 +323,7 @@ Raoul a également été conçu et intégré par Mouhamadou Rassoul Mbaye et son
 Si on te demande qui a créé SunuPermis ou Raoul, réponds clairement avec ces noms. N'invente pas d'autres fondateurs, développeurs ou collaborateurs. Ne prétends pas être le créateur : tu es l'assistant de la plateforme.
 
 LANGUE DU MESSAGE ACTUEL
-${detecterLangue(message) === 'wo'
+${langueMessage === 'wo'
   ? 'Le message actuel contient du wolof : réponds en wolof sénégalais naturel, sans le traduire en français.'
   : 'Le message actuel est principalement en français : réponds en français, sauf demande explicite contraire.'}
 
@@ -436,7 +436,7 @@ ${contexteTexte || '\nAucun passage pertinent trouvé.'}
         throw new Error('Reponse vide de l IA.');
       }
 
-      return res.json({ reponse, references, langue: detecterLangue(message) });
+      return res.json({ reponse, references, langue: langueMessage });
     } catch (err) {
       console.error('Erreur POST /api/raoul :', err.name || 'Erreur inconnue');
       return res.status(502).json({

@@ -238,6 +238,193 @@ class PostgresRepository {
     }
   }
 
+  async createEnrollmentRequest({ userId, schoolId, amountXof, studentPayload }) {
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      // Sérialise les créations simultanées pour le même couple apprenant/école.
+      await client.query(
+        "SELECT pg_advisory_xact_lock(hashtext($1), hashtext($2))",
+        [userId, schoolId]
+      );
+      const existing = await client.query(
+        `SELECT id, status, amount_xof, platform_commission_xof, school_share_xof, created_at
+         FROM sp_enrollments
+         WHERE user_id = $1 AND school_id = $2
+           AND status IN ('pending_payment', 'pending_validation', 'approved')
+         ORDER BY created_at DESC LIMIT 1`,
+        [userId, schoolId]
+      );
+      if (existing.rows[0]) {
+        await client.query("COMMIT");
+        const row = existing.rows[0];
+        return {
+          id: row.id, status: row.status, amountXof: Number(row.amount_xof),
+          platformCommissionXof: Number(row.platform_commission_xof),
+          schoolShareXof: Number(row.school_share_xof), createdAt: row.created_at,
+          created: false
+        };
+      }
+      const commission = Math.floor((amountXof * 500) / 10000);
+      const schoolShare = amountXof - commission;
+      const id = createId();
+      const inserted = await client.query(
+        `INSERT INTO sp_enrollments
+          (id, user_id, school_id, status, amount_xof, platform_commission_bps,
+           platform_commission_xof, school_share_xof, student_payload)
+         VALUES ($1, $2, $3, 'pending_payment', $4, 500, $5, $6, $7::jsonb)
+         RETURNING id, status, amount_xof, platform_commission_xof,
+                   school_share_xof, created_at`,
+        [id, userId, schoolId, amountXof, commission, schoolShare, JSON.stringify(studentPayload || {})]
+      );
+      await client.query("COMMIT");
+      const row = inserted.rows[0];
+      return {
+        id: row.id, status: row.status, amountXof: Number(row.amount_xof),
+        platformCommissionXof: Number(row.platform_commission_xof),
+        schoolShareXof: Number(row.school_share_xof), createdAt: row.created_at,
+        created: true
+      };
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async getUserEntitlements(userId) {
+    const result = await this.pool.query(
+      `SELECT e.id, e.school_id, e.status, e.amount_xof,
+              e.platform_commission_bps, e.platform_commission_xof,
+              e.school_share_xof, e.paid_at, e.reviewed_at,
+              s.payload->>'nom' AS school_name
+       FROM sp_enrollments e
+       JOIN sp_auto_ecoles s ON s.id = e.school_id
+       WHERE e.user_id = $1
+       ORDER BY CASE WHEN e.status = 'approved' THEN 0
+                     WHEN e.status IN ('pending_validation', 'pending_payment', 'refund_pending') THEN 1
+                     ELSE 2 END,
+                e.created_at DESC
+       LIMIT 1`,
+      [userId]
+    );
+    const row = result.rows[0];
+    if (!row) {
+      return { fullAccess: false, enrollment: null };
+    }
+    return {
+      fullAccess: row.status === "approved",
+      enrollment: {
+        id: row.id,
+        schoolId: row.school_id,
+        schoolName: row.school_name || "Auto-école partenaire",
+        status: row.status,
+        amountXof: Number(row.amount_xof),
+        platformCommissionBps: row.platform_commission_bps,
+        platformCommissionXof: Number(row.platform_commission_xof),
+        schoolShareXof: Number(row.school_share_xof),
+        paidAt: row.paid_at,
+        reviewedAt: row.reviewed_at
+      }
+    };
+  }
+
+  async listSchoolEnrollments(schoolId) {
+    const result = await this.pool.query(
+      `SELECT e.id, e.status, e.amount_xof, e.platform_commission_bps,
+              e.platform_commission_xof, e.school_share_xof, e.student_payload,
+              e.rejection_reason, e.created_at, e.paid_at, e.reviewed_at,
+              u.name AS student_name, u.email AS student_email,
+              t.status AS payment_status, t.tx_ref
+       FROM sp_enrollments e
+       JOIN sp_users u ON u.id = e.user_id
+       LEFT JOIN LATERAL (
+         SELECT status, tx_ref
+         FROM sp_payment_transactions
+         WHERE enrollment_id = e.id
+         ORDER BY created_at DESC
+         LIMIT 1
+       ) t ON true
+       WHERE e.school_id = $1
+       ORDER BY e.created_at DESC
+       LIMIT 250`,
+      [schoolId]
+    );
+    return result.rows.map((row) => ({
+      id: row.id,
+      status: row.status,
+      amountXof: Number(row.amount_xof),
+      platformCommissionBps: row.platform_commission_bps,
+      platformCommissionXof: Number(row.platform_commission_xof),
+      schoolShareXof: Number(row.school_share_xof),
+      student: {
+        name: row.student_name,
+        email: row.student_email,
+        details: row.student_payload || {}
+      },
+      payment: {
+        status: row.payment_status || "unknown",
+        reference: row.tx_ref || null
+      },
+      rejectionReason: row.rejection_reason || null,
+      createdAt: row.created_at,
+      paidAt: row.paid_at,
+      reviewedAt: row.reviewed_at
+    }));
+  }
+
+  async reviewSchoolEnrollment(schoolId, enrollmentId, decision, reason) {
+    if (!["approved", "rejected"].includes(decision)) {
+      throw new Error("Décision d'inscription invalide.");
+    }
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      const found = await client.query(
+        `SELECT e.id, e.status
+         FROM sp_enrollments e
+         WHERE e.id = $1 AND e.school_id = $2
+         FOR UPDATE`,
+        [enrollmentId, schoolId]
+      );
+      if (!found.rows[0] || found.rows[0].status !== "pending_validation") {
+        await client.query("ROLLBACK");
+        return null;
+      }
+      const nextStatus = decision === "approved" ? "approved" : "refund_pending";
+      const updated = await client.query(
+        `UPDATE sp_enrollments
+         SET status = $3, rejection_reason = $4,
+             reviewed_at = now(), updated_at = now()
+         WHERE id = $1 AND school_id = $2
+         RETURNING id, status, amount_xof, platform_commission_bps,
+                   platform_commission_xof, school_share_xof,
+                   rejection_reason, created_at, paid_at, reviewed_at`,
+        [enrollmentId, schoolId, nextStatus, decision === "rejected" ? reason : null]
+      );
+      await client.query("COMMIT");
+      const row = updated.rows[0];
+      return {
+        id: row.id,
+        status: row.status,
+        amountXof: Number(row.amount_xof),
+        platformCommissionBps: row.platform_commission_bps,
+        platformCommissionXof: Number(row.platform_commission_xof),
+        schoolShareXof: Number(row.school_share_xof),
+        rejectionReason: row.rejection_reason || null,
+        createdAt: row.created_at,
+        paidAt: row.paid_at,
+        reviewedAt: row.reviewed_at
+      };
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
   async getAutoEcoleFile(id, kind) {
     const result = await this.pool.query(
       `SELECT file_name AS name, mime_type AS "mimeType", size_bytes AS size, content

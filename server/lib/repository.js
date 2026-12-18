@@ -146,6 +146,12 @@ class Repository {
   get progress() { return this.data.progress; }
   set progress(value) { this.data.progress = value; }
 
+  // Le repository JSON de développement ne gère pas les paiements marketplace.
+  // Il expose donc explicitement l'accès gratuit, sans simuler une inscription payée.
+  getUserEntitlements(_userId) {
+    return { fullAccess: false, enrollment: null };
+  }
+
   getProgress(userId) {
     return this.data.progress[userId];
   }

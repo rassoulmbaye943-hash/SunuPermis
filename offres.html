@@ -62,6 +62,19 @@
           <div class="offer-boundary"><strong>Pas de paiement sur SunuPermis</strong><span>Cette page affiche l’information tarifaire enregistrée. Elle ne prend pas de paiement et ne confirme pas une inscription.</span></div>
         </aside>
       </div>
+      <section class="card offer-school-details enrollment-request-card" aria-labelledby="enrollmentRequestTitle">
+        <h3 id="enrollmentRequestTitle">Demander une inscription</h3>
+        <p>Connecte-toi à ton compte apprenant pour enregistrer ta demande auprès de cette auto-école.</p>
+        <form id="enrollmentRequestForm" class="enrollment-request-form">
+          <label for="enrollmentCategory">Catégorie de permis</label>
+          <select id="enrollmentCategory" name="category" required></select>
+          <label for="enrollmentPhone">Téléphone de contact</label>
+          <input id="enrollmentPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" minlength="7" maxlength="24" placeholder="+221 77 000 00 00" required>
+          <button class="btn btn-primary" id="enrollmentSubmit" type="submit">Enregistrer ma demande</button>
+          <p class="form-msg" id="enrollmentRequestMessage" role="status" aria-live="polite"></p>
+        </form>
+        <div class="offer-boundary"><strong>Paiement en ligne en préparation</strong><span>Cette étape n’effectue aucun débit. Le paiement sera proposé lorsque le prestataire et le partage 5 % / 95 % seront validés. L’accès complet n’est accordé qu’après paiement confirmé et acceptation par l’auto-école.</span></div>
+      </section>
       <section class="card offer-school-details" aria-labelledby="offerDetailsTitle">
         <h3 id="offerDetailsTitle">Détails de l’auto-école</h3>
         <dl class="offer-facts" id="offerFacts"></dl>
@@ -88,6 +101,52 @@
     dd.textContent = value;
     document.getElementById("offerFacts").append(dt, dd);
   }
+  function setEnrollmentMessage(message, isError) {
+    var node = document.getElementById("enrollmentRequestMessage");
+    node.textContent = message || "";
+    node.classList.toggle("err", !!isError);
+    node.classList.toggle("success", !!message && !isError);
+  }
+  function prepareEnrollmentForm(school) {
+    var select = document.getElementById("enrollmentCategory");
+    select.replaceChildren();
+    (school.categoriesPermis || []).forEach(function (category) {
+      var option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      select.appendChild(option);
+    });
+    if (!select.options.length) {
+      var empty = document.createElement("option");
+      empty.value = "";
+      empty.textContent = "Aucune catégorie disponible";
+      select.appendChild(empty);
+    }
+  }
+  document.getElementById("enrollmentRequestForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var schoolId = api.getSelectedId();
+    var button = document.getElementById("enrollmentSubmit");
+    var details = {
+      category: document.getElementById("enrollmentCategory").value,
+      phone: document.getElementById("enrollmentPhone").value.trim()
+    };
+    button.disabled = true;
+    setEnrollmentMessage("Enregistrement de ta demande…", false);
+    window.__SP_API.createEnrollment(schoolId, details).then(function (result) {
+      var enrollment = result.enrollment || {};
+      setEnrollmentMessage(
+        result.message + " Référence : " + (enrollment.id || "enregistrée") +
+        ". Montant prévu : " + new Intl.NumberFormat("fr-FR").format(enrollment.amountXof || 0) + " FCFA.",
+        false
+      );
+      button.textContent = "Demande enregistrée";
+    }).catch(function (error) {
+      setEnrollmentMessage(error.message || "Impossible d'enregistrer la demande.", true);
+      button.disabled = false;
+    });
+  });
+
   function showSelectedSchool() {
     var schoolId = api.getSelectedId();
     var school = schoolId ? api.getById(schoolId) : null;
@@ -101,6 +160,7 @@
       return;
     }
 
+    prepareEnrollmentForm(school);
     document.getElementById("selectedOfferTitle").textContent = school.nom;
     document.getElementById("selectedLocation").textContent = [school.ville, school.regionNom].filter(Boolean).join(" · ");
     var tariff = document.getElementById("schoolTariff");
