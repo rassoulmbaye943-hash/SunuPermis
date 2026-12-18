@@ -5948,3 +5948,82 @@ td.adm-empty {
 @media (prefers-reduced-motion: reduce) {
   .otp-box, .otp-input, .otp-input:focus, .otp-input.is-complete { animation: none !important; transition: none !important; }
 }
+
+
+/* ---------- Raoul : interface dédiée au mode conversation vocale ---------- */
+#raoulWidget .raoul-voice-experience {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(20px, 5vw, 34px);
+  overflow-y: auto;
+  text-align: center;
+  color: #f3f1e8;
+  background: radial-gradient(circle at 50% 35%, rgba(224,166,57,.22), transparent 34%), linear-gradient(145deg,#10332b 0%,#17483c 58%,#0b2822 100%);
+  border-radius: 0 0 15px 15px;
+}
+#raoulWidget .raoul-voice-experience[hidden] { display: none !important; }
+#raoulWidget .raoul-panel.raoul-voice-mode .raoul-messages,
+#raoulWidget .raoul-panel.raoul-voice-mode .raoul-typing,
+#raoulWidget .raoul-panel.raoul-voice-mode .raoul-composer { display: none !important; }
+#raoulWidget .raoul-panel.raoul-voice-mode .raoul-voice-experience { display: flex; }
+#raoulWidget .raoul-voice-top {
+  position: absolute; top: 14px; left: 18px; right: 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+#raoulWidget .raoul-voice-live {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px;
+  border: 1px solid rgba(240,199,117,.35); border-radius: 999px;
+  background: rgba(255,255,255,.08); color: #f0c775;
+  font-size: .72rem; font-weight: 800; letter-spacing: .1em;
+}
+#raoulWidget .raoul-voice-live i {
+  width: 8px; height: 8px; border-radius: 50%; background: #62d49a;
+  box-shadow: 0 0 0 4px rgba(98,212,154,.15);
+}
+#raoulWidget .raoul-voice-end {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border: 1px solid rgba(255,255,255,.24); border-radius: 50%;
+  background: rgba(255,255,255,.1); color: #fff; font-size: 1.1rem; cursor: pointer;
+}
+#raoulWidget .raoul-voice-orb {
+  position: relative; display: grid; place-items: center;
+  width: clamp(132px, 34vw, 174px); aspect-ratio: 1; margin-top: 34px;
+  border: 1px solid rgba(240,199,117,.55); border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%,#3d806b,#17483c 58%,#0d2c25);
+  box-shadow: 0 0 0 12px rgba(224,166,57,.07),0 0 55px rgba(224,166,57,.2),inset 0 0 28px rgba(255,255,255,.1);
+}
+#raoulWidget .raoul-voice-orb span {
+  position: absolute; inset: -12px; border: 1px solid rgba(240,199,117,.28);
+  border-radius: 50%; animation: raoulVoicePulse 2.8s ease-out infinite;
+}
+#raoulWidget .raoul-voice-orb span:nth-child(2) { animation-delay: .9s; }
+#raoulWidget .raoul-voice-orb span:nth-child(3) { animation-delay: 1.8s; }
+#raoulWidget .raoul-voice-orb b {
+  color: #f0c775; font: 800 clamp(3.2rem,10vw,4.4rem)/1 var(--font-display,sans-serif);
+  text-shadow: 0 5px 20px rgba(0,0,0,.22);
+}
+#raoulWidget .raoul-voice-experience h3 { margin: 0; color: #fff; font-size: 1.55rem; }
+#raoulWidget .raoul-voice-experience p { min-height: 1.5em; margin: 0; color: #dce8e0; font-size: .95rem; }
+#raoulWidget .raoul-voice-main {
+  display: grid; place-items: center; width: 68px; height: 68px; margin-top: 8px;
+  border: 3px solid rgba(255,255,255,.65); border-radius: 50%;
+  background: #e0a639; color: #10332b;
+  box-shadow: 0 8px 26px rgba(0,0,0,.25),0 0 0 8px rgba(224,166,57,.14);
+  cursor: pointer; transition: transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+#raoulWidget .raoul-voice-main:hover { transform: translateY(-2px) scale(1.04); }
+#raoulWidget .raoul-voice-main[aria-pressed="true"] { background: #c0472f; color: #fff; box-shadow: 0 0 0 9px rgba(192,71,47,.18),0 8px 26px rgba(0,0,0,.25); }
+#raoulWidget .raoul-voice-experience small { max-width: 270px; color: #cbdcd2; font-size: .78rem; line-height: 1.5; }
+@keyframes raoulVoicePulse { 0% { transform: scale(.88); opacity: .75; } 100% { transform: scale(1.22); opacity: 0; } }
+@media (max-width: 600px) {
+  #raoulWidget .raoul-voice-experience { padding: 18px 14px; gap: 12px; }
+  #raoulWidget .raoul-voice-orb { width: clamp(120px,34vw,154px); }
+}
+@media (prefers-reduced-motion: reduce) { #raoulWidget .raoul-voice-orb span { animation: none; } }
