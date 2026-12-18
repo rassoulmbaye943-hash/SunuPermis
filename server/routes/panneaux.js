@@ -7,8 +7,7 @@ const { contentAccess, applyContentLimit } = require('../lib/content-access');
 
 function createRoutes(repo) {
   const router = express.Router();
-  const ROOT = path.resolve(__dirname, '..', '..');
-  const content = loadContent(path.join(ROOT, 'js'));
+  const content = loadContent();
 
   router.get('/', contentAccess(repo, 'panneaux'), (req, res) => {
     try {
