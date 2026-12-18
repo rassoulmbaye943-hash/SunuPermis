@@ -13,6 +13,7 @@
 <body>
 <script src="js/layout.js"></script>
 <script src="js/api.js"></script>
+<script src="js/content-loader.js"></script>
 <script src="js/i18n.js"></script>
 <div id="sp-header-placeholder"></div>
     <script>
@@ -39,12 +40,14 @@
   </div>
 </section>
 
-<script src="js/data-panneaux.js"></script>
-<script src="js/data-quiz.js"></script>
+
+
 <script src="js/progress.js"></script>
 <script src="js/progress-sync.js"></script>
 <script src="js/quiz.js"></script>
 <script>
+SPContent.ready.then(function () {
+
 var themes = ['tous','panneaux','priorites','vitesse','securite','depassement','stationnement','feux','comportement','manoeuvres','autoroute'];
 var labels = {tous:'Tous les thèmes',panneaux:'Panneaux',priorites:'Priorités',vitesse:'Vitesse',securite:'Sécurité',depassement:'Dépassement',stationnement:'Stationnement',feux:'Feux et marquage',comportement:'Comportement / permis',manoeuvres:'Manœuvres',autoroute:'Autoroute'};
 document.getElementById('themeTabs').innerHTML = themes.map(function(t,i){
@@ -78,6 +81,8 @@ document.getElementById('quizSignNames').addEventListener('click', function(){
 });
 SPQuiz.start('tous', 10);
 if(window.SPProgress){var q=SPProgress.load();if(q&&q.quizScores.length){var last=q.quizScores[q.quizScores.length-1];document.getElementById('quizStats').innerHTML='<span class="badge badge-verified">Dernier score : '+last.score+'/'+last.total+'</span><span class="badge">'+q.quizScores.length+' quiz réalisés</span>';}}
+
+}).catch(function () {});
 </script>
 </main>
 <div id="sp-footer-placeholder"></div>
