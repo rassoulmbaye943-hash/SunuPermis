@@ -62,6 +62,7 @@ const { createRoutes: createProgressRoutes } = require("./routes/progress");
 const { createRoutes: createQuestionsRoutes } = require("./routes/questions");
 const { createRoutes: createPanneauxRoutes } = require("./routes/panneaux");
 const { createRoutes: createVideosRoutes } = require("./routes/videos");
+const { createRoutes: createExamensRoutes } = require("./routes/examens");
 const { createRoutes: createAdminRoutes } = require("./routes/admin");
 const { createRoutes: createRaoulRoutes } = require("./routes/raoul");
 const {
@@ -224,6 +225,7 @@ app.use("/api/progress", createProgressRoutes(repo));
 app.use("/api/questions", createQuestionsRoutes(repo));
 app.use("/api/panneaux", createPanneauxRoutes(repo));
 app.use("/api/videos", createVideosRoutes(repo));
+app.use("/api/examens", createExamensRoutes(repo));
 app.use("/api/auto-ecoles", createAutoEcoleRoutes(repo, authLimiter));
 app.use("/api/raoul", rateLimit({ max: 45 }), createRaoulRoutes(repo));
 app.use(
