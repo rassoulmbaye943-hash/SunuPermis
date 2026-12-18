@@ -101,7 +101,109 @@
     document.getElementById("schoolReference").textContent = reference || "SP-" + String(school.id || "").slice(0, 8).toUpperCase();
     document.getElementById("schoolAccountName").textContent = (school.nom || "Votre auto-école") + " · " + (school.email || "");
     document.getElementById("publishedDirectoryLink").hidden = school.status !== "verifiee";
+    var enrollmentsPanel = document.getElementById("schoolEnrollmentsPanel");
+    enrollmentsPanel.hidden = school.status !== "verifiee";
+    if (school.status === "verifiee") loadEnrollments();
   }
+  function formatXof(value) {
+    var amount = Number(value);
+    if (!Number.isFinite(amount)) return "—";
+    return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(amount) + " FCFA";
+  }
+  function enrollmentStatus(status) {
+    var labels = {
+      pending_payment: "En attente de paiement",
+      pending_validation: "Paiement reçu · À valider",
+      approved: "Inscription acceptée",
+      refund_pending: "Remboursement à traiter",
+      refunded: "Remboursement confirmé",
+      rejected: "Refusée"
+    };
+    return labels[status] || "Statut inconnu";
+  }
+  function renderEnrollments(items) {
+    var list = document.getElementById("schoolEnrollmentsList");
+    list.replaceChildren();
+    if (!items.length) {
+      var empty = document.createElement("p");
+      empty.className = "portal-login-hint";
+      empty.textContent = "Aucune inscription n'est disponible pour le moment.";
+      list.appendChild(empty);
+      return;
+    }
+    items.forEach(function (item) {
+      var card = document.createElement("article");
+      card.className = "card school-enrollment-card";
+      var title = document.createElement("h4");
+      title.textContent = item.student && item.student.name ? item.student.name : "Apprenant";
+      var email = document.createElement("p");
+      email.textContent = item.student && item.student.email ? item.student.email : "";
+      var status = document.createElement("p");
+      status.className = "badge badge-accent";
+      status.textContent = enrollmentStatus(item.status);
+      var amount = document.createElement("p");
+      amount.textContent = "Montant payé : " + formatXof(item.amountXof);
+      var share = document.createElement("p");
+      share.textContent = "Part brute de l'auto-école (95 %) : " + formatXof(item.schoolShareXof);
+      var commission = document.createElement("p");
+      commission.textContent = "Commission SunuPermis (5 %) : " + formatXof(item.platformCommissionXof);
+      var payment = document.createElement("p");
+      payment.textContent = "Paiement : " + (item.payment && item.payment.status === "successful" ? "confirmé" : (item.payment && item.payment.status) || "non confirmé");
+      card.append(title, email, status, amount, share, commission, payment);
+      if (item.student && item.student.details && typeof item.student.details === "object") {
+        Object.keys(item.student.details).slice(0, 8).forEach(function (key) {
+          var value = item.student.details[key];
+          if (value == null || typeof value === "object" || String(value).trim() === "") return;
+          var detail = document.createElement("p");
+          detail.textContent = key + " : " + String(value).slice(0, 240);
+          card.appendChild(detail);
+        });
+      }
+      if (item.status === "pending_validation") {
+        var actions = document.createElement("div");
+        actions.className = "offer-contact-links";
+        var accept = document.createElement("button");
+        accept.type = "button";
+        accept.className = "btn btn-primary btn-sm";
+        accept.textContent = "Accepter l'inscription";
+        accept.addEventListener("click", function () {
+          accept.disabled = true;
+          request("/enrollments/" + encodeURIComponent(item.id), "PATCH", { decision: "approved" }, true)
+            .then(function () { loadEnrollments(); })
+            .catch(function (error) { window.alert(error.message); accept.disabled = false; });
+        });
+        var reject = document.createElement("button");
+        reject.type = "button";
+        reject.className = "btn btn-outline btn-sm";
+        reject.textContent = "Refuser";
+        reject.addEventListener("click", function () {
+          var reason = window.prompt("Indique le motif du refus (5 caractères minimum).");
+          if (reason === null) return;
+          reject.disabled = true;
+          request("/enrollments/" + encodeURIComponent(item.id), "PATCH", { decision: "rejected", reason: reason }, true)
+            .then(function () { loadEnrollments(); })
+            .catch(function (error) { window.alert(error.message); reject.disabled = false; });
+        });
+        actions.append(accept, reject);
+        card.appendChild(actions);
+      }
+      list.appendChild(card);
+    });
+  }
+  function loadEnrollments() {
+    var panel = document.getElementById("schoolEnrollmentsPanel");
+    if (panel.hidden) return Promise.resolve();
+    var list = document.getElementById("schoolEnrollmentsList");
+    list.textContent = "Chargement des inscriptions…";
+    return request("/enrollments", "GET", undefined, true).then(function (data) {
+      renderEnrollments(Array.isArray(data.inscriptions) ? data.inscriptions : []);
+      setMessage("schoolEnrollmentsMessage", "");
+    }).catch(function (error) {
+      list.textContent = "";
+      setMessage("schoolEnrollmentsMessage", error.message || "Chargement impossible.", "err");
+    });
+  }
+
   function refreshAccount() {
     return request("/me", "GET", undefined, true).then(function (data) {
       showAccount(data.autoEcole, data.reference);
@@ -194,6 +296,8 @@
       setMessage("loginMessage", error.message || "Connexion impossible.", "err");
     }).finally(function () { button.disabled = false; });
   });
+
+  document.getElementById("refreshSchoolEnrollments").addEventListener("click", loadEnrollments);
 
   document.getElementById("schoolLogout").addEventListener("click", function () {
     saveToken("");
