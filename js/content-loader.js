@@ -11,7 +11,8 @@
   else if (page === 'examen.html') resources = ['examens'];
 
   function showAccessError(message) {
-    var target = document.getElementById('quizArea') ||
+    var target = (page === 'examen.html' && document.getElementById('examPicker')) ||
+      document.getElementById('quizArea') ||
       document.getElementById('examRoot') ||
       document.getElementById('signGrid') ||
       document.getElementById('vidGrid') ||
