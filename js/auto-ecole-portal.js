@@ -108,7 +108,7 @@
   function formatXof(value) {
     var amount = Number(value);
     if (!Number.isFinite(amount)) return "—";
-    return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(amount) + " FCFA";
+    return window.SPFormatXof ? window.SPFormatXof(amount) : new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(amount) + " FCFA";
   }
   function enrollmentStatus(status) {
     var labels = {
