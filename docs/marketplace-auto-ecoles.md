@@ -16,11 +16,11 @@ SunuPermis ne vend pas d'abonnement premium. La navigation générale du site re
 
 1. L'apprenant connecté sélectionne une auto-école publiée.
 2. SunuPermis affiche le tarif d'inscription structuré en XOF, les documents requis et les conditions.
-3. L'apprenant complète les informations nécessaires et démarre le paiement.
-4. Le serveur crée une inscription et une transaction en attente, puis initialise le paiement auprès du prestataire.
-5. Le serveur confirme le paiement par vérification serveur-à-serveur et webhook signé. Un retour navigateur seul ne suffit jamais.
-6. Une fois payé, le dossier apparaît dans l'espace privé de l'auto-école avec le statut « À valider ».
-7. Le responsable accepte ou refuse le dossier. L'acceptation débloque les contenus réservés.
+3. L'apprenant complète les informations nécessaires et envoie une demande d'inscription. Le paiement reste indisponible tant que PayDunya n'a pas rouvert les inscriptions marchands.
+4. Le serveur enregistre la demande sans initier de transaction ni débiter de moyen de paiement.
+5. Aucun paiement n'est confirmé pendant la période de suspension.
+6. Le dossier reste en attente du futur processus de paiement et de validation.
+7. Le responsable accepte ou refuse le dossier. L'acceptation seule ne débloque pas les contenus : l'accès complet exige également un paiement confirmé côté serveur. Pendant la suspension actuelle, aucun dossier ne peut satisfaire cette condition de paiement.
 8. Un refus déclenche une procédure de remboursement à suivre et à tracer ; il ne doit pas être présenté comme remboursé tant que le prestataire ne l'a pas confirmé.
 
 ### Commission
@@ -40,15 +40,19 @@ SunuPermis ne vend pas d'abonnement premium. La navigation générale du site re
 - **Le paiement en ligne n'est pas encore activé** : aucune transaction n'est débitée, aucun webhook n'est traité et aucun contenu réservé n'est débloqué à cette étape.
 - Les tarifs textuels, les fourchettes et les tarifs non chiffrés ne peuvent pas démarrer une inscription en ligne ; l'école doit d'abord renseigner un montant unique.
 
-## Prestataire de paiement envisagé
+## Prestataire de paiement — intégration suspendue
 
-**Flutterwave** est le candidat technique prioritaire à valider : sa documentation liste Wave et Orange Money pour les paiements Mobile Money au Sénégal (XOF) et décrit les split payments vers des sous-comptes. Toutefois, la documentation de split payments cite explicitement Checkout, Inline, HTML Checkout et les paiements carte ; elle ne confirme pas explicitement le split automatique sur le flux Mobile Money Sénégal. Le compte marchand, les méthodes de paiement et le partage 5/95 doivent donc être confirmés par Flutterwave avant toute transaction réelle.
+PayDunya est le prestataire retenu pour une intégration future. Toutefois, les inscriptions de nouveaux marchands sont temporairement fermées. En conséquence :
 
-- Chaque auto-école doit être vérifiée avant l'activation de son sous-compte de règlement.
-- Le serveur doit créer/associer le sous-compte du bénéficiaire et configurer la commission de plateforme à 5 %.
-- Les identifiants secrets Flutterwave restent uniquement dans les variables d'environnement Vercel.
-- La base ne conserve que l'identifiant du sous-compte du prestataire, jamais les identifiants bancaires complets ni les clés API.
-- Les paiements restent en mode test jusqu'à validation du compte marchand, des règlements bancaires, des remboursements, des frais et des webhooks.
+- Aucun prestataire de paiement n'est actuellement activé.
+- Aucun paiement réel, lien de paiement, webhook ou décaissement n'est déclenché par SunuPermis.
+- Aucune clé API de paiement ni variable d'environnement de paiement ne doit être ajoutée tant que l'ouverture du compte marchand PayDunya n'est pas possible.
+- L'intégration technique reste suspendue jusqu'à la réouverture des inscriptions et à la validation du compte marchand.
+- Le mécanisme de redistribution 5 % / 95 % devra être confirmé par PayDunya avant son développement ou toute promesse de versement automatique.
+- La préparation technique PayDunya est conservée séparément sur la branche `feature/paydunya-payment-preparation`.
+
+Les règles commerciales restent inchangées : 5 % du montant brut pour SunuPermis et 95 % pour l'auto-école, avant frais éventuels du prestataire. Ces parts sont une règle métier et ne signifient pas qu'un partage ou décaissement est actuellement opérationnel.
+
 
 ## Espaces
 
@@ -59,15 +63,13 @@ SunuPermis ne vend pas d'abonnement premium. La navigation générale du site re
 
 ### Auto-école
 - Modifier sa fiche et son tarif, sous réserve des règles de validation SunuPermis.
-- Gérer son profil de règlement.
-- Voir les paiements, la commission, sa part et les inscriptions.
+- Consulter ses inscriptions et leurs statuts. La gestion des règlements, paiements et commissions restera inactive tant que PayDunya n'est pas opérationnel.
 - Accepter/refuser une inscription avec motif.
 - Voir la progression des apprenants inscrits (quiz, examens, cours), sans accéder aux données privées inutiles.
 
 ### Administration SunuPermis
 - Vérifier les auto-écoles et leurs justificatifs.
-- Activer/désactiver les comptes de règlement.
-- Consulter les transactions, remboursements, commissions et litiges.
+- Consulter les dossiers et préparer les contrôles administratifs. Les fonctions de règlement, transactions, remboursements et commissions resteront inactives pendant la suspension.
 - Suspendre une école et gérer les contenus gratuits/limites.
 - Auditer chaque événement de paiement et chaque décision d'inscription.
 
@@ -90,4 +92,4 @@ SunuPermis ne vend pas d'abonnement premium. La navigation générale du site re
 
 ## Mise en production — blocages externes
 
-La mise en service réelle nécessite que le propriétaire de SunuPermis ouvre/valide le compte marchand Flutterwave, fournisse les clés de test via les variables Vercel, puis fasse valider le modèle de marketplace et les règlements directs aux comptes bancaires des auto-écoles. Aucun secret ne doit être envoyé dans une conversation ou commité dans Git.
+La mise en service réelle nécessite la réouverture des inscriptions marchands PayDunya, la validation du compte SunuPermis, la confirmation écrite du mécanisme de redistribution 5 % / 95 %, puis une intégration et des tests dédiés. Jusqu'à ces validations, aucun paiement, webhook, décaissement ni secret de paiement ne doit être activé. Aucun secret ne doit être envoyé dans une conversation ou commité dans Git.
