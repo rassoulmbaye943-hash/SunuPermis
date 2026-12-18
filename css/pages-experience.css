@@ -256,3 +256,23 @@
   .school-portal-body .raoul-toggle { bottom: 8px; right: 12px; width: 48px; height: 48px; justify-content: center; padding: 0; }
   .school-portal-body .raoul-toggle-label { display: none; }
 }
+
+.enrollment-request-card > p { margin: 6px 0 18px; color: var(--text-soft); }
+.enrollment-request-form { display: grid; gap: 9px; max-width: 560px; }
+.enrollment-request-form label { margin-top: 5px; font-size: .88rem; font-weight: 650; }
+.enrollment-request-form input,.enrollment-request-form select {
+  width: 100%; min-height: 48px; padding: 11px 13px;
+  border: 1px solid var(--border); border-radius: 11px;
+  background: var(--surface); color: var(--text); font: inherit;
+}
+.enrollment-request-form input:focus,.enrollment-request-form select:focus {
+  outline: 3px solid var(--focus-ring); outline-offset: 2px;
+}
+.enrollment-request-form button { justify-self: start; margin-top: 8px; }
+.enrollment-request-form button:disabled { opacity: .65; cursor: wait; }
+.enrollment-request-form .form-msg { min-height: 1.4em; margin: 4px 0; overflow-wrap: anywhere; }
+.enrollment-request-form .form-msg.success { color: #26734d; }
+.enrollment-request-form .form-msg.err { color: var(--clay-700); }
+@media (max-width: 620px) {
+  .enrollment-request-form button { width: 100%; }
+}
