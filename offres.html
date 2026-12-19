@@ -166,7 +166,7 @@
     document.getElementById("selectedLocation").textContent = [school.ville, school.regionNom].filter(Boolean).join(" · ");
     var tariff = document.getElementById("schoolTariff");
     var tariffNote = document.getElementById("tariffNote");
-    tariff.textContent = school.tarif || "Tarif non communiqué";
+    tariff.textContent = school.tarif ? window.SPFormatXof(school.tarif) : "Tarif non communiqué";
     tariffNote.textContent = school.tarif
       ? "Montant enregistré lors de la validation de cette auto-école."
       : "Aucun montant n’est renseigné dans la fiche publiée de cet établissement. Contacte-le pour obtenir son tarif.";
