@@ -282,8 +282,8 @@
   }
 
   /* ------------------------- Profil ------------------------- */
-  function updateProfile(name, objective) {
-    return apiPatch("api/me", { name: name, objective: objective }).then(
+  function updateProfile(name, objective, phone) {
+    return apiPatch("api/me", { name: name, objective: objective, phone: phone }).then(
       function (r) {
         if (!r.ok)
           return Promise.reject(
