@@ -378,6 +378,12 @@ function createRoutes(repo, authLimiter) {
       const tokenUser = Object.assign({}, user, { role: user.role || "user" });
       if (!(await trusted(req, user.id))) {
         const channel = req.body.channel === "sms" ? "sms" : "email";
+        if (channel === "sms" && !tokenUser.phone) {
+          return res.status(400).json({ erreur: "Aucun numéro de téléphone n’est enregistré sur ce compte. Choisis l’e-mail ou mets à jour ton profil." });
+        }
+        if (channel === "sms" && !String(process.env.BREVO_API_KEY || "").trim()) {
+          return res.status(503).json({ erreur: "L’envoi des SMS n’est pas encore configuré. Choisis l’e-mail pour recevoir ton code." });
+        }
         const challenge = await createChallenge(tokenUser, "login", channel);
         const maskedDestination = channel === "sms"
           ? maskPhone(challenge.destination)
@@ -396,6 +402,10 @@ function createRoutes(repo, authLimiter) {
         return res
           .status(401)
           .json({ erreur: "E-mail ou mot de passe incorrect." });
+      }
+      if (req.body.channel === "sms") {
+        logAuthFailure("connexion/SMS", err);
+        return res.status(503).json({ erreur: "Le SMS n’a pas pu être envoyé. Vérifie la disponibilité du service SMS Brevo au Sénégal ou choisis l’e-mail." });
       }
       logAuthFailure("connexion", err);
       return authUnavailable(res);
