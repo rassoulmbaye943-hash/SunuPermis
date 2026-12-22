@@ -73,8 +73,8 @@ function createRoutes(repo, authLimiter) {
     const explanation = deletion
       ? "Ce code confirme la suppression définitive de ton compte."
       : "Ce code permet de valider la connexion depuis ce nouvel appareil.";
-    const text = "Ton code de vérification SunuPermis : " + code + "\\n\\n" +
-      explanation + "\\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message.";
+    const text = "Ton code de vérification SunuPermis : " + code + "\n\n" +
+      explanation + "\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message.";
     const html = "<div style=\\"font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#17352f\\">" +
       "<h2 style=\\"color:#176b55\\">SunuPermis</h2>" +
       "<p>Ton code de vérification :</p>" +
