@@ -22,8 +22,10 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 | `GROQ_API_KEY` | Facultative pour l’inscription; requise seulement si Raoul doit appeler Groq. À enregistrer comme secret côté serveur. |
 | `GROQ_MODEL` | Facultative; modèle Groq de Raoul. Par défaut `openai/gpt-oss-20b`. |
 | `GROQ_TIMEOUT` | Facultative; délai maximal en millisecondes (20 000 par défaut). |
-| `RESEND_API_KEY` | Facultative pour les fonctions sans vérification e-mail; nécessaire pour envoyer les codes de connexion sur un nouvel appareil et de suppression de compte. À enregistrer comme secret côté serveur. |
-| `EMAIL_FROM` | Adresse expéditrice autorisée par Resend. Pour les essais, `onboarding@resend.dev` est limitée aux destinataires autorisés par Resend; pour envoyer à tous les utilisateurs, un domaine expéditeur vérifié sera nécessaire. |
+| `BREVO_API_KEY` | Clé API Brevo, à enregistrer comme secret côté serveur. Prioritaire pour l'envoi des codes OTP de connexion et de suppression. |
+| `EMAIL_FROM` | Adresse expéditrice vérifiée/authentifiée dans Brevo (domaine et expéditeur validés). |
+| `EMAIL_FROM_NAME` | Facultative; nom affiché comme expéditeur. Par défaut `SunuPermis`. |
+| `RESEND_API_KEY` | Ancienne solution conservée temporairement en secours si `BREVO_API_KEY` n'est pas configurée. |
 | `DATABASE_URL_UNPOOLED` | Utilisée par `npm run db:migrate` en priorité; l’API utilise `DATABASE_URL`. |
 
 `DATABASE_URL` ou `JWT_SECRET` absente/invalide peut faire échouer l’inscription. Le fichier `.env.example` doit rester un exemple sans secret; les valeurs réelles restent dans `.env` local (ignoré par Git) ou dans l’interface protégée de l’hébergeur.
@@ -56,7 +58,7 @@ Pour `POST /api/users/register`, les résultats attendus sont :
 
 Si le navigateur n’affiche qu’une erreur réseau, vérifie dans **Réseau** le statut HTTP et le champ `erreur` de la réponse, en masquant l’adresse e-mail et toute donnée personnelle. Une origine manquante dans `CORS_ORIGINS` peut aussi bloquer un domaine personnalisé. Ne partage jamais un jeton, un mot de passe, une clé API ou une URL de base contenant des identifiants.
 
-Les vérifications locales disponibles sont `npm run check` et `npm test`; elles ne valident ni l’instance Vercel, ni Neon, ni les variables de production.
+Les codes e-mail utilisent Brevo dès que `BREVO_API_KEY` est configurée; l'ancienne intégration Resend reste temporairement disponible en secours. Les vérifications locales disponibles sont `npm run check` et `npm test`; elles ne valident ni l’instance Vercel, ni Neon, ni les variables de production.
 
 ## Références
 
