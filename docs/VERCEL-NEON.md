@@ -25,7 +25,8 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 | `BREVO_API_KEY` | Clé API Brevo, à enregistrer comme secret côté serveur. Prioritaire pour l'envoi des codes OTP de connexion et de suppression. |
 | `EMAIL_FROM` | Adresse expéditrice vérifiée/authentifiée dans Brevo (domaine et expéditeur validés). |
 | `EMAIL_FROM_NAME` | Facultative; nom affiché comme expéditeur. Par défaut `SunuPermis`. |
-| `RESEND_API_KEY` | Ancienne solution conservée temporairement en secours si `BREVO_API_KEY` n'est pas configurée. |
+| `SMS_SENDER` | Identifiant expéditeur SMS Brevo. Par défaut `SunuPermis`; doit être autorisé/enregistré par Brevo pour le Sénégal. |
+| `RESEND_API_KEY` | Ancienne solution conservée temporairement en secours pour les e-mails si `BREVO_API_KEY` n'est pas configurée. Resend ne sert pas aux SMS. |
 | `DATABASE_URL_UNPOOLED` | Utilisée par `npm run db:migrate` en priorité; l’API utilise `DATABASE_URL`. |
 
 `DATABASE_URL` ou `JWT_SECRET` absente/invalide peut faire échouer l’inscription. Le fichier `.env.example` doit rester un exemple sans secret; les valeurs réelles restent dans `.env` local (ignoré par Git) ou dans l’interface protégée de l’hébergeur.
@@ -33,12 +34,13 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 ## Préparation de la base
 
 1. Dans Neon, confirme le projet, la branche et la base ciblés avant toute migration.
-2. Applique `server/data/schema.sql` à la base de production autorisée. Il crée les tables et index requis avec `IF NOT EXISTS`; il n’importe aucune donnée locale.
+2. Applique `server/data/schema.sql` à la base de production autorisée. Il crée les tables et index requis avec `IF NOT EXISTS`; il n’importe aucune donnée locale. La mise à jour ajoute aussi la colonne `sp_users.phone` et son index unique partiel; les comptes existants gardent un numéro vide et peuvent toujours recevoir leurs codes par e-mail.
 3. Ne lance pas `npm run db:migrate` à l’aveugle : ce script charge le `.env` local. Vérifie la cible de connexion par une voie protégée avant toute exécution.
 4. Vérifie que `sp_users`, `sp_admins`, `sp_progress`, `sp_questions`, `sp_inscriptions`, `sp_messages`, `sp_auto_ecoles`, `sp_auto_ecole_files`, `sp_email_otp_challenges` et `sp_trusted_devices` existent. Le serveur ne crée pas ces tables automatiquement.
 
 ## Avant et après déploiement
 
+- Pour activer les SMS, il faut aussi un compte Brevo autorisé à envoyer des SMS transactionnels au Sénégal, un expéditeur SMS approuvé et des crédits SMS disponibles. Tant que ces conditions ne sont pas réunies, sélectionne l’e-mail. Le code ne bascule pas silencieusement vers l’e-mail après un échec SMS.
 - Vérifie que les variables requises sont présentes pour l’environnement que tu vas publier, puis déploie la version souhaitée depuis Vercel. Ce dépôt ne réalise pas le déploiement.
 - Contrôle `GET /api/health` : une réponse `200` avec `status: "ok"` indique que le repository répond; `503` signifie que le service de données est indisponible.
 - Teste l’inscription et la connexion d’abord sur une préproduction avec une adresse de test contrôlée, puis supprime ce compte de test si nécessaire.
