@@ -75,12 +75,12 @@ function createRoutes(repo, authLimiter) {
       : "Ce code permet de valider la connexion depuis ce nouvel appareil.";
     const text = "Ton code de vérification SunuPermis : " + code + "\n\n" +
       explanation + "\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message.";
-    const html = "<div style=\\"font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#17352f\\">" +
-      "<h2 style=\\"color:#176b55\\">SunuPermis</h2>" +
+    const html = "<div style=\"font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#17352f\">" +
+      "<h2 style=\"color:#176b55\">SunuPermis</h2>" +
       "<p>Ton code de vérification :</p>" +
-      "<p style=\\"font-size:30px;font-weight:700;letter-spacing:7px;background:#f0f6f3;padding:18px;text-align:center;border-radius:10px\\">" + code + "</p>" +
+      "<p style=\"font-size:30px;font-weight:700;letter-spacing:7px;background:#f0f6f3;padding:18px;text-align:center;border-radius:10px\">" + code + "</p>" +
       "<p>" + explanation + "</p><p>Ce code expire dans 10 minutes et ne peut être utilisé qu’une seule fois.</p>" +
-      "<p style=\\"color:#66736f;font-size:12px\\">Si tu n’es pas à l’origine de cette demande, ignore ce message.</p></div>";
+      "<p style=\"color:#66736f;font-size:12px\">Si tu n’es pas à l’origine de cette demande, ignore ce message.</p></div>";
 
     let response;
     if (brevoKey) {
