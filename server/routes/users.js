@@ -475,7 +475,7 @@ function createRoutes(repo, authLimiter) {
         changes.name = cleanText(req.body.name, 2, 80, "Nom");
       if (req.body.objective !== undefined)
         changes.objective = cleanObjective(req.body.objective);
-      if (req.body.phone !== undefined) {
+      if (req.body.phone !== undefined && String(req.body.phone || "").trim()) {
         changes.phone = cleanPhone(req.body.phone);
         const existingUsers = typeof repo.listUsers === "function" ? await repo.listUsers() : [];
         if (existingUsers.some((entry) => entry.id !== user.id && entry.phone === changes.phone)) {
