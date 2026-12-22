@@ -59,19 +59,54 @@ function createRoutes(repo, authLimiter) {
     writeDeviceCookie(res, value, false);
   }
   async function sendCode(email, code, purpose) {
-    if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) throw new Error("La configuration d’envoi des e-mails est incomplète (RESEND_API_KEY et EMAIL_FROM).");
+    const brevoKey = String(process.env.BREVO_API_KEY || "").trim();
+    const resendKey = String(process.env.RESEND_API_KEY || "").trim();
+    const senderEmail = String(process.env.EMAIL_FROM || "").trim();
+    if ((!brevoKey && !resendKey) || !senderEmail) {
+      throw new Error("La configuration d’envoi des e-mails est incomplète (BREVO_API_KEY et EMAIL_FROM).");
+    }
+
     const deletion = purpose === "delete";
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [email],
-        subject: deletion ? "Confirmation de suppression — SunuPermis" : "Code de connexion — SunuPermis",
-        text: "Ton code de vérification SunuPermis : " + code + "\n\n" +
-          (deletion ? "Ce code confirme la suppression définitive de ton compte." : "Ce code permet de valider la connexion depuis ce nouvel appareil.") +
-          "\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message."
-      })
-    });
-    if (!response.ok) throw new Error("L’envoi du code par e-mail a échoué. Réessaie plus tard.");
+    const subject = deletion
+      ? "Confirmation de suppression — SunuPermis"
+      : "Code de connexion — SunuPermis";
+    const explanation = deletion
+      ? "Ce code confirme la suppression définitive de ton compte."
+      : "Ce code permet de valider la connexion depuis ce nouvel appareil.";
+    const text = "Ton code de vérification SunuPermis : " + code + "\\n\\n" +
+      explanation + "\\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message.";
+    const html = "<div style=\\"font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#17352f\\">" +
+      "<h2 style=\\"color:#176b55\\">SunuPermis</h2>" +
+      "<p>Ton code de vérification :</p>" +
+      "<p style=\\"font-size:30px;font-weight:700;letter-spacing:7px;background:#f0f6f3;padding:18px;text-align:center;border-radius:10px\\">" + code + "</p>" +
+      "<p>" + explanation + "</p><p>Ce code expire dans 10 minutes et ne peut être utilisé qu’une seule fois.</p>" +
+      "<p style=\\"color:#66736f;font-size:12px\\">Si tu n’es pas à l’origine de cette demande, ignore ce message.</p></div>";
+
+    let response;
+    if (brevoKey) {
+      response = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { "api-key": brevoKey, "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          sender: { name: String(process.env.EMAIL_FROM_NAME || "SunuPermis"), email: senderEmail },
+          to: [{ email }],
+          subject,
+          textContent: text,
+          htmlContent: html,
+        }),
+      });
+    } else {
+      // Compatibilité temporaire : Resend reste disponible jusqu'à la configuration de Brevo.
+      response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: senderEmail, to: [email], subject, text, html }),
+      });
+    }
+    if (!response.ok) {
+      // Ne jamais journaliser la clé API ni le contenu complet de la réponse fournisseur.
+      throw new Error("L’envoi du code par e-mail a échoué. Vérifie la configuration du fournisseur puis réessaie.");
+    }
   }
   async function createChallenge(user, purpose) {
     if (!repo.pool) throw new Error("La vérification par e-mail nécessite la base PostgreSQL de production.");
