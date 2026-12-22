@@ -180,6 +180,7 @@ function createRoutes(repo, authLimiter) {
       name: u.name,
       email: u.email,
       objective: u.objective || "",
+      phone: u.phone || "",
       role: u.role || "user",
       createdAt: u.createdAt,
     };
@@ -474,11 +475,21 @@ function createRoutes(repo, authLimiter) {
         changes.name = cleanText(req.body.name, 2, 80, "Nom");
       if (req.body.objective !== undefined)
         changes.objective = cleanObjective(req.body.objective);
+      if (req.body.phone !== undefined) {
+        changes.phone = cleanPhone(req.body.phone);
+        const existingUsers = typeof repo.listUsers === "function" ? await repo.listUsers() : [];
+        if (existingUsers.some((entry) => entry.id !== user.id && entry.phone === changes.phone)) {
+          return res.status(409).json({ erreur: "Ce numéro de téléphone est déjà associé à un compte." });
+        }
+      }
       const updated = await repo.updateUser(user.id, changes);
       return res
         .status(200)
         .json({ user: publicUser(updated), message: "Profil mis à jour." });
     } catch (err) {
+      if (err && err.code === "23505" && err.constraint === "sp_users_phone_unique_idx") {
+        return res.status(409).json({ erreur: "Ce numéro de téléphone est déjà associé à un compte." });
+      }
       return res.status(400).json({
         erreur: err.message || "Impossible de mettre à jour le profil.",
       });
