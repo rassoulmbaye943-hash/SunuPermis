@@ -312,16 +312,9 @@
     });
   }
 
-  function requestAccountDeletion(password) {
-    return apiPost("api/me/delete/request", { password: password }).then(function (r) {
-      if (!r.ok) return Promise.reject(r.data && r.data.erreur ? r.data.erreur : "Impossible d’envoyer le code.");
-      return r.data;
-    });
-  }
-
-  function confirmAccountDeletion(challengeId, code) {
-    return apiPost("api/me/delete/confirm", { challengeId: challengeId, code: code }).then(function (r) {
-      if (!r.ok) return Promise.reject(r.data && r.data.erreur ? r.data.erreur : "Code invalide.");
+  function deleteAccount(password) {
+    return apiDelete("api/me", { password: password }).then(function (r) {
+      if (!r.ok) return Promise.reject(r.data && r.data.erreur ? r.data.erreur : "Impossible de supprimer le compte.");
       clearSession();
       dispatch("authchange", false);
       return true;
@@ -493,8 +486,7 @@
     resetProgress: resetProgress,
     updateProfile: updateProfile,
     changePassword: changePassword,
-    requestAccountDeletion: requestAccountDeletion,
-    confirmAccountDeletion: confirmAccountDeletion,
+    deleteAccount: deleteAccount,
     createEnrollment: createEnrollment,
     adminStats: adminStats,
     adminUsers: adminUsers,
