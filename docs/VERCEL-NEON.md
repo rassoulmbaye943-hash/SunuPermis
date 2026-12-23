@@ -22,8 +22,10 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 | `GROQ_API_KEY` | Facultative pour l’inscription; requise seulement si Raoul doit appeler Groq. À enregistrer comme secret côté serveur. |
 | `GROQ_MODEL` | Facultative; modèle Groq de Raoul. Par défaut `openai/gpt-oss-20b`. |
 | `GROQ_TIMEOUT` | Facultative; délai maximal en millisecondes (20 000 par défaut). |
-| `RESEND_API_KEY` | Facultative pour les fonctions sans vérification e-mail; nécessaire pour envoyer les codes de connexion sur un nouvel appareil et de suppression de compte. À enregistrer comme secret côté serveur. |
-| `EMAIL_FROM` | Adresse expéditrice autorisée par Resend. Pour les essais, `onboarding@resend.dev` est limitée aux destinataires autorisés par Resend; pour envoyer à tous les utilisateurs, un domaine expéditeur vérifié sera nécessaire. |
+| `BREVO_API_KEY` | Clé API Brevo, à enregistrer comme secret côté serveur. Prioritaire pour l'envoi des codes OTP de connexion et de suppression. |
+| `EMAIL_FROM` | Adresse expéditrice vérifiée/authentifiée dans Brevo (domaine et expéditeur validés). |
+| `EMAIL_FROM_NAME` | Facultative; nom affiché comme expéditeur. Par défaut `SunuPermis`. |
+| `RESEND_API_KEY` | Ancienne solution conservée temporairement en secours pour les e-mails si `BREVO_API_KEY` n'est pas configurée. Resend ne sert pas aux SMS. |
 | `DATABASE_URL_UNPOOLED` | Utilisée par `npm run db:migrate` en priorité; l’API utilise `DATABASE_URL`. |
 
 `DATABASE_URL` ou `JWT_SECRET` absente/invalide peut faire échouer l’inscription. Le fichier `.env.example` doit rester un exemple sans secret; les valeurs réelles restent dans `.env` local (ignoré par Git) ou dans l’interface protégée de l’hébergeur.
@@ -31,12 +33,13 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 ## Préparation de la base
 
 1. Dans Neon, confirme le projet, la branche et la base ciblés avant toute migration.
-2. Applique `server/data/schema.sql` à la base de production autorisée. Il crée les tables et index requis avec `IF NOT EXISTS`; il n’importe aucune donnée locale.
+2. Applique `server/data/schema.sql` à la base de production autorisée. Il crée les tables et index requis avec `IF NOT EXISTS`; il n’importe aucune donnée locale. La mise à jour ajoute aussi la colonne `sp_users.phone` et son index unique partiel; les comptes existants gardent un numéro vide et peuvent toujours recevoir leurs codes par e-mail.
 3. Ne lance pas `npm run db:migrate` à l’aveugle : ce script charge le `.env` local. Vérifie la cible de connexion par une voie protégée avant toute exécution.
 4. Vérifie que `sp_users`, `sp_admins`, `sp_progress`, `sp_questions`, `sp_inscriptions`, `sp_messages`, `sp_auto_ecoles`, `sp_auto_ecole_files`, `sp_email_otp_challenges` et `sp_trusted_devices` existent. Le serveur ne crée pas ces tables automatiquement.
 
 ## Avant et après déploiement
 
+- **SMS temporairement suspendus :** l’envoi est payant. Le choix SMS est désactivé dans l’interface et l’API refuse également toute demande SMS. Les codes sont envoyés uniquement par e-mail; aucun SMS ne sera déclenché. La collecte du numéro est conservée pour permettre une éventuelle activation ultérieure, mais aucun message SMS n’est envoyé.
 - Vérifie que les variables requises sont présentes pour l’environnement que tu vas publier, puis déploie la version souhaitée depuis Vercel. Ce dépôt ne réalise pas le déploiement.
 - Contrôle `GET /api/health` : une réponse `200` avec `status: "ok"` indique que le repository répond; `503` signifie que le service de données est indisponible.
 - Teste l’inscription et la connexion d’abord sur une préproduction avec une adresse de test contrôlée, puis supprime ce compte de test si nécessaire.
@@ -56,7 +59,7 @@ Pour `POST /api/users/register`, les résultats attendus sont :
 
 Si le navigateur n’affiche qu’une erreur réseau, vérifie dans **Réseau** le statut HTTP et le champ `erreur` de la réponse, en masquant l’adresse e-mail et toute donnée personnelle. Une origine manquante dans `CORS_ORIGINS` peut aussi bloquer un domaine personnalisé. Ne partage jamais un jeton, un mot de passe, une clé API ou une URL de base contenant des identifiants.
 
-Les vérifications locales disponibles sont `npm run check` et `npm test`; elles ne valident ni l’instance Vercel, ni Neon, ni les variables de production.
+Les codes e-mail utilisent Brevo dès que `BREVO_API_KEY` est configurée; l'ancienne intégration Resend reste temporairement disponible en secours. Les vérifications locales disponibles sont `npm run check` et `npm test`; elles ne valident ni l’instance Vercel, ni Neon, ni les variables de production.
 
 ## Références
 

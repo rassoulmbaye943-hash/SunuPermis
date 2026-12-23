@@ -58,30 +58,72 @@ function createRoutes(repo, authLimiter) {
     await repo.pool.query("INSERT INTO sp_trusted_devices(user_id,token_hash,expires_at) VALUES($1,$2,now()+interval '180 days')", [userId, digest(value)]);
     writeDeviceCookie(res, value, false);
   }
-  async function sendCode(email, code, purpose) {
-    if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) throw new Error("La configuration d’envoi des e-mails est incomplète (RESEND_API_KEY et EMAIL_FROM).");
+  async function sendCode(channel, destination, code, purpose) {
+    if (channel === "sms") {
+      throw new Error("SMS indisponible pour le moment. Utilise l’e-mail.");
+    }
+    const brevoKey = String(process.env.BREVO_API_KEY || "").trim();
+    const email = destination;
+    const resendKey = String(process.env.RESEND_API_KEY || "").trim();
+    const senderEmail = String(process.env.EMAIL_FROM || "").trim();
+    if ((!brevoKey && !resendKey) || !senderEmail) {
+      throw new Error("La configuration d’envoi des e-mails est incomplète (BREVO_API_KEY et EMAIL_FROM).");
+    }
+
     const deletion = purpose === "delete";
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [email],
-        subject: deletion ? "Confirmation de suppression — SunuPermis" : "Code de connexion — SunuPermis",
-        text: "Ton code de vérification SunuPermis : " + code + "\n\n" +
-          (deletion ? "Ce code confirme la suppression définitive de ton compte." : "Ce code permet de valider la connexion depuis ce nouvel appareil.") +
-          "\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message."
-      })
-    });
-    if (!response.ok) throw new Error("L’envoi du code par e-mail a échoué. Réessaie plus tard.");
+    const subject = deletion
+      ? "Confirmation de suppression — SunuPermis"
+      : "Code de connexion — SunuPermis";
+    const explanation = deletion
+      ? "Ce code confirme la suppression définitive de ton compte."
+      : "Ce code permet de valider la connexion depuis ce nouvel appareil.";
+    const text = "Ton code de vérification SunuPermis : " + code + "\n\n" +
+      explanation + "\nIl expire dans 10 minutes. Si tu n’es pas à l’origine de cette demande, ignore ce message.";
+    const html = "<div style=\"font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#17352f\">" +
+      "<h2 style=\"color:#176b55\">SunuPermis</h2>" +
+      "<p>Ton code de vérification :</p>" +
+      "<p style=\"font-size:30px;font-weight:700;letter-spacing:7px;background:#f0f6f3;padding:18px;text-align:center;border-radius:10px\">" + code + "</p>" +
+      "<p>" + explanation + "</p><p>Ce code expire dans 10 minutes et ne peut être utilisé qu’une seule fois.</p>" +
+      "<p style=\"color:#66736f;font-size:12px\">Si tu n’es pas à l’origine de cette demande, ignore ce message.</p></div>";
+
+    let response;
+    if (brevoKey) {
+      response = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { "api-key": brevoKey, "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          sender: { name: String(process.env.EMAIL_FROM_NAME || "SunuPermis"), email: senderEmail },
+          to: [{ email }],
+          subject,
+          textContent: text,
+          htmlContent: html,
+        }),
+      });
+    } else {
+      // Compatibilité temporaire : Resend reste disponible jusqu'à la configuration de Brevo.
+      response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: senderEmail, to: [email], subject, text, html }),
+      });
+    }
+    if (!response.ok) {
+      // Ne jamais journaliser la clé API ni le contenu complet de la réponse fournisseur.
+      throw new Error("L’envoi du code par e-mail a échoué. Vérifie la configuration du fournisseur puis réessaie.");
+    }
   }
-  async function createChallenge(user, purpose) {
-    if (!repo.pool) throw new Error("La vérification par e-mail nécessite la base PostgreSQL de production.");
+  async function createChallenge(user, purpose, requestedChannel) {
+    if (!repo.pool) throw new Error("La vérification nécessite la base PostgreSQL de production.");
+    const channel = purpose === "delete" ? "email" : (requestedChannel === "sms" ? "sms" : "email");
+    const destination = channel === "sms" ? String(user.phone || "") : user.email;
+    if (channel === "sms" && !destination) throw new Error("Aucun numéro de téléphone n’est enregistré sur ce compte. Utilise l’e-mail ou mets à jour ton profil.");
     const id = crypto.randomUUID();
     const code = String(crypto.randomInt(0, 1000000)).padStart(6, "0");
     await repo.pool.query("UPDATE sp_email_otp_challenges SET consumed_at=now() WHERE user_id=$1 AND purpose=$2 AND consumed_at IS NULL", [user.id, purpose]);
     await repo.pool.query("INSERT INTO sp_email_otp_challenges(id,user_id,purpose,code_hash,expires_at) VALUES($1,$2,$3,$4,now()+interval '10 minutes')", [id,user.id,purpose,digest(id+":"+code)]);
-    try { await sendCode(user.email, code, purpose); }
+    try { await sendCode(channel, destination, code, purpose); }
     catch (error) { await repo.pool.query("DELETE FROM sp_email_otp_challenges WHERE id=$1",[id]); throw error; }
-    return id;
+    return { id, channel, destination };
   }
   async function checkChallenge(id, userId, purpose, code) {
     if (!/^\d{6}$/.test(String(code || ""))) return false;
@@ -124,6 +166,7 @@ function createRoutes(repo, authLimiter) {
       name: u.name,
       email: u.email,
       objective: u.objective || "",
+      phone: u.phone || "",
       role: u.role || "user",
       createdAt: u.createdAt,
     };
@@ -192,6 +235,21 @@ function createRoutes(repo, authLimiter) {
     return String(value).trim().slice(0, 200);
   }
 
+  function cleanPhone(value) {
+    if (typeof value !== "string") throw new InvalidAuthInputError("Numéro de téléphone requis.");
+    const digits = value.replace(/\D/g, "");
+    const national = digits.startsWith("221") && digits.length === 12 ? digits.slice(3) : digits;
+    if (!/^7\d{8}$/.test(national)) {
+      throw new InvalidAuthInputError("Numéro invalide. Utilise le format sénégalais +221 suivi de 9 chiffres.");
+    }
+    return "+221" + national;
+  }
+
+  function maskPhone(value) {
+    const digits = String(value || "").replace(/\D/g, "");
+    return "+221 ••••• " + digits.slice(-2);
+  }
+
   /* ---------- Inscription ---------- */
   router.post("/users/register", authLimiter, requireBody, async (req, res) => {
     try {
@@ -199,6 +257,7 @@ function createRoutes(repo, authLimiter) {
       const email = cleanEmail(req.body.email);
       const password = cleanPassword(req.body.password);
       const objective = cleanObjective(req.body.objective);
+      const phone = String(req.body.phone || "").trim() ? cleanPhone(req.body.phone) : "";
 
       let jwtSecret;
       try {
@@ -227,12 +286,17 @@ function createRoutes(repo, authLimiter) {
           .status(409)
           .json({ erreur: "Un compte existe déjà avec cet e-mail." });
       }
+      const existingUsers = typeof repo.listUsers === "function" ? await repo.listUsers() : [];
+      if (phone && existingUsers.some((entry) => entry.phone === phone)) {
+        return res.status(409).json({ erreur: "Ce numéro de téléphone est déjà associé à un compte." });
+      }
 
       const passwordHash = await hashPassword(password);
       const user = {
         id: repo.createId ? repo.createId() : crypto.randomUUID(),
         name,
         email,
+        phone,
         objective,
         role: "user",
         passwordHash,
@@ -259,9 +323,10 @@ function createRoutes(repo, authLimiter) {
           .json({ erreur: err.message || "Impossible de créer le compte." });
       }
       if (err && err.code === "23505" && err.constraint === "sp_users_email_key") {
-        return res
-          .status(409)
-          .json({ erreur: "Un compte existe déjà avec cet e-mail." });
+        return res.status(409).json({ erreur: "Un compte existe déjà avec cet e-mail." });
+      }
+      if (err && err.code === "23505" && err.constraint === "sp_users_phone_unique_idx") {
+        return res.status(409).json({ erreur: "Ce numéro de téléphone est déjà associé à un compte." });
       }
       logAuthFailure("inscription", err);
       return authUnavailable(res);
@@ -299,10 +364,21 @@ function createRoutes(repo, authLimiter) {
 
       const tokenUser = Object.assign({}, user, { role: user.role || "user" });
       if (!(await trusted(req, user.id))) {
-        const challengeId = await createChallenge(tokenUser, "login");
-        return res.status(200).json({ requiresOtp: true, challengeId,
-          maskedEmail: email.replace(/^(.).+(@.+)$/, "$1••••$2"),
-          message: "Un code de vérification a été envoyé à ton adresse e-mail." });
+        const channel = req.body.channel === "sms" ? "sms" : "email";
+        if (channel === "sms") {
+          return res.status(503).json({ erreur: "L’envoi des SMS est temporairement suspendu car ce service est payant. Choisis l’e-mail pour recevoir ton code." });
+        }
+        const challenge = await createChallenge(tokenUser, "login", channel);
+        const maskedDestination = channel === "sms"
+          ? maskPhone(challenge.destination)
+          : email.replace(/^(.).+(@.+)$/, "$1••••$2");
+        return res.status(200).json({
+          requiresOtp: true,
+          challengeId: challenge.id,
+          channel: challenge.channel,
+          maskedDestination,
+          message: "Un code de vérification a été envoyé par " + (channel === "sms" ? "SMS." : "e-mail."),
+        });
       }
       return res.status(200).json({ token: issueToken(tokenUser, jwtSecret), user: publicUser(tokenUser), message: "Connexion réussie sur cet appareil reconnu." });
     } catch (err) {
@@ -310,6 +386,10 @@ function createRoutes(repo, authLimiter) {
         return res
           .status(401)
           .json({ erreur: "E-mail ou mot de passe incorrect." });
+      }
+      if (req.body.channel === "sms") {
+        logAuthFailure("connexion/SMS", err);
+        return res.status(503).json({ erreur: "SMS indisponible pour le moment. Utilise l’e-mail." });
       }
       logAuthFailure("connexion", err);
       return authUnavailable(res);
@@ -378,11 +458,21 @@ function createRoutes(repo, authLimiter) {
         changes.name = cleanText(req.body.name, 2, 80, "Nom");
       if (req.body.objective !== undefined)
         changes.objective = cleanObjective(req.body.objective);
+      if (req.body.phone !== undefined && String(req.body.phone || "").trim()) {
+        changes.phone = cleanPhone(req.body.phone);
+        const existingUsers = typeof repo.listUsers === "function" ? await repo.listUsers() : [];
+        if (existingUsers.some((entry) => entry.id !== user.id && entry.phone === changes.phone)) {
+          return res.status(409).json({ erreur: "Ce numéro de téléphone est déjà associé à un compte." });
+        }
+      }
       const updated = await repo.updateUser(user.id, changes);
       return res
         .status(200)
         .json({ user: publicUser(updated), message: "Profil mis à jour." });
     } catch (err) {
+      if (err && err.code === "23505" && err.constraint === "sp_users_phone_unique_idx") {
+        return res.status(409).json({ erreur: "Ce numéro de téléphone est déjà associé à un compte." });
+      }
       return res.status(400).json({
         erreur: err.message || "Impossible de mettre à jour le profil.",
       });

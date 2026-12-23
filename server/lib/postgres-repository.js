@@ -22,6 +22,7 @@ function mapUser(row) {
     id: row.id,
     name: row.name,
     email: row.email,
+    phone: row.phone || '',
     objective: row.objective || '',
     role: row.role || 'user',
     passwordHash: row.password_hash,
@@ -105,9 +106,9 @@ class PostgresRepository {
 
   async addUser(user) {
     const result = await this.pool.query(
-      `INSERT INTO sp_users (id, name, email, objective, role, password_hash, created_at)
-       VALUES ($1, $2, lower($3), $4, $5, $6, $7) RETURNING *`,
-      [user.id || createId(), user.name, user.email, user.objective || '', user.role || 'user', user.passwordHash, user.createdAt || new Date().toISOString()]
+      `INSERT INTO sp_users (id, name, email, phone, objective, role, password_hash, created_at)
+       VALUES ($1, $2, lower($3), $4, $5, $6, $7, $8) RETURNING *`,
+      [user.id || createId(), user.name, user.email, user.phone || null, user.objective || '', user.role || 'user', user.passwordHash, user.createdAt || new Date().toISOString()]
     );
     return mapUser(result.rows[0]);
   }
@@ -117,9 +118,9 @@ class PostgresRepository {
     if (!current) return null;
     const updated = Object.assign({}, current, changes);
     const result = await this.pool.query(
-      `UPDATE sp_users SET name = $2, email = lower($3), objective = $4, role = $5,
-       password_hash = $6 WHERE id = $1 RETURNING *`,
-      [id, updated.name, updated.email, updated.objective || '', updated.role || 'user', updated.passwordHash]
+      `UPDATE sp_users SET name = $2, email = lower($3), phone = $4, objective = $5, role = $6,
+       password_hash = $7 WHERE id = $1 RETURNING *`,
+      [id, updated.name, updated.email, updated.phone || null, updated.objective || '', updated.role || 'user', updated.passwordHash]
     );
     return mapUser(result.rows[0]);
   }

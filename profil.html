@@ -83,8 +83,18 @@
                 </button>
               </div>
             </div>
+            <div class="field">
+              <label for="loginOtpChannel">Recevoir le code de connexion via</label>
+              <div class="input-wrap input-wrap--plain">
+                <select id="loginOtpChannel">
+                  <option value="email">E-mail</option>
+                  <option value="sms" disabled>SMS (indisponible)</option>
+                </select>
+              </div>
+              <small class="otp-help">SMS indisponible pour le moment.</small>
+            </div>
             <div id="loginOtpBox" class="field otp-box" hidden>
-              <label for="loginOtpCode">Code reçu par e-mail</label>
+              <label for="loginOtpCode">Code de vérification</label>
               <div class="otp-field-wrap"><input id="loginOtpCode" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="— — — — — —" aria-label="Code de vérification à six chiffres"></div>
               <small id="loginOtpHelp" class="otp-help">Le code expire dans 10 minutes.</small>
               <button class="btn btn-outline btn-block" id="verifyLoginOtpBtn" type="button">Vérifier le code</button>
@@ -119,6 +129,14 @@
                 <svg class="input-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
                 <input id="signupEmail" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="toi@exemple.com">
               </div>
+            </div>
+            <div class="field">
+              <label for="signupPhone">Numéro de téléphone</label>
+              <div class="input-wrap">
+                <svg class="input-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7.1 10a16 16 0 0 0 6 6l1.8-1.8a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.6 1.9z"/></svg>
+                <input id="signupPhone" type="tel" inputmode="tel" autocomplete="tel" value="+221 " placeholder="+221 77 123 45 67" aria-describedby="signupPhoneHelp">
+              </div>
+              <small id="signupPhoneHelp" class="otp-help">Facultatif pour le moment. Les codes de connexion sont envoyés uniquement par e-mail.</small>
             </div>
             <div class="field">
               <label for="signupObjective">Objectif de permis</label>
@@ -206,11 +224,11 @@
               var password = el('loginPassword').value;
               if (!email || !password) { showMsg(loginMsg, 'Merci de saisir e-mail et mot de passe.', 'info'); return; }
               setLoading(el('loginBtn'), true);
-              api.login(email, password).then(function (result) {
+              api.login(email, password, el('loginOtpChannel').value).then(function (result) {
                 if (result && result.requiresOtp) {
                   window.__spLoginChallenge = result.challengeId;
                   el('loginOtpBox').hidden = false;
-                  el('loginOtpHelp').textContent = 'Un code a été envoyé à ' + result.maskedEmail + '. Il expire dans 10 minutes.';
+                  el('loginOtpHelp').textContent = 'Un code a été envoyé par ' + (result.channel === 'sms' ? 'SMS' : 'e-mail') + ' à ' + result.maskedDestination + '. Il expire dans 10 minutes.';
                   el('loginPassword').disabled = true;
                   el('loginBtn').hidden = true;
                   el('loginOtpCode').focus();
@@ -229,7 +247,7 @@
           if (verifyOtpBtn) {
             verifyOtpBtn.addEventListener('click', function () {
               var code = el('loginOtpCode').value.trim();
-              if (!/^\d{6}$/.test(code)) { showMsg(loginMsg, 'Saisis le code à 6 chiffres reçu par e-mail.', 'info'); return; }
+              if (!/^\d{6}$/.test(code)) { showMsg(loginMsg, 'Saisis le code de vérification à 6 chiffres.', 'info'); return; }
               setLoading(verifyOtpBtn, true);
               api.verifyLoginCode(window.__spLoginChallenge, code).then(function (user) {
                 showMsg(loginMsg, 'Bienvenue ' + user.name + ' · appareil reconnu.', 'ok');
@@ -248,12 +266,14 @@
               var name = el('signupName').value.trim();
               var email = el('signupEmail').value.trim();
               var objective = el('signupObjective').value;
+              var phone = el('signupPhone').value.trim();
               var password = el('signupPassword').value;
               if (!name) { showMsg(signupMsg, 'Le nom complet est requis.', 'info'); return; }
               if (!email) { showMsg(signupMsg, 'L\'adresse e-mail est requise.', 'info'); return; }
+              if (!phone) { showMsg(signupMsg, 'Le numéro de téléphone est requis.', 'info'); return; }
               if (password.length < 8) { showMsg(signupMsg, 'Le mot de passe doit contenir au moins 8 caractères.', 'info'); return; }
               setLoading(el('signupBtn') || signupForm.querySelector('button[type="submit"]'), true);
-              api.register(name, email, password, objective).then(function (user) {
+              api.register(name, email, password, objective, phone).then(function (user) {
                 showMsg(signupMsg, 'Compte créé · bienvenue ' + user.name + '.', 'ok');
                 setTimeout(function () { location.href = 'progression.html'; }, 400);
               }).catch(function (err) {

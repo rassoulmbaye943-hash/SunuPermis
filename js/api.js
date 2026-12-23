@@ -168,10 +168,11 @@
   }
 
   /* ------------------------- Auth ------------------------- */
-  function login(email, password) {
+  function login(email, password, channel) {
     return apiPost("api/users/login", {
       email: email,
       password: password,
+      channel: channel === "sms" ? "sms" : "email",
     }).then(function (r) {
       if (!r.ok)
         return Promise.reject(
@@ -210,12 +211,13 @@
     });
   }
 
-  function register(name, email, password, objective) {
+  function register(name, email, password, objective, phone) {
     return apiPost("api/users/register", {
       name: name,
       email: email,
       password: password,
       objective: objective,
+      phone: phone,
     }).then(function (r) {
       if (!r.ok)
         return Promise.reject(
@@ -280,8 +282,8 @@
   }
 
   /* ------------------------- Profil ------------------------- */
-  function updateProfile(name, objective) {
-    return apiPatch("api/me", { name: name, objective: objective }).then(
+  function updateProfile(name, objective, phone) {
+    return apiPatch("api/me", { name: name, objective: objective, phone: phone }).then(
       function (r) {
         if (!r.ok)
           return Promise.reject(

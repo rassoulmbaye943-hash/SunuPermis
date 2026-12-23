@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS sp_users (
   id UUID PRIMARY KEY,
   name TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE,
+  phone TEXT,
   objective TEXT NOT NULL DEFAULT '',
   role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
   password_hash TEXT NOT NULL,
@@ -60,6 +61,10 @@ CREATE TABLE IF NOT EXISTS sp_auto_ecole_files (
   content BYTEA NOT NULL,
   PRIMARY KEY (school_id, kind)
 );
+
+ALTER TABLE sp_users ADD COLUMN IF NOT EXISTS phone TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS sp_users_phone_unique_idx
+  ON sp_users(phone) WHERE phone IS NOT NULL AND phone <> '';
 
 CREATE INDEX IF NOT EXISTS sp_users_role_idx ON sp_users(role);
 CREATE INDEX IF NOT EXISTS sp_inscriptions_status_date_idx ON sp_inscriptions(status, date_inscription DESC);

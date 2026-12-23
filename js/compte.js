@@ -102,6 +102,8 @@
     if (name && document.activeElement !== name) name.value = user.name || "";
     var mail = el("editEmail");
     if (mail) mail.value = user.email || "";
+    var phone = el("editPhone");
+    if (phone && document.activeElement !== phone) phone.value = user.phone || "";
     var obj = el("editObjective");
     if (obj && user.objective) {
       var known = Array.prototype.some.call(obj.options, function (o) {
@@ -244,6 +246,7 @@
       hideMsg(accountMsg);
       var name = el("editName").value.trim();
       var objective = el("editObjective").value;
+      var phone = el("editPhone").value.trim();
       if (!name) {
         showMsg(accountMsg, "Le nom complet est requis.", "info");
         return;
@@ -251,7 +254,7 @@
       var btn = editForm.querySelector('button[type="submit"]');
       setLoading(btn, true);
       api
-        .updateProfile(name, objective)
+        .updateProfile(name, objective, phone)
         .then(function (user) {
           renderProfile(user);
           showMsg(accountMsg, "Informations mises à jour.", "ok");
