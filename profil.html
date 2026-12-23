@@ -83,22 +83,6 @@
                 </button>
               </div>
             </div>
-            <div class="field">
-              <label for="loginOtpChannel">Recevoir le code de connexion via</label>
-              <div class="input-wrap input-wrap--plain">
-                <select id="loginOtpChannel">
-                  <option value="email">E-mail</option>
-                  <option value="sms" disabled>SMS (indisponible)</option>
-                </select>
-              </div>
-              <small class="otp-help">SMS indisponible pour le moment.</small>
-            </div>
-            <div id="loginOtpBox" class="field otp-box" hidden>
-              <label for="loginOtpCode">Code de vérification</label>
-              <div class="otp-field-wrap"><input id="loginOtpCode" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="— — — — — —" aria-label="Code de vérification à six chiffres"></div>
-              <small id="loginOtpHelp" class="otp-help">Le code expire dans 10 minutes.</small>
-              <button class="btn btn-outline btn-block" id="verifyLoginOtpBtn" type="button">Vérifier le code</button>
-            </div>
             <button class="btn btn-primary btn-block auth-submit" id="loginBtn" type="submit">Se connecter</button>
           </form>
           <p class="auth-switch">Pas encore de compte ? <button type="button" class="link-btn" data-switch="signup">Créer un compte</button></p>
@@ -184,14 +168,6 @@
           var signupMsg = el('signupMsg');
           var statusEl = el('serverStatus');
 
-          var loginOtpInput = el('loginOtpCode');
-          if (loginOtpInput) {
-            loginOtpInput.addEventListener('input', function () {
-              loginOtpInput.value = loginOtpInput.value.replace(/[^0-9]/g, '').slice(0, 6);
-              loginOtpInput.classList.toggle('is-complete', loginOtpInput.value.length === 6);
-            });
-          }
-
           function updateStatus(online) {
             if (!statusEl) return;
             statusEl.className = 'server-status ' + (online ? 'online' : 'offline');
@@ -224,7 +200,7 @@
               var password = el('loginPassword').value;
               if (!email || !password) { showMsg(loginMsg, 'Merci de saisir e-mail et mot de passe.', 'info'); return; }
               setLoading(el('loginBtn'), true);
-              api.login(email, password, el('loginOtpChannel').value).then(function (result) {
+              api.login(email, password, 'email').then(function (result) {
                 if (result && result.requiresOtp) {
                   window.__spLoginChallenge = result.challengeId;
                   el('loginOtpBox').hidden = false;
@@ -240,21 +216,6 @@
               }).catch(function (err) {
                 showMsg(loginMsg, (err && err.message) || err || 'E-mail ou mot de passe incorrect.', 'err');
               }).finally(function () { setLoading(el('loginBtn'), false); });
-            });
-          }
-
-          var verifyOtpBtn = el('verifyLoginOtpBtn');
-          if (verifyOtpBtn) {
-            verifyOtpBtn.addEventListener('click', function () {
-              var code = el('loginOtpCode').value.trim();
-              if (!/^\d{6}$/.test(code)) { showMsg(loginMsg, 'Saisis le code de vérification à 6 chiffres.', 'info'); return; }
-              setLoading(verifyOtpBtn, true);
-              api.verifyLoginCode(window.__spLoginChallenge, code).then(function (user) {
-                showMsg(loginMsg, 'Bienvenue ' + user.name + ' · appareil reconnu.', 'ok');
-                setTimeout(function () { location.href = 'progression.html'; }, 400);
-              }).catch(function (err) {
-                showMsg(loginMsg, (err && err.message) || err || 'Code incorrect ou expiré.', 'err');
-              }).finally(function () { setLoading(verifyOtpBtn, false); });
             });
           }
 
