@@ -59,6 +59,9 @@ function createRoutes(repo, authLimiter) {
     writeDeviceCookie(res, value, false);
   }
   async function sendCode(channel, destination, code, purpose) {
+    if (channel === "sms") {
+      throw new Error("L’envoi des SMS est temporairement suspendu car ce service est payant. Choisis l’e-mail pour recevoir ton code.");
+    }
     const brevoKey = String(process.env.BREVO_API_KEY || "").trim();
     if (channel === "sms") {
       const sender = String(process.env.SMS_SENDER || "SunuPermis").trim();
@@ -379,6 +382,9 @@ function createRoutes(repo, authLimiter) {
       const tokenUser = Object.assign({}, user, { role: user.role || "user" });
       if (!(await trusted(req, user.id))) {
         const channel = req.body.channel === "sms" ? "sms" : "email";
+        if (channel === "sms") {
+          return res.status(503).json({ erreur: "L’envoi des SMS est temporairement suspendu car ce service est payant. Choisis l’e-mail pour recevoir ton code." });
+        }
         if (channel === "sms" && !tokenUser.phone) {
           return res.status(400).json({ erreur: "Aucun numéro de téléphone n’est enregistré sur ce compte. Choisis l’e-mail ou mets à jour ton profil." });
         }
