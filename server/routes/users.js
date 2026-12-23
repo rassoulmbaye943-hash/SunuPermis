@@ -86,29 +86,59 @@ function createRoutes(repo, authLimiter) {
       "<p>" + explanation + "</p><p>Ce code expire dans 10 minutes et ne peut être utilisé qu’une seule fois.</p>" +
       "<p style=\"color:#66736f;font-size:12px\">Si tu n’es pas à l’origine de cette demande, ignore ce message.</p></div>";
 
+    const provider = brevoKey ? "brevo" : "resend";
     let response;
-    if (brevoKey) {
-      response = await fetch("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: { "api-key": brevoKey, "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          sender: { name: String(process.env.EMAIL_FROM_NAME || "SunuPermis"), email: senderEmail },
-          to: [{ email }],
-          subject,
-          textContent: text,
-          htmlContent: html,
-        }),
+    try {
+      if (brevoKey) {
+        response = await fetch("https://api.brevo.com/v3/smtp/email", {
+          method: "POST",
+          headers: { "api-key": brevoKey, "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            sender: { name: String(process.env.EMAIL_FROM_NAME || "SunuPermis"), email: senderEmail },
+            to: [{ email }],
+            subject,
+            textContent: text,
+            htmlContent: html,
+          }),
+        });
+      } else {
+        // Compatibilité temporaire : Resend reste disponible jusqu'à la configuration de Brevo.
+        response = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json" },
+          body: JSON.stringify({ from: senderEmail, to: [email], subject, text, html }),
+        });
+      }
+    } catch (error) {
+      // Diagnostic réseau sans adresse e-mail, contenu de requête ni secret.
+      console.error("[email-provider] Échec réseau", {
+        provider,
+        errorName: error && error.name ? String(error.name).slice(0, 40) : "Error",
+        errorCode: error && error.cause && error.cause.code
+          ? String(error.cause.code).replace(/[^A-Z0-9_]/gi, "").slice(0, 40)
+          : (error && error.code ? String(error.code).replace(/[^A-Z0-9_]/gi, "").slice(0, 40) : null),
       });
-    } else {
-      // Compatibilité temporaire : Resend reste disponible jusqu'à la configuration de Brevo.
-      response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: senderEmail, to: [email], subject, text, html }),
-      });
+      throw new Error("L’envoi du code par e-mail a échoué. Vérifie la configuration du fournisseur puis réessaie.");
     }
+
     if (!response.ok) {
-      // Ne jamais journaliser la clé API ni le contenu complet de la réponse fournisseur.
+      // On ne journalise que le statut et un code fournisseur au format strict.
+      // Jamais le corps brut, les adresses, les OTP ou les clés API.
+      let providerCode = null;
+      try {
+        const payload = await response.json();
+        const candidate = payload && (payload.code || payload.errorCode || payload.error);
+        if (typeof candidate === "string" && /^[a-zA-Z0-9_.-]{1,64}$/.test(candidate)) {
+          providerCode = candidate;
+        }
+      } catch (_) {
+        // Certaines réponses fournisseur ne sont pas du JSON.
+      }
+      console.error("[email-provider] Refus du fournisseur", {
+        provider,
+        httpStatus: response.status,
+        providerCode,
+      });
       throw new Error("L’envoi du code par e-mail a échoué. Vérifie la configuration du fournisseur puis réessaie.");
     }
   }
