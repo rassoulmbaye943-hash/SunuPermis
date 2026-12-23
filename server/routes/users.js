@@ -257,7 +257,7 @@ function createRoutes(repo, authLimiter) {
       const email = cleanEmail(req.body.email);
       const password = cleanPassword(req.body.password);
       const objective = cleanObjective(req.body.objective);
-      const phone = cleanPhone(req.body.phone);
+      const phone = String(req.body.phone || "").trim() ? cleanPhone(req.body.phone) : "";
 
       let jwtSecret;
       try {
@@ -287,7 +287,7 @@ function createRoutes(repo, authLimiter) {
           .json({ erreur: "Un compte existe déjà avec cet e-mail." });
       }
       const existingUsers = typeof repo.listUsers === "function" ? await repo.listUsers() : [];
-      if (existingUsers.some((entry) => entry.phone === phone)) {
+      if (phone && existingUsers.some((entry) => entry.phone === phone)) {
         return res.status(409).json({ erreur: "Ce numéro de téléphone est déjà associé à un compte." });
       }
 
