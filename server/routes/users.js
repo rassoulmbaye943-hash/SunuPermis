@@ -520,14 +520,8 @@ function createRoutes(repo, authLimiter) {
         user.passwordHash = await hashPassword(newPassword);
         await repo.updateUser(user.id, { passwordHash: user.passwordHash });
 
-        // Après un changement de mot de passe, tous les appareils reconnus
-        // devront valider un nouveau code e-mail à leur prochaine connexion.
-        if (repo.pool) {
-          await repo.pool.query("DELETE FROM sp_trusted_devices WHERE user_id=$1", [user.id]);
-          writeDeviceCookie(res, "", true);
-        }
         return res.status(200).json({
-          message: "Mot de passe modifié. Les appareils devront être vérifiés à leur prochaine connexion.",
+          message: "Mot de passe modifié.",
         });
       } catch (err) {
         return res.status(400).json({
