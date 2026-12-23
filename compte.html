@@ -216,20 +216,12 @@
                   autocomplete="current-password"
                 />
               </div>
-              <div class="field otp-box" id="deleteOtpBox" hidden>
-                <label for="delOtpCode">Code de confirmation reçu par e-mail</label>
-                <div class="otp-field-wrap"><input id="delOtpCode" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="— — — — — —" aria-label="Code de confirmation à six chiffres" /></div>
-                <small class="otp-help">Le code expire dans 10 minutes. La suppression ne sera effectuée qu’après sa validation.</small>
-              </div>
               <button
                 class="btn btn-block btn--sync acct-delete-btn"
                 id="deleteAccountBtn"
                 type="submit"
               >
-                Envoyer le code de confirmation
-              </button>
-              <button class="btn btn-outline btn-block" id="confirmDeleteOtpBtn" type="button" hidden>
-                Confirmer la suppression définitive
+                Supprimer définitivement mon compte
               </button>
               <p class="form-msg" id="delMsg" role="alert"></p>
             </form>
