@@ -60,7 +60,7 @@ function createRoutes(repo, authLimiter) {
   }
   async function sendCode(channel, destination, code, purpose) {
     if (channel === "sms") {
-      throw new Error("L’envoi des SMS est temporairement suspendu car ce service est payant. Choisis l’e-mail pour recevoir ton code.");
+      throw new Error("SMS indisponible pour le moment. Utilise l’e-mail.");
     }
     const brevoKey = String(process.env.BREVO_API_KEY || "").trim();
     const email = destination;
@@ -389,7 +389,7 @@ function createRoutes(repo, authLimiter) {
       }
       if (req.body.channel === "sms") {
         logAuthFailure("connexion/SMS", err);
-        return res.status(503).json({ erreur: "Le SMS n’a pas pu être envoyé. Vérifie la disponibilité du service SMS Brevo au Sénégal ou choisis l’e-mail." });
+        return res.status(503).json({ erreur: "SMS indisponible pour le moment. Utilise l’e-mail." });
       }
       logAuthFailure("connexion", err);
       return authUnavailable(res);
