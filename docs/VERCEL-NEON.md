@@ -25,7 +25,6 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 | `BREVO_API_KEY` | Clé API Brevo, à enregistrer comme secret côté serveur. Prioritaire pour l'envoi des codes OTP de connexion et de suppression. |
 | `EMAIL_FROM` | Adresse expéditrice vérifiée/authentifiée dans Brevo (domaine et expéditeur validés). |
 | `EMAIL_FROM_NAME` | Facultative; nom affiché comme expéditeur. Par défaut `SunuPermis`. |
-| `SMS_SENDER` | Identifiant expéditeur SMS Brevo. Par défaut `SunuPermis`; doit être autorisé/enregistré par Brevo pour le Sénégal. |
 | `RESEND_API_KEY` | Ancienne solution conservée temporairement en secours pour les e-mails si `BREVO_API_KEY` n'est pas configurée. Resend ne sert pas aux SMS. |
 | `DATABASE_URL_UNPOOLED` | Utilisée par `npm run db:migrate` en priorité; l’API utilise `DATABASE_URL`. |
 
@@ -40,7 +39,7 @@ Configure-les dans les variables protégées du bon projet et du bon environneme
 
 ## Avant et après déploiement
 
-- Pour activer les SMS, il faut aussi un compte Brevo autorisé à envoyer des SMS transactionnels au Sénégal, un expéditeur SMS approuvé et des crédits SMS disponibles. Tant que ces conditions ne sont pas réunies, sélectionne l’e-mail. Le code ne bascule pas silencieusement vers l’e-mail après un échec SMS.
+- **SMS temporairement suspendus :** l’envoi est payant. Le choix SMS est désactivé dans l’interface et l’API refuse également toute demande SMS. Les codes sont envoyés uniquement par e-mail; aucun SMS ne sera déclenché. La collecte du numéro est conservée pour permettre une éventuelle activation ultérieure, mais aucun message SMS n’est envoyé.
 - Vérifie que les variables requises sont présentes pour l’environnement que tu vas publier, puis déploie la version souhaitée depuis Vercel. Ce dépôt ne réalise pas le déploiement.
 - Contrôle `GET /api/health` : une réponse `200` avec `status: "ok"` indique que le repository répond; `503` signifie que le service de données est indisponible.
 - Teste l’inscription et la connexion d’abord sur une préproduction avec une adresse de test contrôlée, puis supprime ce compte de test si nécessaire.
