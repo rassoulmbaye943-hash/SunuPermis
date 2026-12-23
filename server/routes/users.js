@@ -63,23 +63,6 @@ function createRoutes(repo, authLimiter) {
       throw new Error("L’envoi des SMS est temporairement suspendu car ce service est payant. Choisis l’e-mail pour recevoir ton code.");
     }
     const brevoKey = String(process.env.BREVO_API_KEY || "").trim();
-    if (channel === "sms") {
-      const sender = String(process.env.SMS_SENDER || "SunuPermis").trim();
-      if (!brevoKey) throw new Error("L’envoi des SMS n’est pas encore configuré. Choisis l’e-mail ou réessaie plus tard.");
-      const response = await fetch("https://api.brevo.com/v3/transactionalSMS/send", {
-        method: "POST",
-        headers: { "api-key": brevoKey, "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          sender,
-          recipient: destination,
-          content: "SunuPermis : ton code de vérification est " + code + ". Il expire dans 10 minutes. Ne le partage avec personne.",
-          type: "transactional",
-        }),
-      });
-      if (!response.ok) throw new Error("L’envoi du SMS a échoué. Vérifie la configuration SMS Brevo puis réessaie.");
-      return;
-    }
-
     const email = destination;
     const resendKey = String(process.env.RESEND_API_KEY || "").trim();
     const senderEmail = String(process.env.EMAIL_FROM || "").trim();
@@ -384,12 +367,6 @@ function createRoutes(repo, authLimiter) {
         const channel = req.body.channel === "sms" ? "sms" : "email";
         if (channel === "sms") {
           return res.status(503).json({ erreur: "L’envoi des SMS est temporairement suspendu car ce service est payant. Choisis l’e-mail pour recevoir ton code." });
-        }
-        if (channel === "sms" && !tokenUser.phone) {
-          return res.status(400).json({ erreur: "Aucun numéro de téléphone n’est enregistré sur ce compte. Choisis l’e-mail ou mets à jour ton profil." });
-        }
-        if (channel === "sms" && !String(process.env.BREVO_API_KEY || "").trim()) {
-          return res.status(503).json({ erreur: "L’envoi des SMS n’est pas encore configuré. Choisis l’e-mail pour recevoir ton code." });
         }
         const challenge = await createChallenge(tokenUser, "login", channel);
         const maskedDestination = channel === "sms"
