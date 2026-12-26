@@ -129,12 +129,12 @@ function createRoutes(repo) {
     // d'écriture du wolof : "jàng/jang", "bëgg/begg", "ñu/nyu".
     const texte = String(message || '').toLocaleLowerCase('fr')
       .normalize('NFD')
-      .replace(/[\\u0300-\\u036f]/g, '')
+      .replace(/[\u0300-\u036f]/g, '')
       .replace(/[’']/g, ' ')
       .replace(/[.,!?;:(){}]/g, ' ')
-      .replace(/\\s+/g, ' ')
+      .replace(/\s+/g, ' ')
       .trim();
-    const marqueursFrancais = texte.match(/\\b(?:je|tu|il|elle|nous|vous|comment|pourquoi|est|suis|avec|dans|bonjour|merci|regle|panneau|conduire|permis|parce|donc|mais|pour|une|des|les)\\b/giu) || [];
+    const marqueursFrancais = texte.match(/\b(?:je|tu|il|elle|nous|vous|comment|pourquoi|est|suis|avec|dans|bonjour|merci|regle|panneau|conduire|permis|parce|donc|mais|pour|une|des|les)\b/giu) || [];
     // Scribe fournit parfois un code de langue fiable même pour une phrase
     // longue. On le conserve pour le wolof, sauf si le texte est clairement
     // majoritairement français.
@@ -142,7 +142,7 @@ function createRoutes(repo) {
     if ((codeSTT === 'wo' || codeSTT === 'wol') && marqueursFrancais.length <= 1) return 'wo';
     // Marqueurs wolof fréquents à Dakar, y compris leurs variantes sans accents.
     // Les mots très courts et ambigus ("sa", "am", "wa", "ci") sont évités.
-    const marqueursWolof = /\\b(?:naka(?: nga)?|nanga|mangi|maa ngi|maangi|waaw|deedeet|deet|jamm|rekk|begg(?:uma|oon)?|xamuma|xamoo|xam nga|jang|ndax|nyu|nyoo|dina|dinaa|dama|dafa|sama|seen|lii|loolu|mooy|yow|yaw|yoon|jefandikoo|bokk|jekk|lan nga|lan laa|laa war|lanu|lu tax|wala|amul|amuma|nekk|baal ma|jerejef|suba|demb|tay|waxtu|ndank|xanaa|man naa|men naa|sunu|ci kanam|ba beneen|alxames|altine|dibeur|dinañu|dina nu|duñu|du nu|begg|beug|bess|nit|nit ñi)\\b/giu;
+    const marqueursWolof = /\b(?:naka(?: nga)?|nanga|mangi|maa ngi|maangi|waaw|deedeet|deet|jamm|rekk|begg(?:uma|oon)?|xamuma|xamoo|xam nga|jang|ndax|nyu|nyoo|dina|dinaa|dama|dafa|sama|seen|lii|loolu|mooy|yow|yaw|yoon|jefandikoo|bokk|jekk|lan nga|lan laa|laa war|lanu|lu tax|wala|amul|amuma|nekk|baal ma|jerejef|suba|demb|tay|waxtu|ndank|xanaa|man naa|men naa|sunu|ci kanam|ba beneen|alxames|altine|dibeur|dinañu|dina nu|duñu|du nu|begg|beug|bess|nit|nit ñi)\b/giu;
     const correspondances = texte.match(marqueursWolof) || [];
     if (correspondances.length > 0) return 'wo';
     return 'fr';
