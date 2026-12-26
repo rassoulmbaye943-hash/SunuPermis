@@ -433,11 +433,15 @@
       mediaRecorder.addEventListener("dataavailable", function (event) {
         if (event.data && event.data.size) audioChunks.push(event.data);
       });
-      mediaRecorder.addEventListener("stop", function () {
-        var type = mediaRecorder && mediaRecorder.mimeType || "audio/webm";
+      var recorderInstance = mediaRecorder;
+      recorderInstance.addEventListener("stop", function () {
+        var type = recorderInstance.mimeType || "audio/webm";
         var blob = new Blob(audioChunks, { type: type });
         var completedMode = recordingMode;
         releaseMicrophone();
+        // Si l'utilisateur termine explicitement la conversation pendant
+        // l'enregistrement, ne pas envoyer un message vocal après fermeture.
+        if (completedMode === "conversation" && !conversationActive) return;
         transcribeRecording(blob, completedMode);
       }, { once: true });
       mediaRecorder.start();
