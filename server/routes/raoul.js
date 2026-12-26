@@ -125,20 +125,26 @@ function createRoutes(repo) {
   }
 
   function detecterLangue(message, indiceLangue) {
+    // Normaliser les accents aide à reconnaître les variantes fréquentes
+    // d'écriture du wolof : "jàng/jang", "bëgg/begg", "ñu/nyu".
     const texte = String(message || '').toLocaleLowerCase('fr')
-      .normalize('NFC')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
       .replace(/[’']/g, ' ')
-      .replace(/[.,!?;:(){}]/g, ' ');
-    // Marqueurs distinctifs du wolof courant à Dakar. On évite les mots
-    // trop ambigus ("sa", "am", "wa", "ci") qui déclenchaient de faux positifs.
-    // La détection choisit la langue de réponse ; elle ne filtre aucun message.
-    const marqueursWolof = /\b(?:naka(?: nga)?|nanga|mangi|maa ngi|maangi|waaw|deedeet|déedéet|déet|jàmm|jamm|rekk|bëgg(?:uma|oon)?|begg(?:uma|oon)?|xamuma|xamoo|xam nga|jàng|jang|ndax|ñu|ñoo|dina|dama|dafa|sama|seen|lii|loolu|mooy|yow|yoon|jëfandikoo|jefandikoo|bokk|jëkk|lan nga|lan laa|laa war|lañuy|lañu|lu tax|wala|amul|ñëw|baal ma|jërejëf|jerejef|suba|démb|demb|tay|waxtu|ndank|nekk|xanaa|bëgguma|begguma|man naa|mën naa|men naa|sañ naa|sunu|ci kanam|ba beneen|alxames|altine|dibéer|dibéeru)\b/giu;
+      .replace(/[.,!?;:(){}]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const marqueursFrancais = texte.match(/\b(?:je|tu|il|elle|nous|vous|comment|pourquoi|est|suis|avec|dans|bonjour|merci|regle|panneau|conduire|permis|parce|donc|mais|pour|une|des|les)\b/giu) || [];
+    // Scribe fournit parfois un code de langue fiable même pour une phrase
+    // longue. On le conserve pour le wolof, sauf si le texte est clairement
+    // majoritairement français.
+    const codeSTT = String(indiceLangue || '').toLowerCase();
+    if ((codeSTT === 'wo' || codeSTT === 'wol') && marqueursFrancais.length <= 1) return 'wo';
+    // Marqueurs wolof fréquents à Dakar, y compris leurs variantes sans accents.
+    // Les mots très courts et ambigus ("sa", "am", "wa", "ci") sont évités.
+    const marqueursWolof = /\b(?:naka(?: nga)?|nanga|mangi|maa ngi|maangi|waaw|deedeet|deet|jamm|rekk|begg(?:uma|oon)?|xamuma|xamoo|xam nga|jang|ndax|nyu|nyoo|dina|dinaa|dama|dafa|sama|seen|lii|loolu|mooy|yow|yaw|yoon|jefandikoo|bokk|jekk|lan nga|lan laa|laa war|lanu|lu tax|wala|amul|amuma|nekk|baal ma|jerejef|suba|demb|tay|waxtu|ndank|xanaa|man naa|men naa|sunu|ci kanam|ba beneen|alxames|altine|dibeur|dinañu|dina nu|duñu|du nu|begg|beug|bess|nit|nit ñi)\b/giu;
     const correspondances = texte.match(marqueursWolof) || [];
     if (correspondances.length > 0) return 'wo';
-    // L'indice STT sert uniquement pour les phrases très courtes sans indice
-    // lexical exploitable. Une phrase française identifiable garde priorité.
-    const marqueursFrancais = texte.match(/\b(?:je|tu|il|elle|nous|vous|comment|pourquoi|est|suis|avec|dans|bonjour|merci|règle|regle|panneau|conduire|permis)\b/giu) || [];
-    if (String(indiceLangue || '').toLowerCase() === 'wo' && marqueursFrancais.length === 0 && texte.trim().split(/\s+/).length <= 8) return 'wo';
     return 'fr';
   }
 
@@ -337,7 +343,10 @@ ${mode === 'voice' ? 'MODE CONVERSATION ORALE\nRéponds comme dans une conversat
 LANGUE DU MESSAGE ET WOLOF SÉNÉGALAIS
 - Si le dernier message contient du wolof, réponds en wolof sénégalais. Si la personne mélange wolof et français, réponds dans la langue dominante et garde les termes techniques français nécessaires.
 - Ne te fie pas à la langue de l'interface, au navigateur ou aux anciens messages pour décider de la langue : le message actuel et son intention priment.
-- Comprends le wolof même si les accents sont absents, si les mots sont écrits phonétiquement ou si le message mélange les deux langues : "bëgg" / "begg", "jàng" / "jang", "jërejëf" / "jerejef", "maa ngi" / "mangi".
+- Comprends le wolof même si les accents sont absents, si les mots sont écrits phonétiquement, collés ou abrégés, ou si le message mélange les deux langues : "bëgg" / "begg" / "beug", "jàng" / "jang", "jërejëf" / "jerejef", "maa ngi" / "mangi", "naka nga def" / "naka ng def".
+- Pour comprendre une phrase en wolof, interprète l'ensemble de la phrase et son intention : ne bloque pas sur une orthographe non standard et ne traite pas les mots wolof comme du français mal écrit.
+- Le code de langue renvoyé par la reconnaissance vocale est un indice important, notamment pour les phrases longues. Si le texte est mixte, réponds dans la langue dominante en conservant les termes techniques français utiles.
+- Si une expression orale reste ambiguë, demande une reformulation courte dans la langue de l'utilisateur au lieu d'inventer une traduction ou de répondre à côté.
 - Exemples de phrases courantes et de leur intention (ce sont des exemples, pas des formulations obligatoires) :
   * "Naka nga def ?" = "Comment vas-tu ?"
   * "Maa ngi fi rekk, yaw nag ?" = "Je vais bien, et toi ?"

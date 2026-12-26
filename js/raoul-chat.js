@@ -187,7 +187,21 @@
 
     for (var i = 0; i < lignes.length; i += 1) {
       var ligne = lignes[i];
-      if (!ligne.trim()) { viderParagraphe(); fermerListe(); continue; }
+      if (!ligne.trim()) {
+        viderParagraphe();
+        // Certains modèles ajoutent une ligne vide entre les éléments d'une
+        // liste. Garder le même <ol> évite que chaque élément reparte à 1.
+        var prochain = i + 1;
+        while (prochain < lignes.length && !lignes[prochain].trim()) prochain += 1;
+        var prochaineLigne = lignes[prochain] || '';
+        var memeListe = typeListe === 'ol'
+          ? /^\s*\d+[.)]\s+/.test(prochaineLigne)
+          : typeListe === 'ul'
+            ? /^\s*[-*+]\s+/.test(prochaineLigne)
+            : false;
+        if (!memeListe) fermerListe();
+        continue;
+      }
 
       if (/^\s*```/.test(ligne)) {
         viderParagraphe(); fermerListe();
