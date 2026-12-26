@@ -21,6 +21,7 @@
   var audioSamples = [];
   var currentAudio = null;
   var currentAudioUrl = null;
+  var currentAudioSource = null;
   var speechToken = 0;
 
   function byId(id) { return document.getElementById(id); }
@@ -102,6 +103,11 @@
     speechToken += 1;
     speaking = false;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (currentAudioSource) {
+      try { currentAudioSource.stop(); } catch (error) {}
+      try { currentAudioSource.disconnect(); } catch (error) {}
+      currentAudioSource = null;
+    }
     if (currentAudio) {
       currentAudio.pause();
       currentAudio.src = "";
@@ -111,6 +117,67 @@
       URL.revokeObjectURL(currentAudioUrl);
       currentAudioUrl = null;
     }
+  }
+
+  // Déverrouille la sortie audio pendant le clic utilisateur. Sur iOS/Safari,
+  // la lecture déclenchée après plusieurs requêtes réseau peut sinon être bloquée.
+  function unlockAudioOutput() {
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    try {
+      if (!audioContext || audioContext.state === "closed") audioContext = new AudioContextClass();
+      if (audioContext.state === "suspended") audioContext.resume().catch(function () {});
+      var silence = audioContext.createBuffer(1, 1, audioContext.sampleRate);
+      var source = audioContext.createBufferSource();
+      source.buffer = silence;
+      source.connect(audioContext.destination);
+      source.start(0);
+    } catch (error) {
+      // Le lecteur HTMLAudio reste disponible comme solution de repli.
+    }
+  }
+
+  async function playAudioBlob(blob, token) {
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      try {
+        if (!audioContext || audioContext.state === "closed") audioContext = new AudioContextClass();
+        if (audioContext.state === "suspended") await audioContext.resume();
+        var bytes = await blob.arrayBuffer();
+        var decoded = await audioContext.decodeAudioData(bytes.slice(0));
+        if (token !== speechToken) return;
+        return await new Promise(function (resolve, reject) {
+          var source = audioContext.createBufferSource();
+          source.buffer = decoded;
+          source.connect(audioContext.destination);
+          currentAudioSource = source;
+          source.onended = function () {
+            if (currentAudioSource === source) currentAudioSource = null;
+            resolve();
+          };
+          try {
+            source.start(0);
+          } catch (error) {
+            currentAudioSource = null;
+            reject(error);
+          }
+        });
+      } catch (error) {
+        if (token !== speechToken) return;
+        // Si Web Audio n'est pas utilisable, on essaie le lecteur natif.
+      }
+    }
+    if (token !== speechToken) return;
+    currentAudioUrl = URL.createObjectURL(blob);
+    currentAudio = new Audio(currentAudioUrl);
+    return new Promise(function (resolve, reject) {
+      var audio = currentAudio;
+      audio.addEventListener("ended", resolve, { once: true });
+      audio.addEventListener("error", function () {
+        reject(new Error("La lecture audio a été interrompue."));
+      }, { once: true });
+      audio.play().catch(reject);
+    });
   }
 
   function playSpeechChunk(chunk, language, token) {
@@ -149,16 +216,7 @@
       return response.blob();
     }).then(function (blob) {
       if (token !== speechToken) return;
-      currentAudioUrl = URL.createObjectURL(blob);
-      currentAudio = new Audio(currentAudioUrl);
-      return new Promise(function (resolve, reject) {
-        var audio = currentAudio;
-        audio.addEventListener("ended", resolve, { once: true });
-        audio.addEventListener("error", function () {
-          reject(new Error("La lecture audio a été interrompue."));
-        }, { once: true });
-        audio.play().catch(reject);
-      });
+      return playAudioBlob(blob, token);
     }).catch(function (error) {
       if (token !== speechToken) return;
       if (language === "fr") return playInBrowserFrench();
@@ -552,6 +610,7 @@
       return;
     }
     stopPlayback();
+    unlockAudioOutput();
     var screen = byId("raoulVoiceExperience");
     if (screen) screen.hidden = false;
     var panel = byId("raoulPanel");
