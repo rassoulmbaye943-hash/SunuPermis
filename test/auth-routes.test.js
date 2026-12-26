@@ -55,7 +55,8 @@ test('parcours authentification : inscription, connexion et erreurs de configura
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const { repo, register, login } = createHarness(directory);
 
-  // Sans base PostgreSQL, un appareil non reconnu ne peut pas contourner la vérification e-mail.
+  // La vérification par code étant suspendue, une connexion valide
+  // ne dépend plus de la table PostgreSQL des appareils approuvés.
   const email = uniqueTestEmail();
   const signup = response();
   await register({ body: { name: 'Awa Ndiaye', email: email.toUpperCase(), password: 'TestPassword123' } }, signup);
@@ -65,8 +66,9 @@ test('parcours authentification : inscription, connexion et erreurs de configura
 
   const signedIn = response();
   await login({ body: { email: ` ${email.toUpperCase()} `, password: 'TestPassword123' } }, signedIn);
-  assert.equal(signedIn.statusCode, 503);
-  assert.equal(signedIn.payload.erreur, 'Service d’authentification indisponible. Vérifie la configuration serveur.');
+  assert.equal(signedIn.statusCode, 200);
+  assert.equal(typeof signedIn.payload.token, 'string');
+  assert.equal(signedIn.payload.user.email, email.toLowerCase());
 
   const wrongPassword = response();
   await login({ body: { email, password: 'incorrect' } }, wrongPassword);
@@ -130,8 +132,9 @@ test('inscription HTTP de bout en bout et conflit de doublon concurrent', async 
     body: JSON.stringify({ email, password: 'TestPassword123' })
   });
   const login = await loginResponse.json();
-  assert.equal(loginResponse.status, 503);
-  assert.equal(login.erreur, 'Service d’authentification indisponible. Vérifie la configuration serveur.');
+  assert.equal(loginResponse.status, 200);
+  assert.equal(typeof login.token, 'string');
+  assert.equal(login.user.email, email);
 
   const duplicateEmail = uniqueTestEmail();
   let duplicateWriteAttempted = false;
