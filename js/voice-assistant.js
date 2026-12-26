@@ -202,10 +202,10 @@
       setStatus(error.message || "La lecture vocale a échoué.");
       setVoiceButton("Parler à Raoul", false);
       if (recordingMode === "conversation") {
+        recordingMode = null;
         updateVoiceExperience("error");
-        conversationActive = false;
+        setStatus("La lecture vocale a échoué. Appuie sur le microphone pour réessayer, ou sur ✕ pour terminer.");
         setConversationButtonState();
-        closeVoiceExperience();
       } else {
         recordingMode = null;
         dictationProcessing = false;
@@ -377,10 +377,10 @@
         setVoiceButton("Dicter un message", false);
         return;
       }
+      recordingMode = null;
       updateVoiceExperience("error");
-      conversationActive = false;
+      setStatus((error.message || "La transcription a échoué.") + " Appuie sur le microphone pour réessayer, ou sur ✕ pour terminer.");
       setConversationButtonState();
-      closeVoiceExperience();
     }
   }
 
@@ -394,7 +394,10 @@
       if (mediaRecorder.state !== "inactive") mediaRecorder.stop();
     } catch (error) {
       releaseMicrophone();
-      setStatus("Impossible de terminer l’enregistrement. Réessaie.");
+      recording = false;
+      recordingMode = null;
+      setStatus("Impossible de terminer l’enregistrement. Appuie sur le microphone pour réessayer.");
+      if (conversationActive) updateVoiceExperience("error");
     }
   }
 
@@ -404,9 +407,9 @@
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
       setStatus("L’enregistrement vocal n’est pas pris en charge par ce navigateur. Essaie avec Chrome ou Edge à jour.");
       if (mode === "conversation") {
-        conversationActive = false;
+        updateVoiceExperience("error");
+        setStatus("L’enregistrement vocal n’est pas pris en charge ici. Essaie un navigateur récent, ou termine avec ✕.");
         setConversationButtonState();
-        closeVoiceExperience();
       } else {
         recordingMode = null;
         dictationProcessing = false;
@@ -455,10 +458,12 @@
         ? "Autorise l’accès au microphone pour utiliser la fonction vocale."
         : "Impossible d’accéder au microphone. Vérifie les autorisations de ton appareil.");
       if (mode === "conversation") {
+        recordingMode = null;
         updateVoiceExperience("error");
-        conversationActive = false;
+        setStatus((error && error.name === "NotAllowedError"
+          ? "Autorise l’accès au microphone dans les réglages de ton appareil."
+          : "Impossible d’accéder au microphone. Vérifie les autorisations.") + " Tu peux réessayer sans fermer la conversation.");
         setConversationButtonState();
-        closeVoiceExperience();
       } else {
         recordingMode = null;
         dictationProcessing = false;
@@ -515,6 +520,17 @@
     if (panel) panel.classList.remove("raoul-voice-mode");
   }
 
+  function handleVoiceMicClick() {
+    if (!conversationActive) return;
+    if (recording && recordingMode === "conversation") {
+      stopRecordingAndTranscribe();
+      return;
+    }
+    if (!recording && !speaking && !requeteEnCoursVoice()) {
+      beginRecording("conversation");
+    }
+  }
+
   function startVoiceConversation() {
     if (recording && recordingMode === "conversation") {
       stopRecordingAndTranscribe();
@@ -545,7 +561,7 @@
   document.addEventListener("sp:sign-modal-opened", decoratePanel);
   document.addEventListener("click", function (event) {
     if (event.target && event.target.closest && event.target.closest("#raoulVoiceMic")) {
-      startVoiceConversation();
+      handleVoiceMicClick();
     }
     if (event.target && event.target.closest && event.target.closest("#raoulVoiceEnd")) {
       conversationActive = false;
