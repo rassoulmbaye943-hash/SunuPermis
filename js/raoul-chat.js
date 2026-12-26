@@ -195,9 +195,9 @@
         while (prochain < lignes.length && !lignes[prochain].trim()) prochain += 1;
         var prochaineLigne = lignes[prochain] || '';
         var memeListe = typeListe === 'ol'
-          ? /^\\s*\\d+[.)]\\s+/.test(prochaineLigne)
+          ? /^\s*\d+[.)]\s+/.test(prochaineLigne)
           : typeListe === 'ul'
-            ? /^\\s*[-*+]\\s+/.test(prochaineLigne)
+            ? /^\s*[-*+]\s+/.test(prochaineLigne)
             : false;
         if (!memeListe) fermerListe();
         continue;
