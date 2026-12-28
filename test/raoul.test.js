@@ -1,5 +1,7 @@
 'use strict';
 
+// Tests de résilience Groq : contexte borné, erreurs explicites et délais dépassés.
+
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { createRoutes } = require('../server/routes/raoul');
