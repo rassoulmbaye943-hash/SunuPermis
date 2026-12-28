@@ -23,7 +23,9 @@ function createRoutes(repo) {
   const GROQ_TIMEOUT = Number.isSafeInteger(configuredTimeout) && configuredTimeout > 0
     ? configuredTimeout
     : 20000;
-  const MAX_HISTORY = Number.parseInt(process.env.RAOUL_MAX_HISTORY || '12', 10);
+  const MAX_HISTORY = Math.min(20, Math.max(1, Number.parseInt(process.env.RAOUL_MAX_HISTORY || '12', 10) || 12));
+  const MAX_HISTORY_CHARS = 8000;
+  const MAX_HISTORY_ITEM_CHARS = 1500;
 
   let knowledge = '';
   try {
@@ -103,12 +105,22 @@ function createRoutes(repo) {
 
   function historiqueVersContenus(historique) {
     const contenus = [];
-    for (const h of historique || []) {
-      if (!h || !h.text) continue;
-      contenus.push({
+    let budget = MAX_HISTORY_CHARS;
+    const elements = (historique || []).slice(-MAX_HISTORY);
+
+    // Garder les échanges les plus récents sans laisser un historique volumineux
+    // dépasser les limites de contexte du fournisseur IA.
+    for (let i = elements.length - 1; i >= 0 && budget > 0; i -= 1) {
+      const h = elements[i];
+      if (!h || typeof h.text !== 'string' || !h.text.trim()) continue;
+      const limite = Math.min(MAX_HISTORY_ITEM_CHARS, budget);
+      const content = h.text.trim().slice(-limite);
+      if (!content) continue;
+      contenus.unshift({
         role: ['model', 'assistant', 'raoul'].includes(h.role) ? 'assistant' : 'user',
-        content: String(h.text)
+        content
       });
+      budget -= content.length;
     }
     return contenus;
   }
@@ -429,13 +441,25 @@ ${contexteTexte || '\nAucun passage pertinent trouvé.'}
           messages: [{ role: 'system', content: systemPrompt }, ...contenus],
           stream: false,
           temperature: 0.5,
-          max_completion_tokens: 1200,
-          max_tokens: 1000
+          max_completion_tokens: 1200
         })
       });
 
       if (!response.ok) {
-        throw new Error(`Groq API HTTP ${response.status}`);
+        let providerCode = '';
+        try {
+          const providerError = await response.json();
+          const detail = providerError && providerError.error;
+          providerCode = String(detail && (detail.code || detail.type) || '')
+            .replace(/[^a-zA-Z0-9_.-]/g, '')
+            .slice(0, 60);
+        } catch (_) {
+          // Ne jamais journaliser le corps brut de l'erreur fournisseur.
+        }
+        const providerFailure = new Error(`Groq API HTTP ${response.status}`);
+        providerFailure.status = response.status;
+        providerFailure.providerCode = providerCode;
+        throw providerFailure;
       }
 
       const data = await response.json();
@@ -447,10 +471,42 @@ ${contexteTexte || '\nAucun passage pertinent trouvé.'}
 
       return res.json({ reponse, references, langue: langueMessage });
     } catch (err) {
-      console.error('Erreur POST /api/raoul :', err.name || 'Erreur inconnue');
+      const status = Number(err && err.status) || 0;
+      const timeout = Boolean(err && (err.name === 'AbortError' || err.name === 'TimeoutError'));
+      const code = String(err && (err.providerCode || err.code) || '')
+        .replace(/[^a-zA-Z0-9_.-]/g, '')
+        .slice(0, 60);
+      // Diagnostic technique limité : aucun message utilisateur, historique,
+      // jeton ou contenu brut renvoyé par Groq n'est écrit dans les journaux.
+      console.error('[Raoul] Échec de la requête Groq', {
+        type: timeout ? 'timeout' : (err && err.name) || 'Error',
+        status: status || null,
+        code: code || null,
+        model: GROQ_MODEL
+      });
+
+      if (timeout) {
+        return res.status(504).json({
+          erreur: 'Raoul met trop de temps à répondre. Réessaie avec une question plus courte.'
+        });
+      }
+      if (status === 429) {
+        return res.status(429).json({
+          erreur: 'Raoul reçoit beaucoup de demandes en ce moment. Réessaie dans quelques instants.'
+        });
+      }
+      if (status === 401 || status === 403) {
+        return res.status(503).json({
+          erreur: 'Le service de réponse de Raoul rencontre un problème de configuration. Réessaie plus tard.'
+        });
+      }
+      if (status === 413) {
+        return res.status(413).json({
+          erreur: 'La conversation est trop longue. Réessaie avec une question plus courte.'
+        });
+      }
       return res.status(502).json({
-        erreur:
-          'Raoul est momentanement indisponible. Reessaie dans quelques instants.'
+        erreur: 'Raoul est momentanément indisponible. Réessaie dans quelques instants.'
       });
     }
   });

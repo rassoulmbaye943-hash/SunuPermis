@@ -1,5 +1,7 @@
 'use strict';
 
+// Tests de résilience Groq : contexte borné, erreurs explicites et délais dépassés.
+
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { createRoutes } = require('../server/routes/raoul');
@@ -77,7 +79,7 @@ test('Raoul envoie les messages à Groq avec une clé serveur et convertit le fo
   assert.match(body.messages[0].content, /Traiter toutes les parties d'une demande/i);
   assert.match(body.messages[0].content, /Question simple : réponse directe et concise/i);
   assert.match(body.messages[0].content, /Ne jamais inventer de règles sénégalaises, tarifs/i);
-  assert.equal(body.max_tokens, 1000);
+  assert.equal(Object.hasOwn(body, 'max_tokens'), false, 'ne pas envoyer le paramètre déprécié max_tokens');
   assert.ok(!capturedRequest.options.body.includes('test-placeholder'), 'la clé ne doit jamais être dans le corps JSON');
 });
 
@@ -170,8 +172,8 @@ test('Raoul masque les erreurs de réponse du fournisseur', async (t) => {
   const res = response();
   await route({ body: { message: 'Bonjour' } }, res);
 
-  assert.equal(res.statusCode, 502);
-  assert.equal(res.payload.erreur, 'Raoul est momentanement indisponible. Reessaie dans quelques instants.');
+  assert.equal(res.statusCode, 503);
+  assert.match(res.payload.erreur, /problème de configuration/i);
 });
 
 test('Raoul détecte le wolof sans accents et retrouve le contexte du code de la route', async (t) => {
@@ -217,4 +219,82 @@ test('Raoul utilise l’indice de transcription wolof pour une phrase courte san
 
   assert.equal(res.statusCode, 200);
   assert.equal(res.payload.langue, 'wo');
+});
+
+
+test('Raoul limite la taille totale de l’historique envoyé à Groq', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousFetch = global.fetch;
+  let capturedBody;
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  global.fetch = async (url, options) => {
+    capturedBody = JSON.parse(options.body);
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Réponse de test.' } }] }) };
+  };
+  t.after(() => {
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    global.fetch = previousFetch;
+  });
+
+  const historique = Array.from({ length: 12 }, (_, index) => ({
+    role: index % 2 ? 'raoul' : 'user',
+    text: String(index).repeat(2000)
+  }));
+  const route = postHandler(createRoutes());
+  const res = response();
+  await route({ body: { message: 'Question actuelle', historique } }, res);
+
+  assert.equal(res.statusCode, 200);
+  const contenusHistorique = capturedBody.messages.slice(1, -1);
+  const tailleHistorique = contenusHistorique.reduce((total, item) => total + item.content.length, 0);
+  assert.ok(tailleHistorique <= 8000, 'l’historique doit rester sous le budget global');
+  assert.ok(contenusHistorique.length <= 12);
+  assert.equal(capturedBody.messages.at(-1).content, 'Question actuelle');
+});
+
+test('Raoul renvoie un statut explicite lorsque Groq limite le débit', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousFetch = global.fetch;
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  global.fetch = async () => ({
+    ok: false,
+    status: 429,
+    json: async () => ({ error: { code: 'rate_limit_exceeded' } })
+  });
+  t.after(() => {
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    global.fetch = previousFetch;
+  });
+
+  const route = postHandler(createRoutes());
+  const res = response();
+  await route({ body: { message: 'Bonjour' } }, res);
+
+  assert.equal(res.statusCode, 429);
+  assert.match(res.payload.erreur, /beaucoup de demandes/i);
+});
+
+test('Raoul distingue un délai dépassé d’une erreur fournisseur générique', async (t) => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const hadKey = Object.hasOwn(process.env, 'GROQ_API_KEY');
+  const previousFetch = global.fetch;
+  process.env.GROQ_API_KEY = 'test-placeholder';
+  global.fetch = async () => {
+    const error = new Error('timeout');
+    error.name = 'TimeoutError';
+    throw error;
+  };
+  t.after(() => {
+    restoreEnvironment('GROQ_API_KEY', previousKey, hadKey);
+    global.fetch = previousFetch;
+  });
+
+  const route = postHandler(createRoutes());
+  const res = response();
+  await route({ body: { message: 'Bonjour' } }, res);
+
+  assert.equal(res.statusCode, 504);
+  assert.match(res.payload.erreur, /trop de temps/i);
 });
