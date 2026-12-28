@@ -441,8 +441,7 @@ ${contexteTexte || '\nAucun passage pertinent trouvé.'}
           messages: [{ role: 'system', content: systemPrompt }, ...contenus],
           stream: false,
           temperature: 0.5,
-          max_completion_tokens: 1200,
-          max_tokens: 1000
+          max_completion_tokens: 1200
         })
       });
 
