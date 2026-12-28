@@ -13,8 +13,11 @@ SunuPermis est une plateforme de préparation au permis de conduire au Sénégal
 E : [À COMPLÉTER] — catégorie non documentée sur le site.
 
 ## Prix
-- Accès gratuit : 0 FCFA (cours sélectionnés, quiz limités, 2 examens blancs).
-- Premium : « À définir » sur le site (offres.html). Aucun prix réel n'est affiché.
+- Création du compte : gratuite, sans abonnement SunuPermis.
+- Compte gratuit : 5 questions de quiz, 10 panneaux et 3 vidéos accessibles selon les quotas de l'application.
+- Examens blancs, banque complète de quiz, panneaux et vidéos : accès réservé après paiement confirmé de l'inscription auprès d'une auto-école partenaire et validation du dossier par cette auto-école.
+- Aucun abonnement premium récurrent n'est proposé.
+- Le paiement en ligne est actuellement suspendu : la demande d'inscription peut être enregistrée, mais aucun paiement n'est encaissé et aucun accès complet ne doit être promis avant réactivation du prestataire.
 Prix d'inscription au permis auprès de l'administration : [À COMPLÉTER].
 
 ## Démarches pour obtenir le permis

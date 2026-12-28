@@ -114,7 +114,7 @@ function spFooter() {
     "</div>" +
     '<p style="max-width:34ch;" data-i18n="footer_tagline">Apprends le code. Maîtrise la conduite. Décroche ton permis — une préparation pensée pour les réalités sénégalaises de la route.</p>' +
     '<div class="footer-cta">' +
-    '<p data-i18n="footer_start">Commence aujourd’hui, depuis ton téléphone.</p>' +
+    '<p data-i18n="footer_start">Choisis une catégorie de permis et découvre les étapes de préparation.</p>' +
     '<a href="permis.html" class="btn btn-primary btn-sm" data-i18n="footer_choose">Choisir mon permis</a>' +
     "</div>" +
     "</div>" +
@@ -140,7 +140,7 @@ function spFooter() {
     "</div>" +
     "</div>" +
     '<div class="footer-bottom">' +
-    '<span data-i18n="footer_disclaimer">© 2026 SunuPermis — prototype pédagogique, indépendant de l’administration sénégalaise.</span>' +
+    '<span data-i18n="footer_disclaimer">© 2026 SunuPermis — plateforme indépendante, non affiliée à l’administration sénégalaise.</span>' +
     '<span data-i18n="footer_note">Les règles doivent être confirmées auprès de l’ANASER ou d’une auto-école agréée.</span>' +
     "</div>" +
     "</div>" +
